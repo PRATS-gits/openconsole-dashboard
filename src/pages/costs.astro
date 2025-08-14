@@ -1,0 +1,377 @@
+---
+title: "Cost Analysis"
+description: "Track, analyze, and optimize cloud spending across AWS, GCP, and Azure"
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Cost Analysis - OpenConsole" description="Track, analyze, and optimize cloud spending across AWS, GCP, and Azure">
+  <main class="min-h-screen bg-gradient-to-br from-emerald-50 via-cyan-50 to-blue-50">
+    <div class="container mx-auto px-4 py-8 space-y-8">
+      
+      <!-- Page Header -->
+      <div class="space-y-4">
+        <div>
+          <h1 class="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
+            Cost Analysis
+          </h1>
+          <p class="text-lg text-muted-foreground">
+            Monitor spending, optimize costs, and track budget performance across all cloud providers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cost Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-green-100 rounded-lg">
+              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-muted-foreground">Monthly Spend</p>
+              <p class="text-2xl font-bold">$24,567</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-yellow-100 rounded-lg">
+              <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-muted-foreground">vs Last Month</p>
+              <p class="text-2xl font-bold text-yellow-600">+8.3%</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-blue-100 rounded-lg">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-muted-foreground">Budget Usage</p>
+              <p class="text-2xl font-bold text-blue-600">73%</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-purple-100 rounded-lg">
+              <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-muted-foreground">Savings Potential</p>
+              <p class="text-2xl font-bold text-green-600">$3,420</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Provider Cost Breakdown -->
+      <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <h2 class="text-xl font-semibold mb-6">Cost by Provider</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="p-2 bg-orange-100 rounded-lg">
+                  <svg class="w-5 h-5 text-orange-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6.763 10.036c.187.017.373.017.573.017.214 0 .427 0 .64-.017v1.137c-.213.017-.426.017-.64.017-.2 0-.386 0-.573-.017v-1.137z"/>
+                  </svg>
+                </div>
+                <span class="font-medium">AWS</span>
+              </div>
+              <span class="font-bold">$12,340 (50.2%)</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+              <div class="bg-orange-500 h-3 rounded-full" style="width: 50.2%"></div>
+            </div>
+            <div class="text-sm text-gray-600 space-y-1">
+              <div class="flex justify-between">
+                <span>EC2 Instances</span>
+                <span>$6,200</span>
+              </div>
+              <div class="flex justify-between">
+                <span>S3 Storage</span>
+                <span>$2,800</span>
+              </div>
+              <div class="flex justify-between">
+                <span>RDS Databases</span>
+                <span>$2,340</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Other Services</span>
+                <span>$1,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="p-2 bg-blue-100 rounded-lg">
+                  <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.9 8.6c0-.4.3-.7.7-.7s.7.3.7.7-.3.7-.7.7-.7-.3-.7-.7z"/>
+                  </svg>
+                </div>
+                <span class="font-medium">GCP</span>
+              </div>
+              <span class="font-bold">$7,890 (32.1%)</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+              <div class="bg-blue-500 h-3 rounded-full" style="width: 32.1%"></div>
+            </div>
+            <div class="text-sm text-gray-600 space-y-1">
+              <div class="flex justify-between">
+                <span>Compute Engine</span>
+                <span>$3,200</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Cloud Storage</span>
+                <span>$1,890</span>
+              </div>
+              <div class="flex justify-between">
+                <span>BigQuery</span>
+                <span>$1,800</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Other Services</span>
+                <span>$1,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="p-2 bg-blue-100 rounded-lg">
+                  <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M5.5 7.5h13v9h-13z"/>
+                  </svg>
+                </div>
+                <span class="font-medium">Azure</span>
+              </div>
+              <span class="font-bold">$4,337 (17.7%)</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+              <div class="bg-blue-600 h-3 rounded-full" style="width: 17.7%"></div>
+            </div>
+            <div class="text-sm text-gray-600 space-y-1">
+              <div class="flex justify-between">
+                <span>Virtual Machines</span>
+                <span>$2,100</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Blob Storage</span>
+                <span>$1,200</span>
+              </div>
+              <div class="flex justify-between">
+                <span>SQL Database</span>
+                <span>$800</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Other Services</span>
+                <span>$237</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cost Optimization Recommendations -->
+      <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-semibold">Cost Optimization Recommendations</h2>
+          <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">
+            Potential Savings: $3,420/month
+          </span>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <div class="p-2 bg-green-100 rounded-lg">
+              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-medium text-green-800 mb-1">Right-size EC2 Instances</h3>
+              <p class="text-sm text-green-600 mb-2">Several EC2 instances are underutilized. Consider downsizing to save costs.</p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-green-500">Potential savings: $1,200/month</span>
+                <button class="px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700 transition-colors">
+                  Apply Recommendation
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <div class="p-2 bg-blue-100 rounded-lg">
+              <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-medium text-blue-800 mb-1">Optimize Storage Classes</h3>
+              <p class="text-sm text-blue-600 mb-2">Move infrequently accessed data to cheaper storage tiers.</p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-blue-500">Potential savings: $890/month</span>
+                <button class="px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700 transition-colors">
+                  Review Objects
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 bg-purple-50 border border-purple-200 rounded-lg">
+            <div class="p-2 bg-purple-100 rounded-lg">
+              <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-medium text-purple-800 mb-1">Schedule Non-Production Resources</h3>
+              <p class="text-sm text-purple-600 mb-2">Automatically stop development and testing resources outside business hours.</p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-purple-500">Potential savings: $1,330/month</span>
+                <button class="px-3 py-1 bg-purple-600 text-white text-xs rounded hover:bg-purple-700 transition-colors">
+                  Set Schedule
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget Tracking -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <h2 class="text-xl font-semibold mb-4">Budget Performance</h2>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Monthly Budget</span>
+                <span class="text-sm">$24,567 / $33,500</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-blue-500 h-3 rounded-full" style="width: 73%"></div>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">73% of budget used (18 days remaining)</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Quarterly Budget</span>
+                <span class="text-sm">$67,890 / $95,000</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-green-500 h-3 rounded-full" style="width: 71%"></div>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">71% of quarterly budget used</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-medium">Annual Budget</span>
+                <span class="text-sm">$234,567 / $380,000</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-yellow-500 h-3 rounded-full" style="width: 62%"></div>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">62% of annual budget used</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <h2 class="text-xl font-semibold mb-4">Cost Alerts</h2>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <div class="p-1 bg-red-100 rounded">
+                <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-red-800">Budget threshold exceeded</p>
+                <p class="text-xs text-red-600">AWS spending is 15% over monthly budget</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+              <div class="p-1 bg-yellow-100 rounded">
+                <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-yellow-800">Unusual spending pattern</p>
+                <p class="text-xs text-yellow-600">GCP costs increased 25% this week</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+              <div class="p-1 bg-blue-100 rounded">
+                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-blue-800">Cost optimization available</p>
+                <p class="text-xs text-blue-600">New reserved instance recommendations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex flex-wrap gap-4">
+        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          Generate Report
+        </button>
+        <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+          Set Budget Alerts
+        </button>
+        <button class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+          Optimize Costs
+        </button>
+        <button class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+          Export Data
+        </button>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+</style>
