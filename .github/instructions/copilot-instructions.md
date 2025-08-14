@@ -67,3 +67,6 @@ Playwright: Automate web browsers using accessibility trees for testing and data
 Sequential Thinking: To break down complex tasks into manageable steps with transparent tracking.
 Memory: To store and retrieve contextual information across sessions.
 Microsoft Docs: To search and retrieve content from Microsoft Learn, Azure documentation, and official Microsoft technical resources.
+Mvpblocks: Learn about Mvpblocks, a collection of trending UI components for your website. (https://blocks.mvp-subha.me/docs/introduction).
+Shadcn/UI: Explore Shadcn/UI, a set of high-quality UI components built with Radix UI and Tailwind CSS.
+Kibo UI: Access Kibo UI, a collection of customizable and reusable UI components for building modern web applications.
