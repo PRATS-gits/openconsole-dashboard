@@ -214,6 +214,7 @@ export const navigationItems = [
       { id: 'storage', label: 'Storage', icon: 'hard-drive', path: '/resources/storage' },
       { id: 'database', label: 'Databases', icon: 'database', path: '/resources/databases' },
       { id: 'network', label: 'Network', icon: 'network', path: '/resources/network' },
+      { id: 'table', label: 'All Resources', icon: 'table', path: '/resources/table' },
     ],
   },
   {
@@ -222,6 +223,13 @@ export const navigationItems = [
     icon: 'activity',
     path: '/monitoring',
     badge: 6,
+  },
+  {
+    id: 'workflows',
+    label: 'Workflows',
+    icon: 'git-branch',
+    path: '/workflows',
+    badge: 3,
   },
   {
     id: 'security',

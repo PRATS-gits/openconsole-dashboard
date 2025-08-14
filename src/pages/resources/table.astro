@@ -1,0 +1,44 @@
+---
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Resources Table - OpenConsole Dashboard</title>
+	</head>
+	<body>
+		<main class="min-h-screen bg-background">
+			<div class="container mx-auto p-6">
+				<div class="mb-6">
+					<h1 class="text-3xl font-bold text-foreground">All Resources</h1>
+					<p class="text-muted-foreground mt-2">
+						View and manage all cloud resources across AWS, GCP, and Azure
+					</p>
+				</div>
+				
+				<div id="resources-root"></div>
+			</div>
+		</main>
+
+		<script>
+			import ResourceTable from '../../components/tables/ResourceTable';
+			import { mockResources } from '../../data/mock-resources';
+			import { createRoot } from 'react-dom/client';
+			import React from 'react';
+
+			const container = document.getElementById('resources-root');
+			if (container) {
+				const root = createRoot(container);
+				root.render(React.createElement(ResourceTable, {
+					resources: mockResources,
+					onResourceAction: (action, resource) => {
+						console.log('Resource action:', action, resource);
+					}
+				}));
+			}
+		</script>
+	</body>
+</html>

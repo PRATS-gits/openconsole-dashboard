@@ -1,0 +1,40 @@
+---
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Status Monitoring - OpenConsole Dashboard</title>
+	</head>
+	<body>
+		<main class="min-h-screen bg-background">
+			<div class="container mx-auto p-6">
+				<div id="monitoring-root"></div>
+			</div>
+		</main>
+
+		<script>
+			import StatusMonitoring from '../components/monitoring/StatusMonitoring.tsx';
+			import { createRoot } from 'react-dom/client';
+			import React from 'react';
+
+			const container = document.getElementById('monitoring-root');
+			if (container) {
+				const root = createRoot(container);
+				root.render(React.createElement(StatusMonitoring, {
+					autoRefresh: true,
+					refreshInterval: 30000,
+					onRefresh: () => {
+						console.log('Status monitoring refreshed');
+					},
+					onServiceClick: (service) => {
+						console.log('Service clicked:', service);
+					}
+				}));
+			}
+		</script>
+	</body>
+</html>
