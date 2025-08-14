@@ -111,7 +111,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             <div className="space-y-1">
               {navigationItems.map((item) => (
                 <div key={item.id}>
-                  <button className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-accent hover:text-accent-foreground transition-colors">
+                  <a 
+                    href={item.path}
+                    className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-accent hover:text-accent-foreground transition-colors"
+                  >
                     <div className="w-5 h-5 flex items-center justify-center">
                       {item.icon === 'layout-dashboard' && <BarChart3 className="w-4 h-4" />}
                       {item.icon === 'server' && <Menu className="w-4 h-4" />}
@@ -120,6 +123,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                       {item.icon === 'zap' && <Activity className="w-4 h-4" />}
                       {item.icon === 'dollar-sign' && <BarChart3 className="w-4 h-4" />}
                       {item.icon === 'settings' && <Settings className="w-4 h-4" />}
+                      {item.icon === 'git-branch' && <Activity className="w-4 h-4" />}
                     </div>
                     <span className="flex-1 text-sm font-medium">{item.label}</span>
                     {item.badge && (
@@ -127,16 +131,17 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                         {item.badge}
                       </span>
                     )}
-                  </button>
+                  </a>
                   {item.children && (
                     <div className="ml-8 mt-1 space-y-1">
                       {item.children.map((child) => (
-                        <button 
+                        <a 
                           key={child.id}
+                          href={child.path}
                           className="w-full flex items-center gap-2 p-2 rounded text-left text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
                         >
                           <span>{child.label}</span>
-                        </button>
+                        </a>
                       ))}
                     </div>
                   )}

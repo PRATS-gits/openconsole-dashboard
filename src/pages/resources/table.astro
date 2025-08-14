@@ -1,44 +1,81 @@
 ---
+title: "All Resources"
+description: "Complete resource table with filtering, sorting, and management capabilities"
+import Layout from '../../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Resources Table - OpenConsole Dashboard</title>
-	</head>
-	<body>
-		<main class="min-h-screen bg-background">
-			<div class="container mx-auto p-6">
-				<div class="mb-6">
-					<h1 class="text-3xl font-bold text-foreground">All Resources</h1>
-					<p class="text-muted-foreground mt-2">
-						View and manage all cloud resources across AWS, GCP, and Azure
-					</p>
-				</div>
-				
-				<div id="resources-root"></div>
-			</div>
-		</main>
+<Layout title="All Resources - OpenConsole" description="Complete resource table with filtering, sorting, and management capabilities">
+  <main class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div class="container mx-auto px-4 py-8 space-y-8">
+      
+      <!-- Page Header -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 text-sm text-muted-foreground">
+          <a href="/resources" class="hover:text-foreground">Resources</a>
+          <span>/</span>
+          <span>All Resources</span>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            All Resources
+          </h1>
+          <p class="text-lg text-muted-foreground">
+            Comprehensive view of all cloud resources across AWS, GCP, and Azure with advanced filtering and management capabilities.
+          </p>
+        </div>
+      </div>
 
-		<script>
-			import ResourceTable from '../../components/tables/ResourceTable';
-			import { mockResources } from '../../data/mock-resources';
-			import { createRoot } from 'react-dom/client';
-			import React from 'react';
+      <!-- Resource Table Container -->
+      <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div id="resources-table-root"></div>
+      </div>
 
-			const container = document.getElementById('resources-root');
-			if (container) {
-				const root = createRoot(container);
-				root.render(React.createElement(ResourceTable, {
-					resources: mockResources,
-					onResourceAction: (action, resource) => {
-						console.log('Resource action:', action, resource);
-					}
-				}));
-			}
-		</script>
-	</body>
-</html>
+      <!-- Footer -->
+      <div class="text-center pt-8 border-t border-gray-200">
+        <p class="text-muted-foreground">
+          OpenConsole Resource Management - Advanced table view
+        </p>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { createRoot } from 'react-dom/client';
+  import React from 'react';
+  import ResourceTable from '../../components/tables/ResourceTable';
+  import { mockResources } from '../../data/mock-resources';
+
+  // Initialize React component
+  const resourceTableContainer = document.getElementById('resources-table-root');
+  if (resourceTableContainer) {
+    const root = createRoot(resourceTableContainer);
+    root.render(React.createElement(ResourceTable, {
+      resources: mockResources,
+      onResourceAction: (action: string, resource: any) => {
+        console.log('Resource action:', action, resource);
+        // TODO: Implement actual resource actions
+      }
+    }));
+  }
+</script>
+
+<style>
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+</style>
