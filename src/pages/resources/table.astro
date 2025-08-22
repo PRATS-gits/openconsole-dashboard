@@ -2,23 +2,22 @@
 title: "All Resources"
 description: "Complete resource table with filtering, sorting, and management capabilities"
 import Layout from '../../layouts/Layout.astro';
+import DashboardLayout from '../../components/dashboard/Layout';
 ---
 
 <Layout title="All Resources - OpenConsole" description="Complete resource table with filtering, sorting, and management capabilities">
-  <main class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
-    <div class="container mx-auto px-4 py-8 space-y-8">
+  <DashboardLayout client:load>
+    <div class="space-y-6">
       
       <!-- Page Header -->
       <div class="space-y-4">
         <div class="flex items-center gap-2 text-sm text-muted-foreground">
-          <a href="/resources" class="hover:text-foreground">Resources</a>
+          <a href="/resources" class="transition-all duration-300 hover:text-foreground hover:scale-105 hover:text-blue-600">Resources</a>
           <span>/</span>
           <span>All Resources</span>
         </div>
         <div>
-          <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            All Resources
-          </h1>
+          <h1 class="text-3xl font-bold">All Resources</h1>
           <p class="text-lg text-muted-foreground">
             Comprehensive view of all cloud resources across AWS, GCP, and Azure with advanced filtering and management capabilities.
           </p>
@@ -26,7 +25,7 @@ import Layout from '../../layouts/Layout.astro';
       </div>
 
       <!-- Resource Table Container -->
-      <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+      <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:scale-[1.005] hover:border-blue-500/20 group">
         <div id="resources-table-root"></div>
       </div>
 
@@ -37,7 +36,7 @@ import Layout from '../../layouts/Layout.astro';
         </p>
       </div>
     </div>
-  </main>
+  </DashboardLayout>
 </Layout>
 
 <script>

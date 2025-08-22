@@ -2,23 +2,22 @@
 title: "Compute Resources"
 description: "Manage and monitor compute instances across AWS, GCP, and Azure"
 import Layout from '../../layouts/Layout.astro';
+import DashboardLayout from '../../components/dashboard/Layout';
 ---
 
 <Layout title="Compute Resources - OpenConsole" description="Manage and monitor compute instances across AWS, GCP, and Azure">
-  <main class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
-    <div class="container mx-auto px-4 py-8 space-y-8">
+  <DashboardLayout client:load>
+    <div class="space-y-6">
       
       <!-- Page Header -->
       <div class="space-y-4">
         <div class="flex items-center gap-2 text-sm text-muted-foreground">
-          <a href="/resources" class="hover:text-foreground">Resources</a>
+          <a href="/resources" class="transition-all duration-300 hover:text-foreground hover:scale-105 hover:text-blue-600">Resources</a>
           <span>/</span>
           <span>Compute</span>
         </div>
         <div>
-          <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            Compute Resources
-          </h1>
+          <h1 class="text-3xl font-bold">Compute Resources</h1>
           <p class="text-lg text-muted-foreground">
             Manage virtual machines, containers, and serverless compute across all cloud providers.
           </p>
@@ -27,58 +26,58 @@ import Layout from '../../layouts/Layout.astro';
 
       <!-- Quick Stats -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/10 hover:scale-[1.02] hover:border-orange-500/20 group cursor-pointer">
           <div class="flex items-center gap-3">
-            <div class="p-2 bg-orange-100 rounded-lg">
-              <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-2 bg-orange-100 rounded-lg transition-all group-hover:scale-110 group-hover:bg-orange-200 group-hover:rotate-3">
+              <svg class="w-6 h-6 text-orange-600 group-hover:text-orange-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm text-muted-foreground">AWS EC2</p>
-              <p class="text-2xl font-bold">24 instances</p>
+              <p class="text-sm text-muted-foreground group-hover:text-orange-600/70 transition-colors">AWS EC2</p>
+              <p class="text-2xl font-bold group-hover:text-orange-600 transition-colors">24 instances</p>
             </div>
           </div>
         </div>
 
-        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:scale-[1.02] hover:border-blue-500/20 group cursor-pointer">
           <div class="flex items-center gap-3">
-            <div class="p-2 bg-blue-100 rounded-lg">
-              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-2 bg-blue-100 rounded-lg transition-all group-hover:scale-110 group-hover:bg-blue-200 group-hover:rotate-3">
+              <svg class="w-6 h-6 text-blue-600 group-hover:text-blue-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm text-muted-foreground">GCP Compute</p>
-              <p class="text-2xl font-bold">18 instances</p>
+              <p class="text-sm text-muted-foreground group-hover:text-blue-600/70 transition-colors">GCP Compute</p>
+              <p class="text-2xl font-bold group-hover:text-blue-600 transition-colors">18 instances</p>
             </div>
           </div>
         </div>
 
-        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:scale-[1.02] hover:border-blue-500/20 group cursor-pointer">
           <div class="flex items-center gap-3">
-            <div class="p-2 bg-blue-100 rounded-lg">
-              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-2 bg-blue-100 rounded-lg transition-all group-hover:scale-110 group-hover:bg-blue-200 group-hover:rotate-3">
+              <svg class="w-6 h-6 text-blue-600 group-hover:text-blue-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm text-muted-foreground">Azure VMs</p>
-              <p class="text-2xl font-bold">15 instances</p>
+              <p class="text-sm text-muted-foreground group-hover:text-blue-600/70 transition-colors">Azure VMs</p>
+              <p class="text-2xl font-bold group-hover:text-blue-600 transition-colors">15 instances</p>
             </div>
           </div>
         </div>
 
-        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/10 hover:scale-[1.02] hover:border-green-500/20 group cursor-pointer">
           <div class="flex items-center gap-3">
-            <div class="p-2 bg-green-100 rounded-lg">
-              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-2 bg-green-100 rounded-lg transition-all group-hover:scale-110 group-hover:bg-green-200 group-hover:rotate-3">
+              <svg class="w-6 h-6 text-green-600 group-hover:text-green-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
               </svg>
             </div>
             <div>
-              <p class="text-sm text-muted-foreground">Serverless</p>
-              <p class="text-2xl font-bold">142 functions</p>
+              <p class="text-sm text-muted-foreground group-hover:text-green-600/70 transition-colors">Serverless</p>
+              <p class="text-2xl font-bold group-hover:text-green-600 transition-colors">142 functions</p>
             </div>
           </div>
         </div>
@@ -87,91 +86,91 @@ import Layout from '../../layouts/Layout.astro';
       <!-- Provider Sections -->
       <div class="space-y-8">
         <!-- AWS Section -->
-        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/10 hover:scale-[1.01] hover:border-orange-500/20 group">
           <div class="flex items-center gap-3 mb-6">
-            <div class="p-2 bg-orange-100 rounded-lg">
-              <svg class="w-6 h-6 text-orange-600" fill="currentColor" viewBox="0 0 24 24">
+            <div class="p-2 bg-orange-100 rounded-lg transition-all group-hover:scale-110 group-hover:bg-orange-200">
+              <svg class="w-6 h-6 text-orange-600 group-hover:text-orange-700 transition-colors" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M6.763 10.036c.187.017.373.017.573.017.214 0 .427 0 .64-.017v1.137c-.213.017-.426.017-.64.017-.2 0-.386 0-.573-.017v-1.137zm.213-3.016c-.187-.017-.373-.017-.573-.017-.214 0-.427 0-.64.017V5.883c.213-.017.426-.017.64-.017.2 0 .386 0 .573.017v1.137z"/>
               </svg>
             </div>
-            <h2 class="text-xl font-semibold">Amazon Web Services (AWS)</h2>
-            <span class="px-2 py-1 bg-green-100 text-green-800 text-sm rounded-full">24 active</span>
+            <h2 class="text-xl font-semibold group-hover:text-orange-600 transition-colors">Amazon Web Services (AWS)</h2>
+            <span class="px-2 py-1 bg-green-100 text-green-800 text-sm rounded-full transition-all group-hover:scale-105 group-hover:bg-green-200">24 active</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">EC2 Instances</h3>
-              <p class="text-sm text-muted-foreground">Virtual machines and compute capacity</p>
-              <p class="text-lg font-semibold mt-2">24 running</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-orange-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-orange-600 transition-colors">EC2 Instances</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-orange-600/70 transition-colors">Virtual machines and compute capacity</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-orange-700 transition-colors">24 running</p>
             </div>
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">Lambda Functions</h3>
-              <p class="text-sm text-muted-foreground">Serverless compute functions</p>
-              <p class="text-lg font-semibold mt-2">67 functions</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-orange-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-orange-600 transition-colors">Lambda Functions</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-orange-600/70 transition-colors">Serverless compute functions</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-orange-700 transition-colors">67 functions</p>
             </div>
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">ECS/EKS</h3>
-              <p class="text-sm text-muted-foreground">Container orchestration services</p>
-              <p class="text-lg font-semibold mt-2">8 clusters</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-orange-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-orange-600 transition-colors">ECS/EKS</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-orange-600/70 transition-colors">Container orchestration services</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-orange-700 transition-colors">8 clusters</p>
             </div>
           </div>
         </div>
 
         <!-- GCP Section -->
-        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:scale-[1.01] hover:border-blue-500/20 group">
           <div class="flex items-center gap-3 mb-6">
-            <div class="p-2 bg-blue-100 rounded-lg">
-              <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+            <div class="p-2 bg-blue-100 rounded-lg transition-all group-hover:scale-110 group-hover:bg-blue-200">
+              <svg class="w-6 h-6 text-blue-600 group-hover:text-blue-700 transition-colors" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.9 8.6c0-.4.3-.7.7-.7s.7.3.7.7-.3.7-.7.7-.7-.3-.7-.7z"/>
               </svg>
             </div>
-            <h2 class="text-xl font-semibold">Google Cloud Platform (GCP)</h2>
-            <span class="px-2 py-1 bg-green-100 text-green-800 text-sm rounded-full">18 active</span>
+            <h2 class="text-xl font-semibold group-hover:text-blue-600 transition-colors">Google Cloud Platform (GCP)</h2>
+            <span class="px-2 py-1 bg-green-100 text-green-800 text-sm rounded-full transition-all group-hover:scale-105 group-hover:bg-green-200">18 active</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">Compute Engine</h3>
-              <p class="text-sm text-muted-foreground">Virtual machine instances</p>
-              <p class="text-lg font-semibold mt-2">18 running</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-blue-600 transition-colors">Compute Engine</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-blue-600/70 transition-colors">Virtual machine instances</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-blue-700 transition-colors">18 running</p>
             </div>
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">Cloud Functions</h3>
-              <p class="text-sm text-muted-foreground">Event-driven serverless functions</p>
-              <p class="text-lg font-semibold mt-2">43 functions</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-blue-600 transition-colors">Cloud Functions</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-blue-600/70 transition-colors">Event-driven serverless functions</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-blue-700 transition-colors">43 functions</p>
             </div>
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">GKE Clusters</h3>
-              <p class="text-sm text-muted-foreground">Kubernetes Engine clusters</p>
-              <p class="text-lg font-semibold mt-2">5 clusters</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-blue-600 transition-colors">GKE Clusters</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-blue-600/70 transition-colors">Kubernetes Engine clusters</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-blue-700 transition-colors">5 clusters</p>
             </div>
           </div>
         </div>
 
         <!-- Azure Section -->
-        <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:scale-[1.01] hover:border-blue-500/20 group">
           <div class="flex items-center gap-3 mb-6">
-            <div class="p-2 bg-blue-100 rounded-lg">
-              <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+            <div class="p-2 bg-blue-100 rounded-lg transition-all group-hover:scale-110 group-hover:bg-blue-200">
+              <svg class="w-6 h-6 text-blue-600 group-hover:text-blue-700 transition-colors" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M5.5 7.5h13v9h-13z"/>
               </svg>
             </div>
-            <h2 class="text-xl font-semibold">Microsoft Azure</h2>
-            <span class="px-2 py-1 bg-green-100 text-green-800 text-sm rounded-full">15 active</span>
+            <h2 class="text-xl font-semibold group-hover:text-blue-600 transition-colors">Microsoft Azure</h2>
+            <span class="px-2 py-1 bg-green-100 text-green-800 text-sm rounded-full transition-all group-hover:scale-105 group-hover:bg-green-200">15 active</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">Virtual Machines</h3>
-              <p class="text-sm text-muted-foreground">Scalable compute resources</p>
-              <p class="text-lg font-semibold mt-2">15 running</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-blue-600 transition-colors">Virtual Machines</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-blue-600/70 transition-colors">Scalable compute resources</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-blue-700 transition-colors">15 running</p>
             </div>
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">Azure Functions</h3>
-              <p class="text-sm text-muted-foreground">Serverless compute platform</p>
-              <p class="text-lg font-semibold mt-2">32 functions</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-blue-600 transition-colors">Azure Functions</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-blue-600/70 transition-colors">Serverless compute platform</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-blue-700 transition-colors">32 functions</p>
             </div>
-            <div class="p-4 bg-gray-50 rounded-lg">
-              <h3 class="font-medium mb-2">AKS Clusters</h3>
-              <p class="text-sm text-muted-foreground">Azure Kubernetes Service</p>
-              <p class="text-lg font-semibold mt-2">3 clusters</p>
+            <div class="p-4 bg-muted rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 group/card cursor-pointer">
+              <h3 class="font-medium mb-2 group-hover/card:text-blue-600 transition-colors">AKS Clusters</h3>
+              <p class="text-sm text-muted-foreground group-hover/card:text-blue-600/70 transition-colors">Azure Kubernetes Service</p>
+              <p class="text-lg font-semibold mt-2 group-hover/card:text-blue-700 transition-colors">3 clusters</p>
             </div>
           </div>
         </div>
@@ -179,18 +178,18 @@ import Layout from '../../layouts/Layout.astro';
 
       <!-- Quick Actions -->
       <div class="flex flex-wrap gap-4">
-        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg transition-all duration-300 hover:bg-blue-700 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20">
           Launch New Instance
         </button>
-        <button class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+        <button class="px-4 py-2 bg-gray-600 text-white rounded-lg transition-all duration-300 hover:bg-gray-700 hover:scale-105 hover:shadow-lg hover:shadow-gray-500/20">
           Manage Auto Scaling
         </button>
-        <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+        <button class="px-4 py-2 bg-green-600 text-white rounded-lg transition-all duration-300 hover:bg-green-700 hover:scale-105 hover:shadow-lg hover:shadow-green-500/20">
           View Detailed Table
         </button>
       </div>
     </div>
-  </main>
+  </DashboardLayout>
 </Layout>
 
 <style>

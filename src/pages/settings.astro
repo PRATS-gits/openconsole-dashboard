@@ -2,18 +2,17 @@
 title: "Settings"
 description: "Configure OpenConsole dashboard settings, integrations, and preferences"
 import Layout from '../layouts/Layout.astro';
+import DashboardLayout from '../components/dashboard/Layout';
 ---
 
 <Layout title="Settings - OpenConsole" description="Configure OpenConsole dashboard settings, integrations, and preferences">
-  <main class="min-h-screen bg-gradient-to-br from-gray-50 via-slate-50 to-zinc-50">
-    <div class="container mx-auto px-4 py-8 space-y-8">
+  <DashboardLayout client:load>
+    <div class="space-y-6">
       
       <!-- Page Header -->
       <div class="space-y-4">
         <div>
-          <h1 class="text-3xl font-bold bg-gradient-to-r from-gray-700 to-slate-600 bg-clip-text text-transparent">
-            Settings
-          </h1>
+          <h1 class="text-3xl font-bold">Settings</h1>
           <p class="text-lg text-muted-foreground">
             Configure your OpenConsole dashboard, cloud provider integrations, and personal preferences.
           </p>
@@ -24,24 +23,24 @@ import Layout from '../layouts/Layout.astro';
       <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
         <!-- Settings Sidebar -->
         <div class="lg:col-span-1">
-          <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-4">
+          <div class="bg-card border rounded-lg p-4">
             <nav class="space-y-2">
               <button class="w-full text-left px-3 py-2 bg-blue-50 text-blue-700 rounded-lg font-medium">
                 General
               </button>
-              <button class="w-full text-left px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
+              <button class="w-full text-left px-3 py-2 text-muted-foreground hover:bg-muted rounded-lg">
                 Cloud Providers
               </button>
-              <button class="w-full text-left px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
+              <button class="w-full text-left px-3 py-2 text-muted-foreground hover:bg-muted rounded-lg">
                 Notifications
               </button>
-              <button class="w-full text-left px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
+              <button class="w-full text-left px-3 py-2 text-muted-foreground hover:bg-muted rounded-lg">
                 Security
               </button>
-              <button class="w-full text-left px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
+              <button class="w-full text-left px-3 py-2 text-muted-foreground hover:bg-muted rounded-lg">
                 Integrations
               </button>
-              <button class="w-full text-left px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
+              <button class="w-full text-left px-3 py-2 text-muted-foreground hover:bg-muted rounded-lg">
                 Billing
               </button>
             </nav>
@@ -51,7 +50,7 @@ import Layout from '../layouts/Layout.astro';
         <!-- Settings Content -->
         <div class="lg:col-span-3 space-y-6">
           <!-- General Settings -->
-          <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <div class="bg-card border rounded-lg p-6">
             <h2 class="text-xl font-semibold mb-4">General Settings</h2>
             
             <!-- Theme Settings -->
@@ -125,7 +124,7 @@ import Layout from '../layouts/Layout.astro';
           </div>
 
           <!-- Cloud Provider Integration Status -->
-          <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <div class="bg-card border rounded-lg p-6">
             <h2 class="text-xl font-semibold mb-4">Cloud Provider Integrations</h2>
             
             <div class="space-y-4">
@@ -139,7 +138,7 @@ import Layout from '../layouts/Layout.astro';
                   </div>
                   <div>
                     <h3 class="font-medium">Amazon Web Services</h3>
-                    <p class="text-sm text-gray-600">Connected to 3 accounts</p>
+                    <p class="text-sm text-muted-foreground">Connected to 3 accounts</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-3">
@@ -160,7 +159,7 @@ import Layout from '../layouts/Layout.astro';
                   </div>
                   <div>
                     <h3 class="font-medium">Google Cloud Platform</h3>
-                    <p class="text-sm text-gray-600">Connected to 2 projects</p>
+                    <p class="text-sm text-muted-foreground">Connected to 2 projects</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-3">
@@ -181,7 +180,7 @@ import Layout from '../layouts/Layout.astro';
                   </div>
                   <div>
                     <h3 class="font-medium">Microsoft Azure</h3>
-                    <p class="text-sm text-gray-600">Connected to 1 subscription</p>
+                    <p class="text-sm text-muted-foreground">Connected to 1 subscription</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-3">
@@ -201,7 +200,7 @@ import Layout from '../layouts/Layout.astro';
           </div>
 
           <!-- Notification Settings -->
-          <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <div class="bg-card border rounded-lg p-6">
             <h2 class="text-xl font-semibold mb-4">Notification Settings</h2>
             
             <div class="space-y-6">
@@ -263,7 +262,7 @@ import Layout from '../layouts/Layout.astro';
                 <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
                   <div>
                     <p class="font-medium">Slack Workspace</p>
-                    <p class="text-sm text-gray-600">Send alerts to #cloud-alerts channel</p>
+                    <p class="text-sm text-muted-foreground">Send alerts to #cloud-alerts channel</p>
                   </div>
                   <button class="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700 transition-colors">
                     Connect Slack
@@ -280,14 +279,14 @@ import Layout from '../layouts/Layout.astro';
           </div>
 
           <!-- Team & Access -->
-          <div class="bg-white/70 backdrop-blur-sm rounded-lg border border-white/20 p-6">
+          <div class="bg-card border rounded-lg p-6">
             <h2 class="text-xl font-semibold mb-4">Team & Access Management</h2>
             
             <div class="space-y-4">
               <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
                 <div>
                   <h3 class="font-medium">Current Plan</h3>
-                  <p class="text-sm text-gray-600">Team Plan - 5 users included</p>
+                  <p class="text-sm text-muted-foreground">Team Plan - 5 users included</p>
                 </div>
                 <button class="px-3 py-1 bg-purple-600 text-white text-sm rounded hover:bg-purple-700 transition-colors">
                   Upgrade Plan
@@ -304,7 +303,7 @@ import Layout from '../layouts/Layout.astro';
                       </div>
                       <div>
                         <p class="font-medium">John Doe</p>
-                        <p class="text-sm text-gray-600">john@company.com</p>
+                        <p class="text-sm text-muted-foreground">john@company.com</p>
                       </div>
                     </div>
                     <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Admin</span>
@@ -317,7 +316,7 @@ import Layout from '../layouts/Layout.astro';
                       </div>
                       <div>
                         <p class="font-medium">Jane Smith</p>
-                        <p class="text-sm text-gray-600">jane@company.com</p>
+                        <p class="text-sm text-muted-foreground">jane@company.com</p>
                       </div>
                     </div>
                     <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Editor</span>
@@ -330,7 +329,7 @@ import Layout from '../layouts/Layout.astro';
                       </div>
                       <div>
                         <p class="font-medium">Bob Johnson</p>
-                        <p class="text-sm text-gray-600">bob@company.com</p>
+                        <p class="text-sm text-muted-foreground">bob@company.com</p>
                       </div>
                     </div>
                     <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">Viewer</span>
@@ -346,7 +345,7 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
     </div>
-  </main>
+  </DashboardLayout>
 </Layout>
 
 <style>

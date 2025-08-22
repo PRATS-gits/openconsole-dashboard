@@ -1,48 +1,49 @@
 ---
+title: "Workflow Management"
+description: "Manage CI/CD pipelines, task tracking, and automation workflows across all cloud providers"
+import Layout from '../layouts/Layout.astro';
+import DashboardLayout from '../components/dashboard/Layout';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Workflows - OpenConsole Dashboard</title>
-	</head>
-	<body>
-		<main class="min-h-screen bg-background">
-			<div class="container mx-auto p-6">
-				<div class="mb-6">
-					<h1 class="text-3xl font-bold text-foreground">Workflow Management</h1>
-					<p class="text-muted-foreground mt-2">
-						Manage CI/CD pipelines, task tracking, and automation workflows across all cloud providers
-					</p>
-				</div>
-				
-				<div id="workflow-root"></div>
-			</div>
-		</main>
+<Layout title="Workflows - OpenConsole" description="Manage CI/CD pipelines, task tracking, and automation workflows across all cloud providers">
+  <DashboardLayout client:load>
+    <div class="space-y-6">
+      <!-- Page Header -->
+      <div class="space-y-4">
+        <div>
+          <h1 class="text-3xl font-bold">Workflow Management</h1>
+          <p class="text-muted-foreground">
+            Manage CI/CD pipelines, task tracking, and automation workflows across all cloud providers
+          </p>
+        </div>
+      </div>
+      
+      <!-- Workflow Content Container -->
+      <div id="workflow-root" class="min-h-[400px]">
+        <!-- WorkflowManagement React component will be rendered here -->
+      </div>
+    </div>
+  </DashboardLayout>
+</Layout>
 
-		<script>
-			import WorkflowManagement from '../components/workflows/WorkflowManagement.tsx';
-			import { createRoot } from 'react-dom/client';
-			import React from 'react';
+<script>
+  import WorkflowManagement from '../components/workflows/WorkflowManagement.tsx';
+  import { createRoot } from 'react-dom/client';
+  import React from 'react';
 
-			const container = document.getElementById('workflow-root');
-			if (container) {
-				const root = createRoot(container);
-				root.render(React.createElement(WorkflowManagement, {
-					onTaskMove: (tasks) => {
-						console.log('Tasks moved:', tasks);
-					},
-					onTaskCreate: (task) => {
-						console.log('Task created:', task);
-					},
-					onPipelineAction: (action, pipeline) => {
-						console.log('Pipeline action:', action, pipeline);
-					}
-				}));
-			}
-		</script>
-	</body>
-</html>
+  const container = document.getElementById('workflow-root');
+  if (container) {
+    const root = createRoot(container);
+    root.render(React.createElement(WorkflowManagement, {
+      onTaskMove: (tasks) => {
+        console.log('Tasks moved:', tasks);
+      },
+      onTaskCreate: (task) => {
+        console.log('Task created:', task);
+      },
+      onPipelineAction: (action, pipeline) => {
+        console.log('Pipeline action:', action, pipeline);
+      }
+    }));
+  }
+</script>

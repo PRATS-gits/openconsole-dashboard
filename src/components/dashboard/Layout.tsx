@@ -3,7 +3,7 @@
  * OpenConsole Dashboard - Multi-Cloud Management Platform
  */
 
-import React, { useState, type ReactNode } from "react";
+import React, { useState, useEffect, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +16,13 @@ import {
   Cloud,
   Activity,
   BarChart3,
+  LayoutDashboard,
+  Server,
+  Shield,
+  Zap,
+  DollarSign,
+  GitBranch,
+  Monitor,
 } from "lucide-react";
 import {
   cloudProviders,
@@ -29,20 +36,36 @@ import { ThemeToggle } from "../ui/Themetoggle";
 export interface DashboardLayoutProps {
   children: ReactNode;
   activeProvider?: CloudProviderType;
+  activePage?: string;
   className?: string;
 }
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   children,
   activeProvider = "aws",
+  activePage,
   className,
 }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedProvider, setSelectedProvider] =
     useState<CloudProviderType>(activeProvider);
 
+  // Auto-detect active page from URL if not provided
+  const [currentPage, setCurrentPage] = useState(activePage || "/");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setCurrentPage(window.location.pathname);
+    }
+  }, []);
+
   const currentProvider = cloudProviders.find((p) => p.id === selectedProvider);
   const currentStats = mockDashboardStats[selectedProvider];
+
+  // Helper function to check if a page is active
+  const isPageActive = (path: string) => {
+    return currentPage === path || (path !== "/" && currentPage.startsWith(path));
+  };
 
   return (
     <ThemeProvider>
@@ -65,16 +88,21 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         >
           <div className="flex h-full flex-col">
             {/* Logo and Brand */}
-            <div className="flex items-center gap-3 p-6 border-b">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-                <Cloud className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <h1 className="text-lg font-bold">OpenConsole</h1>
-                <p className="text-xs text-muted-foreground">
-                  Multi-Cloud Dashboard
-                </p>
-              </div>
+            <div className="border-b">
+              <a
+                href="/"
+                className="flex items-center gap-3 p-6 transition-colors hover:bg-accent/50 group"
+              >
+                <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
+                  <Cloud className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-lg font-bold group-hover:text-primary transition-colors">OpenConsole</h1>
+                  <p className="text-xs text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+                    Multi-Cloud Dashboard
+                  </p>
+                </div>
+              </a>
             </div>
 
             {/* Cloud Provider Selection */}
@@ -89,15 +117,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                       key={provider.id}
                       onClick={() => setSelectedProvider(provider.id)}
                       className={cn(
-                        "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors",
+                        "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 group",
                         selectedProvider === provider.id
-                          ? "bg-primary text-primary-foreground"
-                          : "hover:bg-accent hover:text-accent-foreground"
+                          ? "bg-primary text-primary-foreground shadow-md"
+                          : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]"
                       )}
                     >
                       <div
                         className={cn(
-                          "w-6 h-6 rounded flex items-center justify-center",
+                          "w-6 h-6 rounded flex items-center justify-center transition-transform group-hover:scale-110",
                           `bg-gradient-to-r ${provider.gradient}`
                         )}
                       >
@@ -115,10 +143,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                       </div>
                       <div
                         className={cn(
-                          "w-2 h-2 rounded-full",
+                          "w-2 h-2 rounded-full transition-all group-hover:scale-125",
                           provider.status === "online"
-                            ? "bg-green-500"
-                            : "bg-red-500"
+                            ? "bg-green-500 group-hover:shadow-green-500/50 group-hover:shadow-lg"
+                            : "bg-red-500 group-hover:shadow-red-500/50 group-hover:shadow-lg"
                         )}
                       />
                     </button>
@@ -134,37 +162,42 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                   <div key={item.id}>
                     <a
                       href={item.path}
-                      className="w-full flex items-center gap-3 p-3 rounded-lg text-left hover:bg-accent hover:text-accent-foreground transition-colors"
+                      className={cn(
+                        "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 group",
+                        isPageActive(item.path)
+                          ? "bg-primary text-primary-foreground shadow-md"
+                          : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]"
+                      )}
                     >
-                      <div className="w-5 h-5 flex items-center justify-center">
+                      <div className="w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-110">
                         {item.icon === "layout-dashboard" && (
-                          <BarChart3 className="w-4 h-4" />
+                          <LayoutDashboard className="w-4 h-4" />
                         )}
-                        {item.icon === "server" && <Menu className="w-4 h-4" />}
+                        {item.icon === "server" && <Server className="w-4 h-4" />}
                         {item.icon === "activity" && (
                           <Activity className="w-4 h-4" />
                         )}
                         {item.icon === "shield" && (
-                          <Settings className="w-4 h-4" />
+                          <Shield className="w-4 h-4" />
                         )}
                         {item.icon === "zap" && (
-                          <Activity className="w-4 h-4" />
+                          <Zap className="w-4 h-4" />
                         )}
                         {item.icon === "dollar-sign" && (
-                          <BarChart3 className="w-4 h-4" />
+                          <DollarSign className="w-4 h-4" />
                         )}
                         {item.icon === "settings" && (
                           <Settings className="w-4 h-4" />
                         )}
                         {item.icon === "git-branch" && (
-                          <Activity className="w-4 h-4" />
+                          <GitBranch className="w-4 h-4" />
                         )}
                       </div>
                       <span className="flex-1 text-sm font-medium">
                         {item.label}
                       </span>
                       {item.badge && (
-                        <span className="bg-destructive text-destructive-foreground text-xs px-2 py-0.5 rounded-full">
+                        <span className="bg-destructive text-destructive-foreground text-xs px-2 py-0.5 rounded-full transition-transform group-hover:scale-110 animate-pulse">
                           {item.badge}
                         </span>
                       )}
@@ -175,7 +208,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                           <a
                             key={child.id}
                             href={child.path}
-                            className="w-full flex items-center gap-2 p-2 rounded text-left text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                            className={cn(
+                              "w-full flex items-center gap-2 p-2 rounded text-left text-sm transition-colors",
+                              isPageActive(child.path)
+                                ? "bg-accent text-accent-foreground"
+                                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                            )}
                           >
                             <span>{child.label}</span>
                           </a>

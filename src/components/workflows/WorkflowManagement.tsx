@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { 
   KanbanProvider, 
   KanbanBoard, 
@@ -27,11 +28,15 @@ import {
   MoreHorizontal,
   User,
   Calendar,
-  Activity
+  Activity,
+  Workflow,
+  ListTodo,
+  BarChart3
 } from 'lucide-react';
 import type { CloudProviderType } from '@/types/providers';
 import { getProviderColor, getProviderGradient } from '@/data/cloud-providers';
 import { cn } from '@/lib/utils';
+import WorkflowCanvas from './WorkflowCanvas';
 
 export interface WorkflowTask {
   id: string;
@@ -245,18 +250,23 @@ const formatDate = (date: Date): string => {
 // Task Card Component
 const TaskCard: React.FC<{ task: WorkflowTask }> = ({ task }) => {
   return (
-    <KanbanCard id={task.id} name={task.name} column={task.column}>
+    <KanbanCard 
+      id={task.id} 
+      name={task.name} 
+      column={task.column}
+      className="transition-all duration-300 hover:shadow-lg hover:scale-[1.02] hover:border-primary/30 group"
+    >
       <div className="space-y-3">
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <h4 className="font-medium text-sm">{task.name}</h4>
-            <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+            <h4 className="font-medium text-sm group-hover:text-primary transition-colors">{task.name}</h4>
+            <p className="text-xs text-muted-foreground mt-1 line-clamp-2 group-hover:text-muted-foreground/80 transition-colors">
               {task.description}
             </p>
           </div>
           <div
             className={cn(
-              'w-6 h-6 rounded flex items-center justify-center ml-2',
+              'w-6 h-6 rounded flex items-center justify-center ml-2 transition-all group-hover:scale-110',
               `bg-gradient-to-r ${getProviderGradient(task.provider)}`
             )}
           >
@@ -269,31 +279,38 @@ const TaskCard: React.FC<{ task: WorkflowTask }> = ({ task }) => {
         <div className="flex items-center gap-2">
           <Badge 
             variant="outline" 
-            className={cn('text-xs', getPriorityColor(task.priority))}
+            className={cn('text-xs transition-all group-hover:scale-105', getPriorityColor(task.priority))}
           >
             {task.priority}
           </Badge>
           {task.dueDate && (
-            <div className="flex items-center gap-1 text-xs text-muted-foreground">
-              <Calendar className="h-3 w-3" />
+            <div className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-primary/70 transition-colors">
+              <Calendar className="h-3 w-3 transition-transform group-hover:scale-110" />
               {formatDate(task.dueDate)}
             </div>
           )}
         </div>
 
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1">
-            <User className="h-3 w-3 text-muted-foreground" />
+          <div className="flex items-center gap-1 group-hover:text-primary/70 transition-colors">
+            <User className="h-3 w-3 text-muted-foreground transition-transform group-hover:scale-110" />
             <span className="text-xs text-muted-foreground">{task.assignee}</span>
           </div>
           <div className="flex gap-1">
             {task.tags.slice(0, 2).map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-xs">
+              <Badge 
+                key={tag} 
+                variant="secondary" 
+                className="text-xs transition-all group-hover:scale-105 group-hover:shadow-sm"
+              >
                 {tag}
               </Badge>
             ))}
             {task.tags.length > 2 && (
-              <Badge variant="secondary" className="text-xs">
+              <Badge 
+                variant="secondary" 
+                className="text-xs transition-all group-hover:scale-105 group-hover:shadow-sm"
+              >
                 +{task.tags.length - 2}
               </Badge>
             )}
@@ -321,17 +338,22 @@ const PipelineStatus: React.FC<{
       
       <div className="grid gap-3">
         {pipelines.map((pipeline) => (
-          <Card key={pipeline.id}>
+          <Card 
+            key={pipeline.id}
+            className="transition-all duration-300 hover:shadow-lg hover:scale-[1.01] hover:border-primary/30 group cursor-pointer"
+          >
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  {getStatusIcon(pipeline.status)}
+                  <div className="transition-transform group-hover:scale-110">
+                    {getStatusIcon(pipeline.status)}
+                  </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="font-medium">{pipeline.name}</h4>
+                      <h4 className="font-medium group-hover:text-primary transition-colors">{pipeline.name}</h4>
                       <div
                         className={cn(
-                          'w-4 h-4 rounded flex items-center justify-center',
+                          'w-4 h-4 rounded flex items-center justify-center transition-all group-hover:scale-110',
                           `bg-gradient-to-r ${getProviderGradient(pipeline.provider)}`
                         )}
                       >
@@ -340,15 +362,15 @@ const PipelineStatus: React.FC<{
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
                       <div className="flex items-center gap-1">
-                        <GitBranch className="h-3 w-3" />
+                        <GitBranch className="h-3 w-3 transition-transform group-hover:scale-110" />
                         {pipeline.branch}
                       </div>
                       <span>#{pipeline.commit}</span>
                       <span>by {pipeline.author}</span>
                       <div className="flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
+                        <Clock className="h-3 w-3 transition-transform group-hover:scale-110" />
                         {formatDuration(pipeline.duration)}
                       </div>
                     </div>
@@ -356,15 +378,28 @@ const PipelineStatus: React.FC<{
                 </div>
                 
                 <div className="flex items-center gap-2">
-                  <Badge variant="secondary">{pipeline.tasks} tasks</Badge>
-                  <Button variant="ghost" size="sm">
+                  <Badge 
+                    variant="secondary" 
+                    className="transition-all group-hover:scale-105 group-hover:shadow-sm"
+                  >
+                    {pipeline.tasks} tasks
+                  </Badge>
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    className="transition-all hover:scale-110 hover:bg-accent/50"
+                  >
                     {pipeline.status === 'running' ? (
                       <Pause className="h-4 w-4" />
                     ) : (
                       <Play className="h-4 w-4" />
                     )}
                   </Button>
-                  <Button variant="ghost" size="sm">
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    className="transition-all hover:scale-110 hover:bg-accent/50"
+                  >
                     <MoreHorizontal className="h-4 w-4" />
                   </Button>
                 </div>
@@ -431,52 +466,124 @@ export const WorkflowManagement: React.FC<WorkflowManagementProps> = ({
         onPipelineAction={onPipelineAction}
       />
 
-      {/* Kanban Board */}
-      <div>
-        <h3 className="text-lg font-semibold mb-4">Task Board</h3>
-        <div className="h-96 overflow-hidden">
-          <KanbanProvider
-            columns={columns}
-            data={filteredTasks}
-            onDataChange={handleDataChange}
-            onDragEnd={handleDragEnd}
-          >
-            {(column) => (
-              <KanbanBoard key={column.id} id={column.id}>
-                <KanbanHeader className="flex items-center justify-between">
-                  <span>{column.name}</span>
-                  <Badge variant="secondary" className="ml-2">
-                    {filteredTasks.filter(task => task.column === column.id).length}
-                  </Badge>
-                </KanbanHeader>
-                <KanbanCards id={column.id}>
-                  {(item) => <TaskCard key={item.id} task={item as WorkflowTask} />}
-                </KanbanCards>
-              </KanbanBoard>
-            )}
-          </KanbanProvider>
-        </div>
-      </div>
+      {/* Main Content Tabs */}
+      <Tabs defaultValue="canvas" className="space-y-4">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="canvas" className="flex items-center gap-2">
+            <Workflow className="h-4 w-4" />
+            Pipeline Canvas
+          </TabsTrigger>
+          <TabsTrigger value="tasks" className="flex items-center gap-2">
+            <ListTodo className="h-4 w-4" />
+            Task Board
+          </TabsTrigger>
+          <TabsTrigger value="analytics" className="flex items-center gap-2">
+            <BarChart3 className="h-4 w-4" />
+            Analytics
+          </TabsTrigger>
+        </TabsList>
 
-      {/* Task Statistics */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        {columns.map((column) => {
-          const columnTasks = filteredTasks.filter(task => task.column === column.id);
-          return (
-            <Card key={column.id}>
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">{column.name}</p>
-                    <p className="text-2xl font-bold">{columnTasks.length}</p>
+        {/* Pipeline Canvas Tab */}
+        <TabsContent value="canvas" className="space-y-4">
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Visual Pipeline Editor</h3>
+            <WorkflowCanvas
+              className="mb-4"
+              onNodeClick={(event, node) => {
+                console.log('Node clicked:', node);
+              }}
+              onEdgeClick={(event, edge) => {
+                console.log('Edge clicked:', edge);
+              }}
+            />
+          </div>
+        </TabsContent>
+
+        {/* Task Board Tab */}
+        <TabsContent value="tasks" className="space-y-4">
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Task Board</h3>
+            <div className="h-96 overflow-hidden">
+              <KanbanProvider
+                columns={columns}
+                data={filteredTasks}
+                onDataChange={handleDataChange}
+                onDragEnd={handleDragEnd}
+              >
+                {(column) => (
+                  <KanbanBoard key={column.id} id={column.id}>
+                    <KanbanHeader className="flex items-center justify-between">
+                      <span>{column.name}</span>
+                      <Badge variant="secondary" className="ml-2">
+                        {filteredTasks.filter(task => task.column === column.id).length}
+                      </Badge>
+                    </KanbanHeader>
+                    <KanbanCards id={column.id}>
+                      {(item) => <TaskCard key={item.id} task={item as WorkflowTask} />}
+                    </KanbanCards>
+                  </KanbanBoard>
+                )}
+              </KanbanProvider>
+            </div>
+          </div>
+        </TabsContent>
+
+        {/* Analytics Tab */}
+        <TabsContent value="analytics" className="space-y-4">
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Workflow Analytics</h3>
+            
+            {/* Task Statistics */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+              {columns.map((column) => {
+                const columnTasks = filteredTasks.filter(task => task.column === column.id);
+                return (
+                  <Card key={column.id}>
+                    <CardContent className="p-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-sm text-muted-foreground">{column.name}</p>
+                          <p className="text-2xl font-bold">{columnTasks.length}</p>
+                        </div>
+                        <div className={cn('w-8 h-8 rounded-full', column.color)} />
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+
+            {/* Pipeline Performance */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Pipeline Performance</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="text-center">
+                    <p className="text-2xl font-bold text-green-600">
+                      {filteredPipelines.filter(p => p.status === 'success').length}
+                    </p>
+                    <p className="text-sm text-muted-foreground">Successful</p>
                   </div>
-                  <div className={cn('w-8 h-8 rounded-full', column.color)} />
+                  <div className="text-center">
+                    <p className="text-2xl font-bold text-red-600">
+                      {filteredPipelines.filter(p => p.status === 'failed').length}
+                    </p>
+                    <p className="text-sm text-muted-foreground">Failed</p>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-2xl font-bold text-blue-600">
+                      {filteredPipelines.filter(p => p.status === 'running').length}
+                    </p>
+                    <p className="text-sm text-muted-foreground">Running</p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
-          );
-        })}
-      </div>
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 };

@@ -26,6 +26,7 @@
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
     "@uidotdev/usehooks": "^2.4.1",
+    "@xyflow/react": "^12.8.4",
     "astro": "^5.12.9",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
