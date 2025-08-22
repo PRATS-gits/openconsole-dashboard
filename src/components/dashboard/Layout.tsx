@@ -1,17 +1,39 @@
 /**
- * Dashboard Layout Component
+ * Professional Dashboard Layout Component - Phase 1 Implementation
  * OpenConsole Dashboard - Multi-Cloud Management Platform
+ * 
+ * Features:
+ * - Professional navbar with Origin UI navigation patterns
+ * - Collapsible sidebar with smooth animations
+ * - Admin avatar dropdown for admin navigation
+ * - Enhanced provider switching interface
+ * - Mobile-first responsive design
  */
 
 import React, { useState, useEffect, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { 
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Menu,
   Search,
   Bell,
   User,
   ChevronDown,
+  ChevronRight,
   Settings,
   Cloud,
   Activity,
@@ -23,6 +45,11 @@ import {
   DollarSign,
   GitBranch,
   Monitor,
+  PanelLeftClose,
+  PanelLeftOpen,
+  UserCog,
+  LogOut,
+  CreditCard,
 } from "lucide-react";
 import {
   cloudProviders,
@@ -47,8 +74,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   className,
 }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [selectedProvider, setSelectedProvider] =
-    useState<CloudProviderType>(activeProvider);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [selectedProvider, setSelectedProvider] = useState<CloudProviderType>(activeProvider);
+  const [resourcesExpanded, setResourcesExpanded] = useState(false);
 
   // Auto-detect active page from URL if not provided
   const [currentPage, setCurrentPage] = useState(activePage || "/");
@@ -67,11 +95,32 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     return currentPage === path || (path !== "/" && currentPage.startsWith(path));
   };
 
+  // Filter navigation items to move settings to bottom
+  const mainNavigationItems = navigationItems.filter(item => item.id !== 'settings');
+  const settingsItem = navigationItems.find(item => item.id === 'settings');
+
+  // Icon rendering helper
+  const renderIcon = (iconName: string, className: string = "w-4 h-4") => {
+    const icons = {
+      "layout-dashboard": LayoutDashboard,
+      "server": Server,
+      "activity": Activity,
+      "shield": Shield,
+      "zap": Zap,
+      "dollar-sign": DollarSign,
+      "settings": Settings,
+      "git-branch": GitBranch,
+      "monitor": Monitor,
+    };
+    
+    const IconComponent = icons[iconName as keyof typeof icons] || Server;
+    return <IconComponent className={className} />;
+  };
+
   return (
     <ThemeProvider>
       <div className={cn("min-h-screen bg-background", className)}>
         {/* Mobile sidebar backdrop */}
-        
         {sidebarOpen && (
           <div
             className="fixed inset-0 z-40 bg-black/50 lg:hidden"
@@ -79,11 +128,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           />
         )}
 
-        {/* Sidebar */}
+        {/* Professional Sidebar */}
         <aside
           className={cn(
-            "fixed inset-y-0 left-0 z-50 w-64 transform bg-card border-r transition-transform duration-300 ease-in-out lg:translate-x-0",
-            sidebarOpen ? "translate-x-0" : "-translate-x-full"
+            "fixed inset-y-0 left-0 z-50 bg-card border-r transition-all duration-300 ease-in-out lg:translate-x-0",
+            sidebarCollapsed ? "w-16" : "w-64",
+            sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           )}
         >
           <div className="flex h-full flex-col">
@@ -91,174 +141,219 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             <div className="border-b">
               <a
                 href="/"
-                className="flex items-center gap-3 p-6 transition-colors hover:bg-accent/50 group"
+                className={cn(
+                  "flex items-center gap-3 p-6 transition-all duration-300 hover:bg-accent/50 group",
+                  sidebarCollapsed && "justify-center p-4"
+                )}
               >
                 <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
                   <Cloud className="w-5 h-5 text-white" />
                 </div>
-                <div>
-                  <h1 className="text-lg font-bold group-hover:text-primary transition-colors">OpenConsole</h1>
-                  <p className="text-xs text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
-                    Multi-Cloud Dashboard
-                  </p>
-                </div>
+                {!sidebarCollapsed && (
+                  <div className="transition-opacity duration-300">
+                    <h1 className="text-lg font-bold group-hover:text-primary transition-colors">
+                      OpenConsole
+                    </h1>
+                    <p className="text-xs text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+                      Multi-Cloud Dashboard
+                    </p>
+                  </div>
+                )}
               </a>
             </div>
 
+            {/* Sidebar Toggle */}
+            <div className="border-b px-4 py-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                className={cn(
+                  "w-full justify-start transition-all duration-300",
+                  sidebarCollapsed && "justify-center"
+                )}
+              >
+                {sidebarCollapsed ? (
+                  <PanelLeftOpen className="w-4 h-4" />
+                ) : (
+                  <>
+                    <PanelLeftClose className="w-4 h-4 mr-2" />
+                    <span className="text-xs">Collapse</span>
+                  </>
+                )}
+              </Button>
+            </div>
+
             {/* Cloud Provider Selection */}
-            <div className="p-4 border-b">
-              <div className="space-y-2">
-                <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                  Cloud Provider
-                </label>
-                <div className="space-y-1">
-                  {cloudProviders.map((provider) => (
-                    <button
-                      key={provider.id}
-                      onClick={() => setSelectedProvider(provider.id)}
-                      className={cn(
-                        "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 group",
-                        selectedProvider === provider.id
-                          ? "bg-primary text-primary-foreground shadow-md"
-                          : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]"
-                      )}
-                    >
-                      <div
+            {!sidebarCollapsed && (
+              <div className="p-4 border-b">
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    Cloud Provider
+                  </label>
+                  <div className="space-y-1">
+                    {cloudProviders.map((provider) => (
+                      <button
+                        key={provider.id}
+                        onClick={() => setSelectedProvider(provider.id)}
                         className={cn(
-                          "w-6 h-6 rounded flex items-center justify-center transition-transform group-hover:scale-110",
-                          `bg-gradient-to-r ${provider.gradient}`
+                          "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 group",
+                          selectedProvider === provider.id
+                            ? "bg-primary text-primary-foreground shadow-md"
+                            : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]"
                         )}
                       >
-                        <span className="text-white text-xs font-bold">
-                          {provider.name.toUpperCase().slice(0, 2)}
-                        </span>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium truncate">
-                          {provider.displayName}
-                        </p>
-                        <p className="text-xs text-muted-foreground truncate">
-                          {provider.region}
-                        </p>
-                      </div>
-                      <div
-                        className={cn(
-                          "w-2 h-2 rounded-full transition-all group-hover:scale-125",
-                          provider.status === "online"
-                            ? "bg-green-500 group-hover:shadow-green-500/50 group-hover:shadow-lg"
-                            : "bg-red-500 group-hover:shadow-red-500/50 group-hover:shadow-lg"
-                        )}
-                      />
-                    </button>
-                  ))}
+                        <div
+                          className={cn(
+                            "w-6 h-6 rounded flex items-center justify-center transition-transform group-hover:scale-110",
+                            `bg-gradient-to-r ${provider.gradient}`
+                          )}
+                        >
+                          <span className="text-white text-xs font-bold">
+                            {provider.name.toUpperCase().slice(0, 2)}
+                          </span>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium truncate">
+                            {provider.displayName}
+                          </p>
+                          <p className="text-xs text-muted-foreground truncate">
+                            {provider.region}
+                          </p>
+                        </div>
+                        <div
+                          className={cn(
+                            "w-2 h-2 rounded-full transition-all group-hover:scale-125",
+                            provider.status === "online"
+                              ? "bg-green-500 group-hover:shadow-green-500/50 group-hover:shadow-lg"
+                              : "bg-red-500 group-hover:shadow-red-500/50 group-hover:shadow-lg"
+                          )}
+                        />
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Navigation Menu */}
             <nav className="flex-1 p-4 overflow-y-auto">
               <div className="space-y-1">
-                {navigationItems.map((item) => (
+                {mainNavigationItems.map((item) => (
                   <div key={item.id}>
-                    <a
-                      href={item.path}
-                      className={cn(
-                        "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 group",
-                        isPageActive(item.path)
-                          ? "bg-primary text-primary-foreground shadow-md"
-                          : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]"
-                      )}
-                    >
-                      <div className="w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-110">
-                        {item.icon === "layout-dashboard" && (
-                          <LayoutDashboard className="w-4 h-4" />
-                        )}
-                        {item.icon === "server" && <Server className="w-4 h-4" />}
-                        {item.icon === "activity" && (
-                          <Activity className="w-4 h-4" />
-                        )}
-                        {item.icon === "shield" && (
-                          <Shield className="w-4 h-4" />
-                        )}
-                        {item.icon === "zap" && (
-                          <Zap className="w-4 h-4" />
-                        )}
-                        {item.icon === "dollar-sign" && (
-                          <DollarSign className="w-4 h-4" />
-                        )}
-                        {item.icon === "settings" && (
-                          <Settings className="w-4 h-4" />
-                        )}
-                        {item.icon === "git-branch" && (
-                          <GitBranch className="w-4 h-4" />
-                        )}
-                      </div>
-                      <span className="flex-1 text-sm font-medium">
-                        {item.label}
-                      </span>
-                      {item.badge && (
-                        <span className="bg-destructive text-destructive-foreground text-xs px-2 py-0.5 rounded-full transition-transform group-hover:scale-110 animate-pulse">
-                          {item.badge}
-                        </span>
-                      )}
-                    </a>
-                    {item.children && (
-                      <div className="ml-8 mt-1 space-y-1">
-                        {item.children.map((child) => (
-                          <a
-                            key={child.id}
-                            href={child.path}
+                    {item.children ? (
+                      <Collapsible
+                        open={resourcesExpanded}
+                        onOpenChange={setResourcesExpanded}
+                      >
+                        <CollapsibleTrigger asChild>
+                          <button
                             className={cn(
-                              "w-full flex items-center gap-2 p-2 rounded text-left text-sm transition-colors",
-                              isPageActive(child.path)
-                                ? "bg-accent text-accent-foreground"
-                                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                              "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 group",
+                              isPageActive(item.path)
+                                ? "bg-primary text-primary-foreground shadow-md"
+                                : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]",
+                              sidebarCollapsed && "justify-center"
                             )}
                           >
-                            <span>{child.label}</span>
-                          </a>
-                        ))}
-                      </div>
+                            <div className="w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-110">
+                              {renderIcon(item.icon)}
+                            </div>
+                            {!sidebarCollapsed && (
+                              <>
+                                <span className="flex-1 text-sm font-medium">
+                                  {item.label}
+                                </span>
+                                <ChevronRight
+                                  className={cn(
+                                    "w-4 h-4 transition-transform duration-200",
+                                    resourcesExpanded && "rotate-90"
+                                  )}
+                                />
+                              </>
+                            )}
+                          </button>
+                        </CollapsibleTrigger>
+                        {!sidebarCollapsed && (
+                          <CollapsibleContent className="ml-8 mt-1 space-y-1">
+                            {item.children.map((child) => (
+                              <a
+                                key={child.id}
+                                href={child.path}
+                                className={cn(
+                                  "w-full flex items-center gap-2 p-2 rounded text-left text-sm transition-all duration-200 hover:scale-[1.02]",
+                                  isPageActive(child.path)
+                                    ? "bg-accent text-accent-foreground font-medium"
+                                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                                )}
+                              >
+                                <span>{child.label}</span>
+                              </a>
+                            ))}
+                          </CollapsibleContent>
+                        )}
+                      </Collapsible>
+                    ) : (
+                      <a
+                        href={item.path}
+                        className={cn(
+                          "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 group",
+                          isPageActive(item.path)
+                            ? "bg-primary text-primary-foreground shadow-md"
+                            : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]",
+                          sidebarCollapsed && "justify-center"
+                        )}
+                      >
+                        <div className="w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-110">
+                          {renderIcon(item.icon)}
+                        </div>
+                        {!sidebarCollapsed && (
+                          <span className="flex-1 text-sm font-medium">
+                            {item.label}
+                          </span>
+                        )}
+                        {item.badge && !sidebarCollapsed && (
+                          <span className="bg-destructive text-destructive-foreground text-xs px-2 py-0.5 rounded-full transition-transform group-hover:scale-110 animate-pulse">
+                            {item.badge}
+                          </span>
+                        )}
+                      </a>
                     )}
                   </div>
                 ))}
               </div>
             </nav>
 
-            {/* Provider Stats */}
-            <div className="p-4 border-t">
-              <div className="bg-accent/50 rounded-lg p-3">
-                <div className="flex items-center gap-2 mb-2">
-                  <div
-                    className={cn(
-                      "w-4 h-4 rounded",
-                      `bg-gradient-to-r ${currentProvider?.gradient}`
-                    )}
-                  />
-                  <span className="text-sm font-medium">
-                    {currentProvider?.displayName}
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div>
-                    <p className="text-muted-foreground">Resources</p>
-                    <p className="font-medium">{currentStats.totalResources}</p>
+            {/* Settings at Bottom */}
+            {settingsItem && (
+              <div className="p-4 border-t">
+                <a
+                  href={settingsItem.path}
+                  className={cn(
+                    "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-all duration-200 group",
+                    isPageActive(settingsItem.path)
+                      ? "bg-primary text-primary-foreground shadow-md"
+                      : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]",
+                    sidebarCollapsed && "justify-center"
+                  )}
+                >
+                  <div className="w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-110">
+                    {renderIcon(settingsItem.icon)}
                   </div>
-                  <div>
-                    <p className="text-muted-foreground">Cost/Month</p>
-                    <p className="font-medium">
-                      ${currentStats.monthlyCost.toFixed(0)}
-                    </p>
-                  </div>
-                </div>
+                  {!sidebarCollapsed && (
+                    <span className="flex-1 text-sm font-medium">
+                      {settingsItem.label}
+                    </span>
+                  )}
+                </a>
               </div>
-            </div>
+            )}
           </div>
         </aside>
 
         {/* Main content area */}
-        <div className="lg:ml-64">
-          {/* Header */}
+        <div className={cn("transition-all duration-300", sidebarCollapsed ? "lg:ml-16" : "lg:ml-64")}>
+          {/* Professional Header/Navbar */}
           <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-6">
             {/* Mobile menu button */}
             <Button
@@ -271,13 +366,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               <span className="sr-only">Toggle navigation menu</span>
             </Button>
 
-            {/* Search bar */}
+            {/* Enhanced Search bar */}
             <div className="relative flex-1 max-w-md">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="search"
-                placeholder="Search resources, services..."
-                className="w-full rounded-lg border border-input bg-background pl-10 pr-4 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                placeholder="Search resources, services, documentation..."
+                className="w-full rounded-lg border border-input bg-background pl-10 pr-4 py-2 text-sm ring-offset-background transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:border-ring/50"
               />
             </div>
 
@@ -292,18 +387,53 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 <span className="sr-only">Notifications</span>
               </Button>
 
-              {/* User menu */}
-              <Button variant="ghost" className="flex items-center gap-2 px-3">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
-                  <User className="w-4 h-4 text-white" />
-                </div>
-                <span className="hidden md:block text-sm font-medium">
-                  Admin
-                </span>
-                <ChevronDown className="h-4 w-4" />
-              </Button>
+              {/* Professional Admin Avatar Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="flex items-center gap-2 px-3 h-10">
+                    <Avatar className="w-8 h-8">
+                      <AvatarImage src="/admin-avatar.png" alt="Admin" />
+                      <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                        AD
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="hidden md:block text-left">
+                      <p className="text-sm font-medium">Admin User</p>
+                      <p className="text-xs text-muted-foreground">admin@openconsole.dev</p>
+                    </div>
+                    <ChevronDown className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel>Admin Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <a href="/admin" className="flex items-center gap-2 cursor-pointer">
+                      <UserCog className="w-4 h-4" />
+                      Admin Dashboard
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <a href="/admin/accounts" className="flex items-center gap-2 cursor-pointer">
+                      <User className="w-4 h-4" />
+                      User Management
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <a href="/admin/billing" className="flex items-center gap-2 cursor-pointer">
+                      <CreditCard className="w-4 h-4" />
+                      Billing & Plans
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="text-destructive">
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
 
-              <ThemeToggle/> 
+              <ThemeToggle />
             </div>
           </header>
 
