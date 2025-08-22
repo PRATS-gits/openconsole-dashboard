@@ -1,0 +1,10 @@
+---
+import SecurityAuditPage from '../../components/admin/SecurityAuditPage';
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = true;
+---
+
+<Layout title="Security & Audit - Admin - OpenConsole">
+  <SecurityAuditPage client:load />
+</Layout>

@@ -1,0 +1,10 @@
+---
+import AdminDashboard from '../../components/admin/AdminDashboard';
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = true;
+---
+
+<Layout title="Admin Dashboard - OpenConsole">
+  <AdminDashboard client:load />
+</Layout>
