@@ -67,7 +67,7 @@ This is a **production-ready, enterprise-grade** application featuring:
 
 1. Clone the repository:
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/PRATS-gits/openconsole-dashboard.git
    cd openconsole-dashboard
    ```
 
