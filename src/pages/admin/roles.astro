@@ -1,10 +1,13 @@
 ---
 import RolesPermissionsPage from '../../components/admin/RolesPermissionsPage';
 import Layout from '../../layouts/Layout.astro';
+import DashboardLayout from '../../components/dashboard/Layout';
 
 export const prerender = true;
 ---
 
 <Layout title="Roles & Permissions - Admin - OpenConsole">
-  <RolesPermissionsPage client:load />
+  <DashboardLayout client:load activePage="/admin/roles" isAdminMode={true}>
+    <RolesPermissionsPage client:load />
+  </DashboardLayout>
 </Layout>

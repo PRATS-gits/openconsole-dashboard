@@ -65,6 +65,7 @@ export interface DashboardLayoutProps {
   activeProvider?: CloudProviderType;
   activePage?: string;
   className?: string;
+  isAdminMode?: boolean;
 }
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
@@ -72,6 +73,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   activeProvider = "aws",
   activePage,
   className,
+  isAdminMode,
 }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -96,9 +98,59 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     return currentPage === path || (path !== "/" && currentPage.startsWith(path));
   };
 
+  // Auto-detect admin mode if not explicitly set
+  const detectedAdminMode = isAdminMode || (activePage && activePage.startsWith('/admin'));
+
+  // Admin navigation items
+  const adminNavigationItems = [
+    {
+      id: 'admin-dashboard',
+      label: 'Dashboard',
+      icon: 'layout-dashboard',
+      path: '/admin',
+      badge: undefined,
+      children: undefined,
+    },
+    {
+      id: 'admin-accounts',
+      label: 'User Accounts',
+      icon: 'user',
+      path: '/admin/accounts',
+      badge: undefined,
+      children: undefined,
+    },
+    {
+      id: 'admin-roles',
+      label: 'Roles & Permissions',
+      icon: 'settings',
+      path: '/admin/roles',
+      badge: undefined,
+      children: undefined,
+    },
+    {
+      id: 'admin-security',
+      label: 'Security & Audit',
+      icon: 'shield',
+      path: '/admin/security',
+      badge: undefined,
+      children: undefined,
+    },
+    {
+      id: 'admin-system',
+      label: 'System Settings',
+      icon: 'settings',
+      path: '/admin/system',
+      badge: undefined,
+      children: undefined,
+    },
+  ];
+
+  // Choose navigation items based on mode
+  const currentNavigationItems = detectedAdminMode ? adminNavigationItems : navigationItems;
+  
   // Filter navigation items to move settings to bottom
-  const mainNavigationItems = navigationItems.filter(item => item.id !== 'settings');
-  const settingsItem = navigationItems.find(item => item.id === 'settings');
+  const mainNavigationItems = currentNavigationItems.filter(item => item.id !== 'settings');
+  const settingsItem = currentNavigationItems.find(item => item.id === 'settings');
 
   // Determine if sidebar should show expanded content (either not collapsed or hovered)
   const shouldShowSidebarContent = !sidebarCollapsed || sidebarHovered;
@@ -115,6 +167,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       "settings": Settings,
       "git-branch": GitBranch,
       "monitor": Monitor,
+      "user": User,
     };
     
     const IconComponent = icons[iconName as keyof typeof icons] || Server;
@@ -147,7 +200,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             {/* Logo and Brand */}
             <div className="border-b">
               <a
-                href="/"
+                href={detectedAdminMode ? "/" : "/"}
                 className={cn(
                   "flex items-center gap-3 p-6 transition-all duration-300 hover:bg-accent/50 group",
                   !shouldShowSidebarContent && "justify-center p-4"
@@ -162,7 +215,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                       OpenConsole
                     </h1>
                     <p className="text-xs text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
-                      Multi-Cloud Dashboard
+                      {detectedAdminMode ? "Admin Panel" : "Multi-Cloud Dashboard"}
                     </p>
                   </div>
                 )}
@@ -170,7 +223,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             </div>
 
             {/* Cloud Provider Selection */}
-            {shouldShowSidebarContent && (
+            {shouldShowSidebarContent && !detectedAdminMode && (
               <div className="p-4 border-b">
                 <div className="space-y-2">
                   <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">

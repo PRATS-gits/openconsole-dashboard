@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import AdminLayout from './AdminLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -87,11 +86,18 @@ export default function RolesPermissionsPage() {
   };
 
   return (
-    <AdminLayout 
-      currentPage="roles" 
-      title="Roles & Permissions" 
-      description="Manage user roles and access control permissions"
-    >
+    <div className="flex-1 space-y-6 p-6">
+      {/* Page Header */}
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
+          <Shield className="h-8 w-8" />
+          Roles & Permissions
+        </h1>
+        <p className="text-muted-foreground">
+          Manage user roles and access control permissions
+        </p>
+      </div>
+
       <div className="space-y-6">
         {/* Role Statistics */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -409,9 +415,9 @@ export default function RolesPermissionsPage() {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
-        </Tabs>
+        </TabsContent>
+      </Tabs>
       </div>
-    </AdminLayout>
+    </div>
   );
 }

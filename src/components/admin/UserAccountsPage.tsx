@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import AdminLayout from './AdminLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -39,22 +38,22 @@ import {
   RefreshCw,
   Settings
 } from 'lucide-react';
-import { users, roles } from '@/data/admin-data';
+import { mockUsers as users, mockRoles as roles } from '@/data/admin-data';
 import type { User, Role } from '@/types/admin';
 
 const statusColors = {
   active: 'bg-green-100 text-green-800 border-green-200',
   inactive: 'bg-gray-100 text-gray-800 border-gray-200',
   suspended: 'bg-red-100 text-red-800 border-red-200',
-  pending: 'bg-yellow-100 text-yellow-800 border-yellow-200'
+  pending_activation: 'bg-yellow-100 text-yellow-800 border-yellow-200'
 };
 
 const roleColors = {
-  'super-admin': 'bg-purple-100 text-purple-800 border-purple-200',
+  'super_admin': 'bg-purple-100 text-purple-800 border-purple-200',
   'admin': 'bg-blue-100 text-blue-800 border-blue-200',
-  'manager': 'bg-green-100 text-green-800 border-green-200',
-  'analyst': 'bg-orange-100 text-orange-800 border-orange-200',
-  'viewer': 'bg-gray-100 text-gray-800 border-gray-200'
+  'editor': 'bg-green-100 text-green-800 border-green-200',
+  'viewer': 'bg-gray-100 text-gray-800 border-gray-200',
+  'guest': 'bg-orange-100 text-orange-800 border-orange-200'
 };
 
 export default function UserAccountsPage() {
@@ -81,19 +80,20 @@ export default function UserAccountsPage() {
     active: users.filter(u => u.status === 'active').length,
     inactive: users.filter(u => u.status === 'inactive').length,
     suspended: users.filter(u => u.status === 'suspended').length,
-    pending: users.filter(u => u.status === 'pending').length
+    pending: users.filter(u => u.status === 'pending_activation').length
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+  const formatDate = (date: Date) => {
+    return date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
     });
   };
 
-  const formatLastActivity = (dateString: string) => {
-    const date = new Date(dateString);
+  const formatLastActivity = (date: Date | null) => {
+    if (!date) return 'Never';
+    
     const now = new Date();
     const diffMs = now.getTime() - date.getTime();
     const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
@@ -102,15 +102,22 @@ export default function UserAccountsPage() {
     if (diffDays === 1) return 'Yesterday';
     if (diffDays < 7) return `${diffDays} days ago`;
     if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
-    return formatDate(dateString);
+    return formatDate(date);
   };
 
   return (
-    <AdminLayout 
-      currentPage="accounts" 
-      title="User Accounts" 
-      description="Manage user accounts, roles, and permissions"
-    >
+    <div className="flex-1 space-y-6 p-6">
+      {/* Page Header */}
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
+          <Users className="h-8 w-8" />
+          User Accounts
+        </h1>
+        <p className="text-muted-foreground">
+          Manage user accounts, roles, and permissions
+        </p>
+      </div>
+
       <div className="space-y-6">
         {/* User Statistics */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
@@ -237,7 +244,7 @@ export default function UserAccountsPage() {
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
                 <option value="suspended">Suspended</option>
-                <option value="pending">Pending</option>
+                <option value="pending_activation">Pending</option>
               </select>
             </div>
 
@@ -284,7 +291,7 @@ export default function UserAccountsPage() {
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm text-muted-foreground">
-                        {formatLastActivity(user.lastActivity)}
+                        {formatLastActivity(user.lastLogin)}
                       </TableCell>
                       <TableCell className="text-sm text-muted-foreground">
                         {formatDate(user.createdAt)}
@@ -357,7 +364,7 @@ export default function UserAccountsPage() {
           <CardContent>
             <div className="space-y-3">
               {users
-                .filter(user => user.status === 'pending' || new Date(user.createdAt) > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000))
+                .filter(user => user.status === 'pending_activation' || user.createdAt > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000))
                 .slice(0, 5)
                 .map((user) => (
                   <div key={user.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50">
@@ -369,7 +376,7 @@ export default function UserAccountsPage() {
                     <div className="flex-1">
                       <div className="text-sm font-medium">{user.name}</div>
                       <div className="text-xs text-muted-foreground">
-                        {user.status === 'pending' ? 'Account pending approval' : 'New user registered'}
+                        {user.status === 'pending_activation' ? 'Account pending approval' : 'New user registered'}
                       </div>
                     </div>
                     <div className="text-xs text-muted-foreground">
@@ -384,6 +391,6 @@ export default function UserAccountsPage() {
           </CardContent>
         </Card>
       </div>
-    </AdminLayout>
+    </div>
   );
 }

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import AdminLayout from './AdminLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -111,11 +110,18 @@ export default function SecurityAuditPage() {
   };
 
   return (
-    <AdminLayout 
-      currentPage="security" 
-      title="Security & Audit" 
-      description="Monitor security events, audit logs, and system compliance"
-    >
+    <div className="flex-1 space-y-6 p-6">
+      {/* Page Header */}
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
+          <Shield className="h-8 w-8" />
+          Security & Audit
+        </h1>
+        <p className="text-muted-foreground">
+          Monitor security events, audit logs, and system compliance
+        </p>
+      </div>
+
       <div className="space-y-6">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="grid w-full grid-cols-4">
@@ -575,6 +581,6 @@ export default function SecurityAuditPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </AdminLayout>
+    </div>
   );
 }
