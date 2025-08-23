@@ -5,24 +5,24 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-  "inline-flex items-center justify-center rounded-lg border px-3 py-1.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1.5 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/20 focus-visible:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-all duration-200 overflow-hidden",
+  "inline-flex items-center justify-center rounded-lg border px-3 py-1.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1.5 [&>svg]:pointer-events-none focus-visible:border-[var(--duotone-secondary)] focus-visible:ring-[var(--duotone-secondary)]/20 focus-visible:ring-2 transition-all duration-150 overflow-hidden duotone-interactive",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary text-primary-foreground shadow-sm [a&]:hover:bg-primary/90 [a&]:hover:shadow-md",
+          "border-transparent bg-[var(--duotone-primary)] text-[var(--duotone-background)] shadow-sm [a&]:hover:bg-[var(--duotone-primary-hover)] [a&]:hover:shadow-md",
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground shadow-sm [a&]:hover:bg-secondary/90",
+          "border-transparent bg-[var(--duotone-surface)] text-[var(--duotone-primary)] shadow-sm [a&]:hover:bg-[var(--duotone-secondary)] [a&]:hover:bg-opacity-20",
         destructive:
-          "border-transparent bg-destructive text-white shadow-sm [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "border-transparent bg-[var(--destructive)] text-[var(--destructive-foreground)] shadow-sm [a&]:hover:opacity-90",
         outline:
-          "text-foreground border-border [a&]:hover:bg-accent [a&]:hover:text-accent-foreground [a&]:hover:border-accent",
+          "text-[var(--duotone-primary)] border-[var(--duotone-secondary)] bg-transparent [a&]:hover:bg-[var(--duotone-surface)] [a&]:hover:border-[var(--duotone-secondary-hover)]",
         success:
-          "border-transparent bg-green-500 text-white shadow-sm [a&]:hover:bg-green-600",
+          "border-transparent bg-[var(--chart-4)] text-[var(--duotone-background)] shadow-sm [a&]:hover:opacity-90",
         warning:
-          "border-transparent bg-yellow-500 text-white shadow-sm [a&]:hover:bg-yellow-600",
+          "border-transparent bg-[var(--destructive)] text-[var(--duotone-background)] shadow-sm [a&]:hover:opacity-90",
         info:
-          "border-transparent bg-blue-500 text-white shadow-sm [a&]:hover:bg-blue-600",
+          "border-transparent bg-[var(--duotone-secondary)] text-[var(--duotone-primary)] shadow-sm [a&]:hover:bg-[var(--duotone-secondary-hover)]",
       },
       size: {
         default: "px-3 py-1.5 text-xs",

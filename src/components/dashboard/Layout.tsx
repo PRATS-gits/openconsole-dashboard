@@ -1,6 +1,6 @@
 /**
- * Professional Dashboard Layout Component - Phase 1 Implementation
- * OpenConsole Dashboard - Multi-Cloud Management Platform
+ * Professional Dashboard Layout Component - Phase 6 Task 2 Implementation
+ * OpenConsole Dashboard - Multi-Cloud Management Platform with Duotone Design System
  * 
  * Features:
  * - Professional navbar with Origin UI navigation patterns
@@ -8,6 +8,8 @@
  * - Admin avatar dropdown for admin navigation
  * - Enhanced provider switching interface
  * - Mobile-first responsive design
+ * - Duotone icon system integration
+ * - Vercel Geist-inspired theme architecture
  */
 
 import React, { useState, useEffect, type ReactNode } from "react";
@@ -41,6 +43,9 @@ import {
   LayoutDashboard,
   Server,
   Shield,
+  Database,
+  HardDrive,
+  Network,
   Zap,
   DollarSign,
   GitBranch,
@@ -59,6 +64,15 @@ import {
 import type { CloudProviderType } from "@/types/providers";
 import { ThemeProvider } from "@/lib/theme";
 import { ThemeToggle } from "../ui/Themetoggle";
+import { 
+  DuotoneCloudIcon, 
+  DuotoneActivityIcon, 
+  DuotoneUsersIcon, 
+  DuotoneShieldIcon, 
+  DuotoneBarChartIcon, 
+  DuotoneSettingsIcon,
+  renderDuotoneIcon 
+} from "@/components/ui/duotone-icons";
 
 export interface DashboardLayoutProps {
   children: ReactNode;
@@ -155,23 +169,26 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   // Determine if sidebar should show expanded content (either not collapsed or hovered)
   const shouldShowSidebarContent = !sidebarCollapsed || sidebarHovered;
 
-  // Icon rendering helper
+  // Duotone Icon rendering helper - Phase 6 Task 2 Implementation
   const renderIcon = (iconName: string, className: string = "w-4 h-4") => {
-    const icons = {
-      "layout-dashboard": LayoutDashboard,
-      "server": Server,
-      "activity": Activity,
-      "shield": Shield,
-      "zap": Zap,
-      "dollar-sign": DollarSign,
-      "settings": Settings,
-      "git-branch": GitBranch,
-      "monitor": Monitor,
-      "user": User,
+    const duotoneIcons = {
+      "layout-dashboard": () => <LayoutDashboard className={cn(className, "text-[var(--duotone-primary)]")} />,
+      "server": () => <Server className={cn(className, "text-[var(--duotone-primary)]")} />,
+      "activity": () => <DuotoneActivityIcon size={16} variant="primary" duotoneStyle="subtle" />,
+      "shield": () => <DuotoneShieldIcon size={16} variant="primary" duotoneStyle="subtle" />,
+      "bar-chart-3": () => <DuotoneBarChartIcon size={16} variant="primary" duotoneStyle="subtle" />,
+      "users": () => <DuotoneUsersIcon size={16} variant="primary" duotoneStyle="subtle" />,
+      "settings": () => <DuotoneSettingsIcon size={16} variant="primary" duotoneStyle="subtle" />,
+      "zap": () => <Zap className={cn(className, "text-[var(--duotone-primary)]")} />,
+      "dollar-sign": () => <DollarSign className={cn(className, "text-[var(--duotone-primary)]")} />,
+      "git-branch": () => <GitBranch className={cn(className, "text-[var(--duotone-primary)]")} />,
+      "monitor": () => <Monitor className={cn(className, "text-[var(--duotone-primary)]")} />,
+      "user": () => <User className={cn(className, "text-[var(--duotone-primary)]")} />,
     };
     
-    const IconComponent = icons[iconName as keyof typeof icons] || Server;
-    return <IconComponent className={className} />;
+    const IconRenderer = duotoneIcons[iconName as keyof typeof duotoneIcons] || 
+                        (() => <Server className={cn(className, "text-[var(--duotone-primary)]")} />);
+    return IconRenderer();
   };
 
   return (
@@ -206,15 +223,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                   !shouldShowSidebarContent && "justify-center p-4"
                 )}
               >
-                <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
-                  <Cloud className="w-5 h-5 text-white" />
+                <div className="w-8 h-8 bg-[var(--duotone-primary)] rounded-lg flex items-center justify-center transition-all duration-150 group-hover:scale-110 group-hover:bg-[var(--duotone-primary-hover)]">
+                  <DuotoneCloudIcon size={20} variant="secondary" duotoneStyle="contrast" />
                 </div>
                 {shouldShowSidebarContent && (
                   <div className="transition-all duration-300 overflow-hidden">
-                    <h1 className="text-lg font-bold group-hover:text-primary transition-colors">
+                    <h1 className="text-lg font-bold text-[var(--duotone-primary)] group-hover:text-[var(--duotone-primary-hover)] transition-colors">
                       OpenConsole
                     </h1>
-                    <p className="text-xs text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+                    <p className="text-xs text-[var(--duotone-secondary)] group-hover:opacity-80 transition-opacity">
                       {detectedAdminMode ? "Admin Panel" : "Multi-Cloud Dashboard"}
                     </p>
                   </div>
@@ -243,11 +260,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                       >
                         <div
                           className={cn(
-                            "w-6 h-6 rounded flex items-center justify-center transition-transform group-hover:scale-110",
-                            `bg-gradient-to-r ${provider.gradient}`
+                            "w-6 h-6 rounded flex items-center justify-center transition-all duration-150 group-hover:scale-110",
+                            `bg-[var(--duotone-secondary)] duotone-provider-${provider.id}`
                           )}
                         >
-                          <span className="text-white text-xs font-bold">
+                          <span className="text-[var(--duotone-background)] text-xs font-bold">
                             {provider.name.toUpperCase().slice(0, 2)}
                           </span>
                         </div>
@@ -261,10 +278,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                         </div>
                         <div
                           className={cn(
-                            "w-2 h-2 rounded-full transition-all group-hover:scale-125",
+                            "w-2 h-2 rounded-full transition-all duration-150 group-hover:scale-125",
                             provider.status === "online"
-                              ? "bg-green-500 group-hover:shadow-green-500/50 group-hover:shadow-lg"
-                              : "bg-red-500 group-hover:shadow-red-500/50 group-hover:shadow-lg"
+                              ? "bg-[var(--chart-4)] shadow-sm"
+                              : "bg-[var(--destructive)] shadow-sm"
                           )}
                         />
                       </button>
@@ -453,13 +470,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                   <Button variant="ghost" className="flex items-center gap-2 px-3 h-10">
                     <Avatar className="w-8 h-8">
                       <AvatarImage src="/admin-avatar.png" alt="Admin" />
-                      <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                      <AvatarFallback className="bg-[var(--duotone-primary)] text-[var(--duotone-background)]">
                         AD
                       </AvatarFallback>
                     </Avatar>
                     <div className="hidden md:block text-left">
-                      <p className="text-sm font-medium">Admin User</p>
-                      <p className="text-xs text-muted-foreground">admin@openconsole.dev</p>
+                      <p className="text-sm font-medium text-[var(--duotone-primary)]">Admin User</p>
+                      <p className="text-xs text-[var(--duotone-secondary)]">admin@openconsole.dev</p>
                     </div>
                     <ChevronDown className="h-4 w-4" />
                   </Button>
