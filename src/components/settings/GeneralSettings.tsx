@@ -9,19 +9,23 @@ import { Separator } from '@/components/ui/separator';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Info, RefreshCw, Save, RotateCcw } from 'lucide-react';
 import { cloudProviders } from '@/data/cloud-providers';
+import { useTheme } from '@/lib/theme';
+import { cn } from '@/lib/utils';
 
 interface GeneralSettingsProps {
   onSave?: (settings: any) => void;
 }
 
 export default function GeneralSettings({ onSave }: GeneralSettingsProps) {
-  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>('system');
+  // Use global theme context for synchronization
+  const { theme, setTheme } = useTheme();
   const [defaultDashboard, setDefaultDashboard] = useState('overview');
   const [timezone, setTimezone] = useState('America/New_York');
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [quickStats, setQuickStats] = useState(true);
   const [costEstimates, setCostEstimates] = useState(false);
   const [keyboardShortcuts, setKeyboardShortcuts] = useState(true);
+  const [selectedProvider, setSelectedProvider] = useState('aws');
   const [hasChanges, setHasChanges] = useState(false);
 
   const handleSave = () => {
@@ -32,7 +36,8 @@ export default function GeneralSettings({ onSave }: GeneralSettingsProps) {
       autoRefresh,
       quickStats,
       costEstimates,
-      keyboardShortcuts
+      keyboardShortcuts,
+      selectedProvider
     };
     
     onSave?.(settings);
@@ -47,6 +52,7 @@ export default function GeneralSettings({ onSave }: GeneralSettingsProps) {
     setQuickStats(true);
     setCostEstimates(false);
     setKeyboardShortcuts(true);
+    setSelectedProvider('aws');
     setHasChanges(false);
   };
 
@@ -118,20 +124,46 @@ export default function GeneralSettings({ onSave }: GeneralSettingsProps) {
             <Label>Provider Theme Colors</Label>
             <div className="grid grid-cols-3 gap-3">
               {cloudProviders.map((provider) => (
-                <div
+                <button
                   key={provider.id}
-                  className="flex items-center gap-2 p-3 rounded-lg border bg-card"
+                  onClick={() => {
+                    setSelectedProvider(provider.id);
+                    setHasChanges(true);
+                  }}
+                  className={cn(
+                    "flex items-center gap-2 p-3 rounded-lg border bg-card transition-all duration-200 hover:scale-[1.02] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+                    selectedProvider === provider.id
+                      ? "border-primary bg-primary/5 shadow-sm"
+                      : "border-border hover:border-primary/50"
+                  )}
                 >
                   <div
-                    className="w-4 h-4 rounded-full border"
+                    className={cn(
+                      "w-4 h-4 rounded-full border-2 transition-all duration-200",
+                      selectedProvider === provider.id
+                        ? "border-primary scale-110 shadow-md"
+                        : "border-muted-foreground/30"
+                    )}
                     style={{ backgroundColor: provider.color }}
                   />
-                  <span className="text-sm font-medium">{provider.displayName}</span>
-                </div>
+                  <span className={cn(
+                    "text-sm font-medium transition-colors",
+                    selectedProvider === provider.id
+                      ? "text-primary"
+                      : "text-foreground"
+                  )}>
+                    {provider.displayName}
+                  </span>
+                  {selectedProvider === provider.id && (
+                    <Badge variant="secondary" className="ml-auto text-xs">
+                      Active
+                    </Badge>
+                  )}
+                </button>
               ))}
             </div>
             <p className="text-sm text-muted-foreground">
-              Theme colors automatically adapt based on your selected cloud provider
+              Click to select your preferred provider theme. Colors automatically adapt based on your selection.
             </p>
           </div>
         </CardContent>

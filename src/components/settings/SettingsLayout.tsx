@@ -114,9 +114,9 @@ export default function SettingsLayout({ children }: SettingsLayoutProps) {
                         className="flex items-start gap-3 p-4 w-full justify-start data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=active]:border-primary/20 rounded-lg border-2 border-transparent transition-all duration-200 hover:bg-muted/50"
                       >
                         <Icon className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                        <div className="flex-1 text-left">
-                          <div className="font-medium text-sm">{category.label}</div>
-                          <div className="text-xs text-muted-foreground mt-1 leading-tight">
+                        <div className="flex-1 text-left min-w-0">
+                          <div className="font-medium text-sm truncate">{category.label}</div>
+                          <div className="text-xs text-muted-foreground mt-1 leading-tight line-clamp-2 break-words">
                             {category.description}
                           </div>
                         </div>
