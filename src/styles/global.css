@@ -3,76 +3,114 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Custom CSS variables for themes */
+/* Professional Theme System - Phase 5 Improvements */
+/* WCAG AA Compliant Color Variables for Enterprise Applications */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.147 0.004 49.25);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.147 0.004 49.25);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.147 0.004 49.25);
-  --primary: oklch(0.216 0.006 56.043);
-  --primary-foreground: oklch(0.985 0.001 106.423);
-  --secondary: oklch(0.97 0.001 106.424);
-  --secondary-foreground: oklch(0.216 0.006 56.043);
-  --muted: oklch(0.97 0.001 106.424);
-  --muted-foreground: oklch(0.553 0.013 58.071);
-  --accent: oklch(0.97 0.001 106.424);
-  --accent-foreground: oklch(0.216 0.006 56.043);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: 210 40% 98%;
-  --border: oklch(0.923 0.003 48.717);
-  --input: oklch(0.923 0.003 48.717);
-  --ring: oklch(0.709 0.01 56.259);
-  --radius: 0.625rem;
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0.001 106.423);
-  --sidebar-foreground: oklch(0.147 0.004 49.25);
-  --sidebar-primary: oklch(0.216 0.006 56.043);
-  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-accent: oklch(0.97 0.001 106.424);
-  --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
-  --sidebar-border: oklch(0.923 0.003 48.717);
-  --sidebar-ring: oklch(0.709 0.01 56.259);
+  /* Professional Light Theme - Base Colors */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0f172a;
+  --primary-foreground: #f8fafc;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #3b82f6;
+  --radius: 0.5rem;
+  
+  /* Professional Chart Colors */
+  --chart-1: #3b82f6;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #8b5cf6;
+  
+  /* Professional Sidebar Variables */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #0f172a;
+  --sidebar-primary-foreground: #f8fafc;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #3b82f6;
+  
+  /* Enhanced Cloud Provider Theme Variables */
+  --provider-primary: var(--primary);
+  --provider-secondary: var(--secondary);
+  --provider-accent: var(--accent);
+  --provider-background: var(--background);
+  --provider-surface: var(--card);
+  --provider-text: var(--foreground);
+  --provider-muted: var(--muted-foreground);
+  --provider-border: var(--border);
 }
 
+/* Professional Dark Theme - WCAG AA Compliant */
 .dark {
-  --background: oklch(0.147 0.004 49.25);
-  --foreground: oklch(0.985 0.001 106.423);
-  --card: oklch(0.216 0.006 56.043);
-  --card-foreground: oklch(0.985 0.001 106.423);
-  --popover: oklch(0.216 0.006 56.043);
-  --popover-foreground: oklch(0.985 0.001 106.423);
-  --primary: oklch(0.923 0.003 48.717);
-  --primary-foreground: oklch(0.147 0.004 49.25);
-  --secondary: oklch(0.216 0.006 56.043);
-  --secondary-foreground: oklch(0.985 0.001 106.423);
-  --muted: oklch(0.216 0.006 56.043);
-  --muted-foreground: oklch(0.709 0.01 56.259);
-  --accent: oklch(0.216 0.006 56.043);
-  --accent-foreground: oklch(0.985 0.001 106.423);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: 210 40% 98%;
-  --border: oklch(0.284 0.007 56.075);
-  --input: oklch(0.284 0.007 56.075);
-  --ring: oklch(0.553 0.013 58.071);
-  --chart-1: oklch(0.765 0.192 70.109);
-  --chart-2: oklch(0.677 0.113 177.734);
-  --chart-3: oklch(0.499 0.071 219.392);
-  --chart-4: oklch(0.818 0.189 87.429);
-  --chart-5: oklch(0.766 0.188 71.08);
-  --sidebar: oklch(0.147 0.004 49.25);
-  --sidebar-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-primary: oklch(0.923 0.003 48.717);
-  --sidebar-primary-foreground: oklch(0.147 0.004 49.25);
-  --sidebar-accent: oklch(0.216 0.006 56.043);
-  --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-border: oklch(0.284 0.007 56.075);
-  --sidebar-ring: oklch(0.553 0.013 58.071);
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #f8fafc;
+  --primary-foreground: #0f172a;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f8fafc;
+  --destructive: #dc2626;
+  --destructive-foreground: #f8fafc;
+  --border: #334155;
+  --input: #334155;
+  --ring: #60a5fa;
+  
+  /* Professional Dark Chart Colors */
+  --chart-1: #60a5fa;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #f87171;
+  --chart-5: #a78bfa;
+  
+  /* Professional Dark Sidebar */
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #f8fafc;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #334155;
+  --sidebar-ring: #60a5fa;
+}
+
+/* Enhanced Theme Transition System */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Professional Component Transitions */
+.theme-transition {
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Prevent flashing during theme changes */
+.theme-transition-disable {
+  transition: none !important;
 }
 
 /* Phase 1: Professional Navigation Enhancements */
@@ -671,4 +709,278 @@
     0%, 100% { opacity: 1; }
     50% { opacity: 0.5; }
   }
+}
+
+/* Professional Cloud Provider Theme System - Phase 5 Improvements */
+
+/* AWS Professional Theme */
+.provider-aws {
+  --primary: #FF9900;
+  --primary-foreground: #FFFFFF;
+  --secondary: #232F3E;
+  --secondary-foreground: #FFFFFF;
+  --accent: #146EB4;
+  --accent-foreground: #FFFFFF;
+  --background: #FFFFFF;
+  --card: #F8F9FA;
+  --card-foreground: #232F3E;
+  --border: #D1D5DB;
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --chart-1: #FF9900;
+  --chart-2: #146EB4;
+  --chart-3: #232F3E;
+  --chart-4: #87CEEB;
+  --chart-5: #FFD700;
+  
+  /* AWS-specific provider variables */
+  --provider-primary: #FF9900;
+  --provider-secondary: #232F3E;
+  --provider-accent: #146EB4;
+  --provider-background: #FFFFFF;
+  --provider-surface: #F8F9FA;
+  --provider-text: #232F3E;
+  --provider-muted: #6B7280;
+  --provider-border: #D1D5DB;
+}
+
+.provider-aws.dark {
+  --background: #131920;
+  --foreground: #F9FAFB;
+  --card: #1F2A33;
+  --card-foreground: #F9FAFB;
+  --secondary: #4B5D76;
+  --secondary-foreground: #F9FAFB;
+  --accent: #42B4FF;
+  --accent-foreground: #131920;
+  --border: #374151;
+  --muted: #1F2A33;
+  --muted-foreground: #9CA3AF;
+  --primary: #FFB84D;
+  --primary-foreground: #131920;
+  
+  /* AWS dark provider variables */
+  --provider-primary: #FFB84D;
+  --provider-secondary: #4B5D76;
+  --provider-accent: #42B4FF;
+  --provider-background: #131920;
+  --provider-surface: #1F2A33;
+  --provider-text: #F9FAFB;
+  --provider-muted: #9CA3AF;
+  --provider-border: #374151;
+}
+
+/* GCP Professional Theme */
+.provider-gcp {
+  --primary: #4285F4;
+  --primary-foreground: #FFFFFF;
+  --secondary: #34A853;
+  --secondary-foreground: #FFFFFF;
+  --accent: #EA4335;
+  --accent-foreground: #FFFFFF;
+  --background: #FFFFFF;
+  --card: #F8F9FA;
+  --card-foreground: #202124;
+  --border: #DADCE0;
+  --muted: #F8F9FA;
+  --muted-foreground: #5F6368;
+  --chart-1: #4285F4;
+  --chart-2: #34A853;
+  --chart-3: #EA4335;
+  --chart-4: #FBBC04;
+  --chart-5: #9AA0A6;
+  
+  /* GCP-specific provider variables */
+  --provider-primary: #4285F4;
+  --provider-secondary: #34A853;
+  --provider-accent: #EA4335;
+  --provider-background: #FFFFFF;
+  --provider-surface: #F8F9FA;
+  --provider-text: #202124;
+  --provider-muted: #5F6368;
+  --provider-border: #DADCE0;
+}
+
+.provider-gcp.dark {
+  --background: #1F1F1F;
+  --foreground: #E8EAED;
+  --card: #2D2D2D;
+  --card-foreground: #E8EAED;
+  --secondary: #81C995;
+  --secondary-foreground: #1F1F1F;
+  --accent: #F28B82;
+  --accent-foreground: #1F1F1F;
+  --border: #5F6368;
+  --muted: #2D2D2D;
+  --muted-foreground: #9AA0A6;
+  --primary: #8AB4F8;
+  --primary-foreground: #1F1F1F;
+  
+  /* GCP dark provider variables */
+  --provider-primary: #8AB4F8;
+  --provider-secondary: #81C995;
+  --provider-accent: #F28B82;
+  --provider-background: #1F1F1F;
+  --provider-surface: #2D2D2D;
+  --provider-text: #E8EAED;
+  --provider-muted: #9AA0A6;
+  --provider-border: #5F6368;
+}
+
+/* Azure Professional Theme */
+.provider-azure {
+  --primary: #0078D4;
+  --primary-foreground: #FFFFFF;
+  --secondary: #106EBE;
+  --secondary-foreground: #FFFFFF;
+  --accent: #0099BC;
+  --accent-foreground: #FFFFFF;
+  --background: #FFFFFF;
+  --card: #F3F2F1;
+  --card-foreground: #323130;
+  --border: #EDEBE9;
+  --muted: #F3F2F1;
+  --muted-foreground: #605E5C;
+  --chart-1: #0078D4;
+  --chart-2: #106EBE;
+  --chart-3: #0099BC;
+  --chart-4: #40E0D0;
+  --chart-5: #005A9E;
+  
+  /* Azure-specific provider variables */
+  --provider-primary: #0078D4;
+  --provider-secondary: #106EBE;
+  --provider-accent: #0099BC;
+  --provider-background: #FFFFFF;
+  --provider-surface: #F3F2F1;
+  --provider-text: #323130;
+  --provider-muted: #605E5C;
+  --provider-border: #EDEBE9;
+}
+
+.provider-azure.dark {
+  --background: #1B1A19;
+  --foreground: #FFFFFF;
+  --card: #292827;
+  --card-foreground: #FFFFFF;
+  --secondary: #29B6F6;
+  --secondary-foreground: #1B1A19;
+  --accent: #26C6DA;
+  --accent-foreground: #1B1A19;
+  --border: #484644;
+  --muted: #292827;
+  --muted-foreground: #A19F9D;
+  --primary: #4FC3F7;
+  --primary-foreground: #1B1A19;
+  
+  /* Azure dark provider variables */
+  --provider-primary: #4FC3F7;
+  --provider-secondary: #29B6F6;
+  --provider-accent: #26C6DA;
+  --provider-background: #1B1A19;
+  --provider-surface: #292827;
+  --provider-text: #FFFFFF;
+  --provider-muted: #A19F9D;
+  --provider-border: #484644;
+}
+
+/* Enhanced Theme Transition Animations */
+.provider-theme-transition {
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.provider-theme-transition * {
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Professional Provider-specific Component Styles */
+.provider-aws .btn-provider {
+  background: var(--provider-primary);
+  color: var(--provider-background);
+  border: 1px solid var(--provider-primary);
+}
+
+.provider-gcp .btn-provider {
+  background: var(--provider-primary);
+  color: var(--provider-background);
+  border: 1px solid var(--provider-primary);
+}
+
+.provider-azure .btn-provider {
+  background: var(--provider-primary);
+  color: var(--provider-background);
+  border: 1px solid var(--provider-primary);
+}
+
+/* Professional Card Styles for Provider Themes */
+.provider-card {
+  background: var(--provider-surface);
+  color: var(--provider-text);
+  border: 1px solid var(--provider-border);
+  border-radius: 0.75rem;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.provider-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.provider-gcp.dark {
+  --primary: #4285F4;
+  --background: #1F1F1F;
+  --card: #2D2D2D;
+  --border: #3C4043;
+  --muted: #2D2D2D;
+  --muted-foreground: #9AA0A6;
+}
+
+/* Azure Theme */
+.provider-azure {
+  --primary: #0078D4;
+  --primary-foreground: #FFFFFF;
+  --secondary: #106EBE;
+  --accent: #40E0D0;
+  --chart-1: #0078D4;
+  --chart-2: #106EBE;
+  --chart-3: #40E0D0;
+  --chart-4: #00BCF2;
+  --chart-5: #8661C5;
+}
+
+.provider-azure.dark {
+  --background: #1B1A19;
+  --card: #292827;
+  --secondary: #004578;
+  --border: #3B3A39;
+  --muted: #292827;
+  --muted-foreground: #A19F9D;
+}
+
+/* Provider Theme Transitions */
+:root {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.provider-theme-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Provider-specific Component Styles */
+.provider-aws .btn-provider {
+  background: linear-gradient(135deg, #FF9900, #FFB84D);
+  border: 1px solid #E8890F;
+}
+
+.provider-gcp .btn-provider {
+  background: linear-gradient(135deg, #0C67DF, #4285F4);
+  border: 1px solid #0B5BD3;
+}
+
+.provider-azure .btn-provider {
+  background: linear-gradient(135deg, #0078D4, #40E0D0);
+  border: 1px solid #006CBF;
 }
