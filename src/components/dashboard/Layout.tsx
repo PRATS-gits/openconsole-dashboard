@@ -391,11 +391,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
         {/* Main content area with improved responsiveness */}
         <div className={cn(
-          "transition-all duration-300", 
+          "dashboard-main transition-all duration-300", 
           sidebarCollapsed && !sidebarHovered ? "lg:ml-16" : "lg:ml-64"
         )}>
           {/* Professional Header/Navbar - Improved Layout */}
-          <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-6">
+          <header className="dashboard-header flex items-center gap-4 px-6">
             {/* Left Side - Mobile Menu, Collapse Button, and Search */}
             <div className="flex items-center gap-4 flex-1">
               {/* Mobile menu button */}
@@ -498,7 +498,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           </header>
 
           {/* Page content */}
-          <main className="flex-1 p-6">{children}</main>
+          <main className="dashboard-content page-transition">{children}</main>
         </div>
       </div>
     </ThemeProvider>
