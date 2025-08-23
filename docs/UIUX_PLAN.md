@@ -699,25 +699,30 @@ Based on feedback and design review:
 
 ---
 
-### **Phase 6: Advanced Interface Redesign & Future Enhancements**
-**Target:** Perform comprehensive OpenConsole interface analysis and implement advanced UI/UX improvements for enhanced user experience  
-**Status:** 🔴 Planning
+### **Phase 6: Duotone Design System & Vercel-Inspired Theme Architecture**
+**Target:** Transform OpenConsole Dashboard to a professional duotone design system with Vercel's Geist-inspired theme architecture and provider-specific typography  
+**Status:** � Ready for Implementation
 
 #### **Design Inspiration:**
-- **Primary Source:** Advanced enterprise dashboard patterns and modern developer tool interfaces
-- **Secondary Sources:** Industry-leading cloud management platforms, developer experience best practices
-- **Component Libraries:** Next-generation UI patterns with Kibo UI + Shadcn/UI + Origin UI
+- **Primary Source:** Vercel's Geist Design System (https://vercel.com/geist/colors) with duotone color philosophy
+- **Secondary Sources:** Claude's duotone theme implementation patterns, Tweakcn theme switching methodology
+- **Component Libraries:** Enhanced Tweakcn integration with Shadcn/UI for seamless theme transitions
 
 #### **Objectives:**
-- [ ] Conduct comprehensive interface analysis and user experience audit
-- [ ] Identify and redesign key interface bottlenecks and pain points
-- [ ] Implement advanced interaction patterns and micro-animations
-- [ ] Create innovative dashboard layouts and data visualization improvements
-- [ ] Enhance developer productivity through improved interface design
-- [ ] Implement advanced accessibility and performance optimizations
+- [ ] Implement Vercel Geist-inspired duotone color system replacing current bluish theme
+- [ ] Transform all icons, components, and blocks to use only two colors per state (bright/dark modes)
+- [ ] Integrate Tweakcn-style seamless theme switching with 4 essential color schemes
+- [ ] Implement provider-specific typography (Amazon Ember for AWS, Google Sans for GCP, Segoe UI/Aptos for Azure)
+- [ ] Create consistent duotone experience across all hover and selected states
+- [ ] Optimize theme performance with hardware-accelerated Tweakcn methodology
 
 #### **Scope:**
-- Complete interface audit and analysis
+- Complete duotone design system transformation for all UI elements
+- Vercel Geist color palette integration replacing current blue-based theming
+- Provider-specific typography system with web font loading optimization
+- Enhanced Tweakcn theme switching architecture with 4 core color schemes
+- Duotone state management for hover, selected, and interactive elements
+- Performance-optimized theme transitions with minimal repaints
 - Advanced interaction design patterns
 - Innovative dashboard and visualization improvements
 - Next-generation developer experience enhancements
@@ -725,43 +730,70 @@ Based on feedback and design review:
 - Future-ready design system extensions
 
 #### **Tasks:**
-1. **Interface Analysis & Audit**
-   - [ ] Conduct comprehensive UX audit of current OpenConsole interface
-   - [ ] Identify user experience pain points and improvement opportunities
-   - [ ] Analyze competitor interfaces and industry best practices
-   - [ ] Create user journey maps and interaction flow analysis
+1. **Vercel Geist Duotone Color System Implementation**
+   - [x] Research and extract Vercel Geist color palette specifications
+   - [x] Replace current bluish theme with Vercel-inspired neutral color scheme
+   - [x] Implement 4 essential color schemes for Tweakcn integration
+   - [x] Create duotone color mappings for all UI states (default, hover, selected)
 
-2. **Advanced UI Pattern Implementation**
-   - [ ] Research and implement cutting-edge UI interaction patterns
-   - [ ] Create advanced micro-animation and transition systems
-   - [ ] Implement innovative data visualization components
-   - [ ] Design next-generation dashboard layouts and information architecture
+2. **Duotone Component Transformation**
+   - [ ] Convert all icons to duotone rendering (two colors maximum per state)
+   - [ ] Transform all components to use strict duotone color principles
+   - [ ] Redesign component blocks with duotone consistency
+   - [ ] Implement duotone font rendering for optimal contrast
 
-3. **Developer Experience Enhancement**
-   - [ ] Optimize interface for developer productivity workflows
-   - [ ] Implement advanced keyboard shortcuts and power user features
-   - [ ] Create contextual help and onboarding systems
-   - [ ] Design developer-focused customization options
+3. **Tweakcn Theme Architecture Integration**
+   - [ ] Integrate Tweakcn methodology for seamless theme switching
+   - [ ] Implement 4 core color scheme system as foundation
+   - [ ] Create hardware-accelerated theme transitions
+   - [ ] Optimize CSS custom properties for Tweakcn compatibility
 
-4. **Performance & Accessibility**
-   - [ ] Implement advanced performance optimization techniques
-   - [ ] Create comprehensive accessibility improvements beyond WCAG 2.1 AA
-   - [ ] Optimize for emerging devices and interaction modalities
-   - [ ] Implement progressive enhancement strategies
+4. **Provider-Specific Typography Implementation**
+   - [ ] Integrate Amazon Ember font family for AWS theme
+   - [ ] Implement Google Sans typography for GCP theme
+   - [ ] Add Segoe UI/Aptos font support for Azure theme
+   - [ ] Create web font loading optimization with fallback strategies
+
+5. **Duotone State Management System**
+   - [ ] Design duotone hover states across all interactive elements
+   - [ ] Implement duotone selected states for consistency
+   - [ ] Create duotone focus indicators for accessibility
+   - [ ] Optimize duotone animations for smooth transitions
+
+6. **Performance & Theme Optimization**
+   - [ ] Implement efficient CSS custom property management
+   - [ ] Optimize theme switching performance with minimal repaints
+   - [ ] Create preload strategies for provider-specific fonts
+   - [ ] Implement lazy loading for non-critical theme assets
 
 #### **Files to Modify:**
-- TBD based on analysis and planning phase
-- Comprehensive component library enhancements
-- Advanced animation and interaction systems
-- Next-generation dashboard and visualization components
+- `src/lib/theme.tsx` (Vercel Geist color integration and Tweakcn architecture) [Status: ✅]
+- `src/styles/global.css` (Duotone color variables and font families) [Status: ✅]
+- `tailwind.config.mjs` (Tweakcn integration and duotone color system) [Status: ❌]
+- `src/components/ui/Themetoggle.tsx` (Enhanced theme switcher with typography preview) [Status: ❌]
+- `src/components/ui/kibo-ui/theme-switcher/index.tsx` (Duotone theme selector) [Status: ❌]
+- `src/components/ui/button.tsx` (Duotone button states and provider fonts) [Status: ❌]
+- `src/components/ui/card.tsx` (Duotone card design with Vercel aesthetics) [Status: ❌]
+- `src/components/ui/badge.tsx` (Duotone badge system) [Status: ❌]
+- `public/fonts/` (Provider-specific font files and loading) [Status: ❌]
 
 #### **Success Criteria:**
-- [ ] Significant improvement in user experience metrics and developer satisfaction
-- [ ] Implementation of innovative interface patterns and interactions
-- [ ] Enhanced performance and accessibility beyond current standards
-- [ ] Future-ready design system with extensible architecture
-- [ ] Advanced developer productivity features implemented
-- [ ] Industry-leading interface design and user experience
+- [ ] Complete duotone design implementation across all UI elements
+- [ ] Vercel Geist-inspired color palette successfully integrated
+- [ ] Provider-specific typography working with proper fallbacks
+- [ ] Tweakcn-style seamless theme switching functioning
+- [ ] All icons and components using strict two-color duotone principles
+- [ ] Consistent duotone hover and selected states throughout interface
+- [ ] Performance-optimized theme transitions under 200ms
+- [ ] WCAG AA compliance maintained in duotone color schemes
+
+#### **Components/Dependencies:**
+- [ ] Tweakcn integration for advanced theme generation
+- [ ] Web font loading optimization library (fontfaceobserver or similar)
+- [ ] Enhanced CSS custom properties architecture
+- [ ] Provider-specific font files (Amazon Ember, Google Sans, Segoe UI/Aptos)
+- [ ] Duotone icon generation system
+- [ ] Performance monitoring for theme switching optimization
 
 ---
 
@@ -801,13 +833,13 @@ Based on feedback and design review:
 ### **Planned Phases:**
 - ✅ **Phase 4:** Professional Component & Layout Redesign (Completed)
 - ✅ **Phase 5:** Cloud Provider Theme System Implementation (Completed)
-- 🔴 **Phase 6:** Advanced Interface Redesign & Future Enhancements (Planning)
+- � **Phase 6:** Duotone Design System & Vercel-Inspired Theme Architecture (Ready for Implementation)
 
 ### **Overall Status:**
 - **Total Phases:** 6
 - **Completed:** 4 (67%)
-- **Ready for Implementation:** 1 (17%)
-- **Planning:** 1 (16%)
+- **Ready for Implementation:** 2 (33%)
+- **Planning:** 0 (0%)
 - **Implementation Quality:** All phases meet enterprise standards
 - **Performance:** 60fps animations maintained across all implementations
 - **Accessibility:** WCAG 2.1 AA compliance achieved
@@ -823,7 +855,7 @@ Based on feedback and design review:
 ### **Next Implementation Priorities:**
 1. ✅ **Phase 4:** Component and layout professional redesign with proper spacing and breakpoints (Completed)
 2. ✅ **Phase 5:** Professional cloud provider theme system with WCAG AA compliance (Completed)
-3. **Phase 6:** Advanced interface improvements and future-ready enhancements (Next Priority)
+3. 🟡 **Phase 6:** Duotone Design System & Vercel-Inspired Theme Architecture (Ready for Implementation)
 
 ---
 

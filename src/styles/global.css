@@ -3,143 +3,446 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Professional Theme System - Phase 5 Improvements */
-/* WCAG AA Compliant Color Variables for Enterprise Applications */
+/* Vercel Geist-Inspired Duotone Theme System - Phase 6 Implementation */
+/* Professional Duotone Design with Strict Two-Color Principles */
+/* Optimized for OpenConsole Dashboard Functionality */
+
+/* Provider-Specific Font Integration */
+@font-face {
+  font-family: 'Amazon Ember';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  /* Fallback to system fonts while loading */
+  src: local('Amazon Ember'), local('Helvetica Neue'), local('Arial');
+}
+
+/* Base Duotone Color System - Vercel Geist Inspired */
 :root {
-  /* Professional Light Theme - Base Colors */
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #0f172a;
-  --primary-foreground: #f8fafc;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #3b82f6;
+  /* Duotone Core Variables - Only Two Colors Per State */
+  --duotone-primary: oklch(0.205 0 0); /* Primary text/foreground */
+  --duotone-secondary: oklch(0.922 0 0); /* Secondary/borders */
+  --duotone-background: oklch(1 0 0); /* Background */
+  --duotone-surface: oklch(0.985 0 0); /* Surface elevation */
+  
+  /* Duotone Hover States */
+  --duotone-primary-hover: oklch(0.205 0 0 / 90%);
+  --duotone-secondary-hover: oklch(0.922 0 0 / 80%);
+  
+  /* Provider Typography */
+  --font-family-provider: ui-sans-serif, system-ui, sans-serif;
+  
+  /* Shadcn/UI Variables - Mapped to Duotone System */
+  --background: var(--duotone-background);
+  --foreground: var(--duotone-primary);
+  --card: var(--duotone-surface);
+  --card-foreground: var(--duotone-primary);
+  --popover: var(--duotone-surface);
+  --popover-foreground: var(--duotone-primary);
+  --primary: var(--duotone-primary);
+  --primary-foreground: var(--duotone-background);
+  --secondary: var(--duotone-surface);
+  --secondary-foreground: var(--duotone-primary);
+  --muted: var(--duotone-surface);
+  --muted-foreground: var(--duotone-secondary);
+  --accent: var(--duotone-surface);
+  --accent-foreground: var(--duotone-primary);
+  --destructive: oklch(0.577 0.245 27.325); /* Semantic red */
+  --destructive-foreground: var(--duotone-background);
+  --border: var(--duotone-secondary);
+  --input: var(--duotone-secondary);
+  --ring: var(--duotone-secondary);
   --radius: 0.5rem;
   
-  /* Professional Chart Colors */
-  --chart-1: #3b82f6;
-  --chart-2: #10b981;
-  --chart-3: #f59e0b;
-  --chart-4: #ef4444;
-  --chart-5: #8b5cf6;
+  /* Duotone Chart Colors - Semantic Only */
+  --chart-1: var(--duotone-primary);
+  --chart-2: var(--duotone-secondary);
+  --chart-3: oklch(0.577 0.245 27.325); /* Error */
+  --chart-4: oklch(0.646 0.222 142.5); /* Success */
+  --chart-5: oklch(0.646 0.222 264.376); /* Info */
   
-  /* Professional Sidebar Variables */
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0f172a;
-  --sidebar-primary-foreground: #f8fafc;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #3b82f6;
-  
-  /* Enhanced Cloud Provider Theme Variables */
-  --provider-primary: var(--primary);
-  --provider-secondary: var(--secondary);
-  --provider-accent: var(--accent);
-  --provider-background: var(--background);
-  --provider-surface: var(--card);
-  --provider-text: var(--foreground);
-  --provider-muted: var(--muted-foreground);
-  --provider-border: var(--border);
+  /* Duotone Sidebar Variables */
+  --sidebar: var(--duotone-background);
+  --sidebar-foreground: var(--duotone-primary);
+  --sidebar-primary: var(--duotone-primary);
+  --sidebar-primary-foreground: var(--duotone-background);
+  --sidebar-accent: var(--duotone-surface);
+  --sidebar-accent-foreground: var(--duotone-primary);
+  --sidebar-border: var(--duotone-secondary);
+  --sidebar-ring: var(--duotone-secondary);
 }
 
-/* Professional Dark Theme - WCAG AA Compliant */
+/* Professional Dark Duotone Theme */
 .dark {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --card: #1e293b;
-  --card-foreground: #f8fafc;
-  --popover: #1e293b;
-  --popover-foreground: #f8fafc;
-  --primary: #f8fafc;
-  --primary-foreground: #0f172a;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
-  --destructive: #dc2626;
-  --destructive-foreground: #f8fafc;
-  --border: #334155;
-  --input: #334155;
-  --ring: #60a5fa;
+  --duotone-primary: oklch(0.985 0 0); /* Primary text in dark */
+  --duotone-secondary: oklch(0.371 0 0); /* Secondary in dark */
+  --duotone-background: oklch(0.145 0 0); /* Dark background */
+  --duotone-surface: oklch(0.205 0 0); /* Dark surface */
   
-  /* Professional Dark Chart Colors */
-  --chart-1: #60a5fa;
-  --chart-2: #34d399;
-  --chart-3: #fbbf24;
-  --chart-4: #f87171;
-  --chart-5: #a78bfa;
+  /* Duotone Dark Hover States */
+  --duotone-primary-hover: oklch(0.985 0 0 / 90%);
+  --duotone-secondary-hover: oklch(0.371 0 0 / 80%);
   
-  /* Professional Dark Sidebar */
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #f8fafc;
-  --sidebar-primary-foreground: #0f172a;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: #334155;
-  --sidebar-ring: #60a5fa;
+  /* Dark Theme Chart Colors */
+  --chart-1: var(--duotone-primary);
+  --chart-2: var(--duotone-secondary);
+  --chart-3: oklch(0.704 0.191 22.216); /* Error dark */
+  --chart-4: oklch(0.696 0.17 162.48); /* Success dark */
+  --chart-5: oklch(0.488 0.243 264.376); /* Info dark */
+  
+  /* Semantic colors for dark mode */
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.985 0 0 / 10%);
+  --input: oklch(0.985 0 0 / 15%);
+  --ring: var(--duotone-secondary);
 }
 
-/* Enhanced Theme Transition System */
+/* Provider-Specific Duotone Themes */
+.provider-aws {
+  font-family: var(--font-family-provider);
+  --duotone-secondary: oklch(0.646 0.222 41.116); /* AWS Orange */
+}
+
+.provider-aws.dark {
+  --duotone-secondary: oklch(0.769 0.188 70.08); /* AWS Orange Dark */
+}
+
+.provider-gcp {
+  font-family: var(--font-family-provider);
+  --duotone-secondary: oklch(0.646 0.222 264.376); /* GCP Blue */
+}
+
+.provider-gcp.dark {
+  --duotone-secondary: oklch(0.488 0.243 264.376); /* GCP Blue Dark */
+}
+
+.provider-azure {
+  font-family: var(--font-family-provider);
+  --duotone-secondary: oklch(0.627 0.265 303.9); /* Azure Blue */
+}
+
+.provider-azure.dark {
+  --duotone-secondary: oklch(0.488 0.243 264.376); /* Azure Blue Dark */
+}
+
+/* Tweakcn-Style Hardware-Accelerated Transitions */
 * {
-  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  transition: 
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: auto;
 }
 
-/* Professional Component Transitions */
-.theme-transition {
+/* Duotone Base Layer Styling */
+html {
+  font-family: var(--font-family-provider);
+  color: var(--duotone-primary);
+  background-color: var(--duotone-background);
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+
+body {
+  font-family: var(--font-family-provider);
+  color: var(--duotone-primary);
+  background-color: var(--duotone-background);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Duotone Layer System - Vercel Geist Inspired */
+.duotone-layer-0 {
+  background-color: var(--duotone-background);
+  color: var(--duotone-primary);
+}
+
+.duotone-layer-1 {
+  background-color: var(--duotone-surface);
+  color: var(--duotone-primary);
+}
+
+.duotone-interactive {
+  color: var(--duotone-primary);
+  border-color: var(--duotone-secondary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-interactive:hover {
+  color: var(--duotone-primary-hover);
+  border-color: var(--duotone-secondary-hover);
+  transform: translateY(-1px);
+}
+
+/* Professional Duotone Typography System */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--duotone-primary);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p, span, div {
+  color: var(--duotone-primary);
+}
+
+.text-muted {
+  color: var(--duotone-secondary);
+}
+
+/* Enhanced Duotone Focus States - WCAG Compliant */
+*:focus-visible {
+  outline: 2px solid var(--duotone-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Duotone Selection States */
+::selection {
+  background-color: var(--duotone-primary);
+  color: var(--duotone-background);
+}
+
+/* Scrollbar Duotone Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--duotone-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--duotone-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--duotone-secondary-hover);
+}
+
+/* Professional Duotone Animation Presets */
+@keyframes duotone-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes duotone-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-duotone-fade-in {
+  animation: duotone-fade-in 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-duotone-slide-in {
+  animation: duotone-slide-in 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* High-Performance Duotone Component Base */
+.duotone-card {
+  background-color: var(--duotone-surface);
+  border: 1px solid var(--duotone-secondary);
+  color: var(--duotone-primary);
+  border-radius: 8px;
+  transition: 
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    transform 150ms ease-out;
+  will-change: transform;
+}
+
+.duotone-card:hover {
+  border-color: var(--duotone-secondary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--duotone-secondary);
+}
+
+/* Duotone Button Base Classes */
+.duotone-button-primary {
+  background-color: var(--duotone-primary);
+  color: var(--duotone-background);
+  border: 1px solid var(--duotone-primary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-button-primary:hover {
+  background-color: var(--duotone-primary-hover);
+  transform: translateY(-1px);
+}
+
+.duotone-button-secondary {
+  background-color: transparent;
+  color: var(--duotone-primary);
+  border: 1px solid var(--duotone-secondary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-button-secondary:hover {
+  background-color: var(--duotone-surface);
+  border-color: var(--duotone-secondary-hover);
+  transform: translateY(-1px);
+}
+
+/* Shadcn/UI Base Layer Integration */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+/* Print Media Duotone Optimization */
+@media print {
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== ESSENTIAL DASHBOARD LAYOUT SYSTEM ===== */
+/* Critical layout classes that components depend on */
+
+/* Dashboard Layout Structure */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 100vh;
+}
+
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboard-header {
+  height: 4rem;
+  border-bottom: 1px solid var(--duotone-secondary);
+  background: var(--duotone-background);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Content Grid Systems - Essential for Dashboard Components */
+.content-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.content-grid-1 { grid-template-columns: 1fr; }
+.content-grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.content-grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.content-grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+@media (min-width: 768px) {
+  .content-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .content-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .content-grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Professional Card System */
+.card-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.stat-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.metric-card {
+  background: var(--duotone-surface);
+  border: 1px solid var(--duotone-secondary);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
   transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Prevent flashing during theme changes */
-.theme-transition-disable {
-  transition: none !important;
+.metric-card:hover {
+  border-color: var(--duotone-secondary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--duotone-secondary);
 }
 
-/* Phase 1: Professional Navigation Enhancements */
-
-/* Smooth sidebar transitions */
-.sidebar-transition {
-  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
-              width 300ms cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+.metric-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--duotone-primary);
 }
 
-/* Enhanced hover effects for navigation items */
-.nav-item-hover {
-  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+.metric-label {
+  font-size: 0.875rem;
+  color: var(--duotone-secondary);
+  margin-top: 0.25rem;
 }
 
-.nav-item-hover:hover {
-  transform: scale(1.02);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.metric-change {
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
 }
 
-/* Professional scale animations */
-.scale-hover {
-  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+.metric-change.positive {
+  color: oklch(0.646 0.222 142.5);
 }
 
-/* Phase 4: Professional Component & Layout Redesign */
+.metric-change.negative {
+  color: oklch(0.577 0.245 27.325);
+}
 
-/* Enhanced spacing system for professional layouts */
+/* Professional Spacing System */
 :root {
   /* Professional spacing scale */
   --space-0-5: 0.125rem;
@@ -175,7 +478,7 @@
   --element-gap: var(--space-2);
 }
 
-/* Professional layout utilities */
+/* Layout Utilities */
 .layout-container {
   width: 100%;
   margin-left: auto;
@@ -199,7 +502,36 @@
   margin-bottom: var(--section-gap);
 }
 
-/* Professional component spacing */
+/* Section Layouts - Used by Dashboard Components */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--duotone-secondary);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--duotone-primary);
+}
+
+.section-description {
+  font-size: 0.875rem;
+  color: var(--duotone-secondary);
+  margin-top: 0.25rem;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Professional Component Spacing */
 .component-spacing {
   padding: var(--component-gap);
 }
@@ -212,7 +544,7 @@
   padding: var(--section-gap);
 }
 
-/* Enhanced responsive breakpoints */
+/* Enhanced Responsive Breakpoints */
 @media (min-width: 640px) {
   :root {
     --content-padding: var(--space-8);
@@ -241,92 +573,63 @@
   }
 }
 
-/* Professional visual hierarchy */
-.visual-hierarchy-primary {
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin-bottom: var(--space-4);
+/* Professional Animation System */
+.page-transition {
+  animation: pageEnter 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.visual-hierarchy-secondary {
-  font-size: 1.875rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  margin-bottom: var(--space-3);
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.visual-hierarchy-tertiary {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.3;
-  margin-bottom: var(--space-2);
-}
-
-/* Enhanced transition system */
-.transition-standard {
-  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.transition-smooth {
+.theme-transition {
   transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.transition-snappy {
-  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+.theme-transition * {
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Professional card hover effects */
-.card-hover {
+/* Navigation and Interactive Elements */
+.nav-item-hover {
   transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
 }
 
-.card-hover:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+.nav-item-hover:hover {
+  transform: scale(1.02);
 }
 
-/* Developer-focused interface optimizations */
-.developer-focus {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
+.scale-hover {
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.developer-code {
-  font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
-  font-size: 0.875rem;
-  line-height: 1.6;
+.scale-hover:hover {
+  transform: scale(1.05);
 }
 
-/* Information density optimization */
-.dense-layout {
-  gap: var(--space-2);
+/* Sidebar Transitions - Critical for Layout Component */
+.sidebar-transition {
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              width 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.comfortable-layout {
-  gap: var(--space-6);
-}
-
-.spacious-layout {
-  gap: var(--space-10);
-}
-
-/* Keyboard navigation enhancements */
-.keyboard-focus {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Loading states and skeleton UI */
+/* Professional Loading States */
 .skeleton {
   background: linear-gradient(90deg, 
-    hsl(var(--muted)) 0%, 
-    hsl(var(--muted) / 0.8) 50%, 
-    hsl(var(--muted)) 100%);
+    var(--duotone-surface) 0%, 
+    var(--duotone-secondary) 50%, 
+    var(--duotone-surface) 100%);
   background-size: 200% 100%;
   animation: skeleton-loading 1.5s infinite;
 }
@@ -336,43 +639,47 @@
   100% { background-position: -200% 0; }
 }
 
-/* Page transition animations */
-.page-transition-enter {
-  opacity: 0;
-  transform: translateY(10px);
+.skeleton-text {
+  height: 1rem;
+  background: var(--duotone-surface);
+  border-radius: 0.25rem;
+  animation: skeleton-loading 1.5s infinite;
 }
 
-.page-transition-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1),
-              transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+.skeleton-text.h-4 { height: 1rem; }
+.skeleton-text.h-6 { height: 1.5rem; }
+.skeleton-text.h-8 { height: 2rem; }
+
+/* Loading Bar Animation */
+.page-loading {
+  position: relative;
+  overflow: hidden;
 }
 
-.page-transition-exit {
-  opacity: 1;
-  transform: translateY(0);
+.page-loading::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--duotone-primary), transparent);
+  animation: loadingBar 1.5s ease-in-out infinite;
+  z-index: 1000;
 }
 
-.page-transition-exit-active {
-  opacity: 0;
-  transform: translateY(-10px);
-  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1),
-              transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+@keyframes loadingBar {
+  0% { left: -100%; }
+  100% { left: 100%; }
 }
 
-.scale-hover:hover {
-  transform: scale(1.05);
-}
-
-/* Enhanced search bar focus effects */
+/* Enhanced Search and Dropdown Animations */
 .search-enhanced:focus-visible {
-  box-shadow: 0 0 0 2px hsl(var(--ring)),
-              0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 2px var(--duotone-secondary),
+              0 4px 12px var(--duotone-secondary);
   transform: scale(1.01);
 }
 
-/* Smooth dropdown animations */
 .dropdown-animate {
   animation: slideDown 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -388,503 +695,34 @@
   }
 }
 
-/* Provider selection animations */
-.provider-select {
-  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+/* Professional Visual Hierarchy */
+.visual-hierarchy-primary {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-4);
+  color: var(--duotone-primary);
 }
 
-.provider-select:hover {
-  transform: scale(1.02);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+.visual-hierarchy-secondary {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-3);
+  color: var(--duotone-primary);
 }
 
-/* Collapsible content smooth animations */
-.collapsible-content {
-  overflow: hidden;
-  transition: height 300ms cubic-bezier(0.4, 0, 0.2, 1);
+.visual-hierarchy-tertiary {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: var(--space-2);
+  color: var(--duotone-primary);
 }
 
-/* Enhanced badge animations */
-.badge-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-/* Professional avatar dropdown */
-.avatar-dropdown {
-  animation: fadeInScale 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Optimized hardware acceleration */
-.hw-accelerated {
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
-}
-
-/* Custom scrollbar for sidebar */
-.sidebar-scroll::-webkit-scrollbar {
-  width: 4px;
-}
-
-.sidebar-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.3);
-  border-radius: 2px;
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
-}
-
-/* Dark mode scrollbar */
-.dark .sidebar-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.4);
-}
-
-.dark .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.6);
-}
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* Layout Standardization - Phase 4 Task 2 */
-@layer utilities {
-  .dashboard-layout {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    min-height: 100vh;
-  }
-  
-  .dashboard-main {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-  
-  .dashboard-header {
-    height: var(--header-height, 4rem);
-    border-bottom: 1px solid hsl(var(--border));
-    background: hsl(var(--background));
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  
-  .dashboard-content {
-    flex: 1;
-    padding: var(--content-padding, 1.5rem);
-    max-width: 100%;
-    overflow-x: auto;
-  }
-  
-  /* Content Grid Systems */
-  .content-grid {
-    display: grid;
-    gap: 1.5rem;
-  }
-  
-  .content-grid-1 { grid-template-columns: 1fr; }
-  .content-grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .content-grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-  .content-grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-  
-  @media (min-width: 768px) {
-    .content-grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .content-grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .content-grid-4 { grid-template-columns: repeat(4, 1fr); }
-  }
-  
-  /* Section Layouts */
-  .section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid hsl(var(--border));
-  }
-  
-  .section-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1.2;
-    color: hsl(var(--foreground));
-  }
-  
-  .section-description {
-    font-size: 0.875rem;
-    color: hsl(var(--muted-foreground));
-    margin-top: 0.25rem;
-  }
-  
-  .section-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  
-  /* Card Layouts */
-  .card-grid {
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  }
-  
-  .stat-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
-  
-  .metric-card {
-    background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-    transition: all 0.2s ease-in-out;
-  }
-  
-  .metric-card:hover {
-    box-shadow: 0 4px 12px hsl(var(--shadow) / 0.1);
-    transform: translateY(-1px);
-  }
-  
-  .metric-value {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1;
-  }
-  
-  .metric-label {
-    font-size: 0.875rem;
-    color: hsl(var(--muted-foreground));
-    margin-top: 0.25rem;
-  }
-  
-  .metric-change {
-    font-size: 0.75rem;
-    font-weight: 500;
-    margin-top: 0.5rem;
-  }
-  
-  .metric-change.positive {
-    color: hsl(142 76% 36%);
-  }
-  
-  .metric-change.negative {
-    color: hsl(0 84% 60%);
-  }
-  
-  /* Page Transitions - Phase 4 Task 3 */
-  .page-transition {
-    animation: pageEnter 0.3s ease-out;
-  }
-  
-  @keyframes pageEnter {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  .page-loading {
-    position: relative;
-    overflow: hidden;
-  }
-  
-  .page-loading::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
-    animation: loadingBar 1.5s ease-in-out infinite;
-    z-index: 1000;
-  }
-  
-  @keyframes loadingBar {
-    0% { left: -100%; }
-    100% { left: 100%; }
-  }
-  
-  /* Content Skeleton Loading */
-  .skeleton-container {
-    animation: skeletonPulse 1.5s ease-in-out infinite;
-  }
-  
-  .skeleton-text {
-    height: 1rem;
-    background: hsl(var(--muted));
-    border-radius: 0.25rem;
-    animation: skeletonPulse 1.5s ease-in-out infinite;
-  }
-  
-  .skeleton-text.h-4 { height: 1rem; }
-  .skeleton-text.h-6 { height: 1.5rem; }
-  .skeleton-text.h-8 { height: 2rem; }
-  
-  .skeleton-card {
-    background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-    animation: skeletonPulse 1.5s ease-in-out infinite;
-  }
-  
-  @keyframes skeletonPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-  }
-}
-
-/* Professional Cloud Provider Theme System - Phase 5 Improvements */
-
-/* AWS Professional Theme */
-.provider-aws {
-  --primary: #FF9900;
-  --primary-foreground: #FFFFFF;
-  --secondary: #232F3E;
-  --secondary-foreground: #FFFFFF;
-  --accent: #146EB4;
-  --accent-foreground: #FFFFFF;
-  --background: #FFFFFF;
-  --card: #F8F9FA;
-  --card-foreground: #232F3E;
-  --border: #D1D5DB;
-  --muted: #F3F4F6;
-  --muted-foreground: #6B7280;
-  --chart-1: #FF9900;
-  --chart-2: #146EB4;
-  --chart-3: #232F3E;
-  --chart-4: #87CEEB;
-  --chart-5: #FFD700;
-  
-  /* AWS-specific provider variables */
-  --provider-primary: #FF9900;
-  --provider-secondary: #232F3E;
-  --provider-accent: #146EB4;
-  --provider-background: #FFFFFF;
-  --provider-surface: #F8F9FA;
-  --provider-text: #232F3E;
-  --provider-muted: #6B7280;
-  --provider-border: #D1D5DB;
-}
-
-.provider-aws.dark {
-  --background: #131920;
-  --foreground: #F9FAFB;
-  --card: #1F2A33;
-  --card-foreground: #F9FAFB;
-  --secondary: #4B5D76;
-  --secondary-foreground: #F9FAFB;
-  --accent: #42B4FF;
-  --accent-foreground: #131920;
-  --border: #374151;
-  --muted: #1F2A33;
-  --muted-foreground: #9CA3AF;
-  --primary: #FFB84D;
-  --primary-foreground: #131920;
-  
-  /* AWS dark provider variables */
-  --provider-primary: #FFB84D;
-  --provider-secondary: #4B5D76;
-  --provider-accent: #42B4FF;
-  --provider-background: #131920;
-  --provider-surface: #1F2A33;
-  --provider-text: #F9FAFB;
-  --provider-muted: #9CA3AF;
-  --provider-border: #374151;
-}
-
-/* GCP Professional Theme */
-.provider-gcp {
-  --primary: #4285F4;
-  --primary-foreground: #FFFFFF;
-  --secondary: #34A853;
-  --secondary-foreground: #FFFFFF;
-  --accent: #EA4335;
-  --accent-foreground: #FFFFFF;
-  --background: #FFFFFF;
-  --card: #F8F9FA;
-  --card-foreground: #202124;
-  --border: #DADCE0;
-  --muted: #F8F9FA;
-  --muted-foreground: #5F6368;
-  --chart-1: #4285F4;
-  --chart-2: #34A853;
-  --chart-3: #EA4335;
-  --chart-4: #FBBC04;
-  --chart-5: #9AA0A6;
-  
-  /* GCP-specific provider variables */
-  --provider-primary: #4285F4;
-  --provider-secondary: #34A853;
-  --provider-accent: #EA4335;
-  --provider-background: #FFFFFF;
-  --provider-surface: #F8F9FA;
-  --provider-text: #202124;
-  --provider-muted: #5F6368;
-  --provider-border: #DADCE0;
-}
-
-.provider-gcp.dark {
-  --background: #1F1F1F;
-  --foreground: #E8EAED;
-  --card: #2D2D2D;
-  --card-foreground: #E8EAED;
-  --secondary: #81C995;
-  --secondary-foreground: #1F1F1F;
-  --accent: #F28B82;
-  --accent-foreground: #1F1F1F;
-  --border: #5F6368;
-  --muted: #2D2D2D;
-  --muted-foreground: #9AA0A6;
-  --primary: #8AB4F8;
-  --primary-foreground: #1F1F1F;
-  
-  /* GCP dark provider variables */
-  --provider-primary: #8AB4F8;
-  --provider-secondary: #81C995;
-  --provider-accent: #F28B82;
-  --provider-background: #1F1F1F;
-  --provider-surface: #2D2D2D;
-  --provider-text: #E8EAED;
-  --provider-muted: #9AA0A6;
-  --provider-border: #5F6368;
-}
-
-/* Azure Professional Theme */
-.provider-azure {
-  --primary: #0078D4;
-  --primary-foreground: #FFFFFF;
-  --secondary: #106EBE;
-  --secondary-foreground: #FFFFFF;
-  --accent: #0099BC;
-  --accent-foreground: #FFFFFF;
-  --background: #FFFFFF;
-  --card: #F3F2F1;
-  --card-foreground: #323130;
-  --border: #EDEBE9;
-  --muted: #F3F2F1;
-  --muted-foreground: #605E5C;
-  --chart-1: #0078D4;
-  --chart-2: #106EBE;
-  --chart-3: #0099BC;
-  --chart-4: #40E0D0;
-  --chart-5: #005A9E;
-  
-  /* Azure-specific provider variables */
-  --provider-primary: #0078D4;
-  --provider-secondary: #106EBE;
-  --provider-accent: #0099BC;
-  --provider-background: #FFFFFF;
-  --provider-surface: #F3F2F1;
-  --provider-text: #323130;
-  --provider-muted: #605E5C;
-  --provider-border: #EDEBE9;
-}
-
-.provider-azure.dark {
-  --background: #1B1A19;
-  --foreground: #FFFFFF;
-  --card: #292827;
-  --card-foreground: #FFFFFF;
-  --secondary: #29B6F6;
-  --secondary-foreground: #1B1A19;
-  --accent: #26C6DA;
-  --accent-foreground: #1B1A19;
-  --border: #484644;
-  --muted: #292827;
-  --muted-foreground: #A19F9D;
-  --primary: #4FC3F7;
-  --primary-foreground: #1B1A19;
-  
-  /* Azure dark provider variables */
-  --provider-primary: #4FC3F7;
-  --provider-secondary: #29B6F6;
-  --provider-accent: #26C6DA;
-  --provider-background: #1B1A19;
-  --provider-surface: #292827;
-  --provider-text: #FFFFFF;
-  --provider-muted: #A19F9D;
-  --provider-border: #484644;
-}
-
-/* Enhanced Theme Transition Animations */
+/* Provider Theme Transitions - Enhanced */
 .provider-theme-transition {
   transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -896,91 +734,26 @@
               box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Professional Provider-specific Component Styles */
-.provider-aws .btn-provider {
-  background: var(--provider-primary);
-  color: var(--provider-background);
-  border: 1px solid var(--provider-primary);
+/* Hardware Acceleration Optimization */
+.hw-accelerated {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
-.provider-gcp .btn-provider {
-  background: var(--provider-primary);
-  color: var(--provider-background);
-  border: 1px solid var(--provider-primary);
+/* Custom Scrollbar Styling - Enhanced for Duotone */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
 }
 
-.provider-azure .btn-provider {
-  background: var(--provider-primary);
-  color: var(--provider-background);
-  border: 1px solid var(--provider-primary);
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-/* Professional Card Styles for Provider Themes */
-.provider-card {
-  background: var(--provider-surface);
-  color: var(--provider-text);
-  border: 1px solid var(--provider-border);
-  border-radius: 0.75rem;
-  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--duotone-secondary);
+  border-radius: 2px;
 }
 
-.provider-card:hover {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  transform: translateY(-2px);
-}
-
-.provider-gcp.dark {
-  --primary: #4285F4;
-  --background: #1F1F1F;
-  --card: #2D2D2D;
-  --border: #3C4043;
-  --muted: #2D2D2D;
-  --muted-foreground: #9AA0A6;
-}
-
-/* Azure Theme */
-.provider-azure {
-  --primary: #0078D4;
-  --primary-foreground: #FFFFFF;
-  --secondary: #106EBE;
-  --accent: #40E0D0;
-  --chart-1: #0078D4;
-  --chart-2: #106EBE;
-  --chart-3: #40E0D0;
-  --chart-4: #00BCF2;
-  --chart-5: #8661C5;
-}
-
-.provider-azure.dark {
-  --background: #1B1A19;
-  --card: #292827;
-  --secondary: #004578;
-  --border: #3B3A39;
-  --muted: #292827;
-  --muted-foreground: #A19F9D;
-}
-
-/* Provider Theme Transitions */
-:root {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.provider-theme-transition {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Provider-specific Component Styles */
-.provider-aws .btn-provider {
-  background: linear-gradient(135deg, #FF9900, #FFB84D);
-  border: 1px solid #E8890F;
-}
-
-.provider-gcp .btn-provider {
-  background: linear-gradient(135deg, #0C67DF, #4285F4);
-  border: 1px solid #0B5BD3;
-}
-
-.provider-azure .btn-provider {
-  background: linear-gradient(135deg, #0078D4, #40E0D0);
-  border: 1px solid #006CBF;
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--duotone-secondary-hover);
 }
