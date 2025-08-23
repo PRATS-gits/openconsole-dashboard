@@ -143,7 +143,7 @@ export default function RolesPermissionsPage() {
                 <Crown className="h-5 w-5 text-purple-600" />
                 <div>
                   <div className="text-2xl font-bold">
-                    {users.filter(u => u.role === 'super-admin' || u.role === 'admin').length}
+                    {users.filter(u => u.role === 'super_admin' || u.role === 'admin').length}
                   </div>
                   <div className="text-xs text-muted-foreground">Admin Users</div>
                 </div>
@@ -324,7 +324,7 @@ export default function RolesPermissionsPage() {
                             {categoryPermissions.map((permission) => (
                               <div key={permission.id} className="flex items-center gap-2">
                                 <Checkbox 
-                                  checked={selectedRole.permissions.includes(permission.id)}
+                                  checked={selectedRole.permissions.some(p => p.id === permission.id)}
                                   disabled
                                 />
                                 <div>
@@ -397,7 +397,7 @@ export default function RolesPermissionsPage() {
                                   </TableCell>
                                   {roles.map(role => (
                                     <TableCell key={role.id} className="text-center">
-                                      {role.permissions.includes(permission.id) ? (
+                                      {role.permissions.some(p => p.id === permission.id) ? (
                                         <CheckCircle className="h-5 w-5 text-green-600 mx-auto" />
                                       ) : (
                                         <XCircle className="h-5 w-5 text-gray-300 mx-auto" />

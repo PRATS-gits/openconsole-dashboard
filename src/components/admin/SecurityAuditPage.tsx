@@ -48,18 +48,17 @@ import { auditLogs, securityEvents, users } from '@/data/admin-data';
 import type { AuditLog, SecurityEvent } from '@/types/admin';
 
 const severityColors = {
-  low: 'bg-green-100 text-green-800 border-green-200',
-  medium: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-  high: 'bg-orange-100 text-orange-800 border-orange-200',
+  info: 'bg-blue-100 text-blue-800 border-blue-200',
+  warning: 'bg-yellow-100 text-yellow-800 border-yellow-200',
   critical: 'bg-red-100 text-red-800 border-red-200'
 };
 
 const eventTypeColors = {
-  'login-attempt': 'bg-blue-100 text-blue-800 border-blue-200',
-  'permission-change': 'bg-purple-100 text-purple-800 border-purple-200',
-  'suspicious-activity': 'bg-red-100 text-red-800 border-red-200',
-  'data-access': 'bg-green-100 text-green-800 border-green-200',
-  'system-change': 'bg-orange-100 text-orange-800 border-orange-200'
+  'login_attempt': 'bg-blue-100 text-blue-800 border-blue-200',
+  'permission_escalation': 'bg-purple-100 text-purple-800 border-purple-200',
+  'suspicious_activity': 'bg-red-100 text-red-800 border-red-200',
+  'data_access': 'bg-green-100 text-green-800 border-green-200',
+  'configuration_change': 'bg-orange-100 text-orange-800 border-orange-200'
 };
 
 export default function SecurityAuditPage() {
@@ -91,16 +90,16 @@ export default function SecurityAuditPage() {
 
   // Security metrics
   const securityMetrics = {
-    failedLogins: securityEvents.filter(e => e.type === 'login-attempt' && !e.resolved).length,
-    suspiciousActivities: securityEvents.filter(e => e.type === 'suspicious-activity').length,
+    failedLogins: securityEvents.filter(e => e.type === 'login_attempt' && !e.resolved).length,
+    suspiciousActivities: securityEvents.filter(e => e.type === 'suspicious_activity').length,
     securityScore: 87,
     lastScan: '2 hours ago',
     openIncidents: securityEvents.filter(e => !e.resolved).length,
     resolvedToday: securityEvents.filter(e => e.resolved && new Date(e.timestamp).toDateString() === new Date().toDateString()).length
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleString('en-US', {
+  const formatDate = (date: Date) => {
+    return date.toLocaleString('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -256,13 +255,11 @@ export default function SecurityAuditPage() {
                       <div key={event.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50">
                         <div className={`p-1 rounded ${
                           event.severity === 'critical' ? 'bg-red-100' :
-                          event.severity === 'high' ? 'bg-orange-100' :
-                          event.severity === 'medium' ? 'bg-yellow-100' : 'bg-green-100'
+                          event.severity === 'warning' ? 'bg-yellow-100' : 'bg-blue-100'
                         }`}>
                           <AlertTriangle className={`h-4 w-4 ${
                             event.severity === 'critical' ? 'text-red-600' :
-                            event.severity === 'high' ? 'text-orange-600' :
-                            event.severity === 'medium' ? 'text-yellow-600' : 'text-green-600'
+                            event.severity === 'warning' ? 'text-yellow-600' : 'text-blue-600'
                           }`} />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -331,9 +328,8 @@ export default function SecurityAuditPage() {
                   >
                     <option value="all">All Severities</option>
                     <option value="critical">Critical</option>
-                    <option value="high">High</option>
-                    <option value="medium">Medium</option>
-                    <option value="low">Low</option>
+                    <option value="warning">Warning</option>
+                    <option value="info">Info</option>
                   </select>
 
                   <select
@@ -342,11 +338,11 @@ export default function SecurityAuditPage() {
                     className="px-3 py-2 border border-input bg-background rounded-md text-sm"
                   >
                     <option value="all">All Types</option>
-                    <option value="login-attempt">Login Attempts</option>
-                    <option value="permission-change">Permission Changes</option>
-                    <option value="suspicious-activity">Suspicious Activity</option>
-                    <option value="data-access">Data Access</option>
-                    <option value="system-change">System Changes</option>
+                    <option value="login_attempt">Login Attempts</option>
+                    <option value="permission_escalation">Permission Escalation</option>
+                    <option value="suspicious_activity">Suspicious Activity</option>
+                    <option value="data_access">Data Access</option>
+                    <option value="configuration_change">Configuration Changes</option>
                   </select>
                 </div>
 
@@ -373,7 +369,7 @@ export default function SecurityAuditPage() {
                           </TableCell>
                           <TableCell>
                             <Badge className={eventTypeColors[event.type as keyof typeof eventTypeColors]}>
-                              {event.type.replace('-', ' ')}
+                              {event.type.replace(/_/g, ' ')}
                             </Badge>
                           </TableCell>
                           <TableCell>

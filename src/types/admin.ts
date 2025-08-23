@@ -36,6 +36,8 @@ export interface Role {
   level: number; // 0 = lowest, 100 = highest
   permissions: Permission[];
   isSystem: boolean; // true for built-in roles
+  isDefault?: boolean; // true for default role assignment
+  isActive?: boolean; // true if role is active
   createdAt: Date;
   updatedAt: Date;
   userCount: number;
