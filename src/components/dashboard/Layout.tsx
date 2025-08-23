@@ -75,6 +75,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarHovered, setSidebarHovered] = useState(false);
   const [selectedProvider, setSelectedProvider] = useState<CloudProviderType>(activeProvider);
   const [resourcesExpanded, setResourcesExpanded] = useState(false);
 
@@ -98,6 +99,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   // Filter navigation items to move settings to bottom
   const mainNavigationItems = navigationItems.filter(item => item.id !== 'settings');
   const settingsItem = navigationItems.find(item => item.id === 'settings');
+
+  // Determine if sidebar should show expanded content (either not collapsed or hovered)
+  const shouldShowSidebarContent = !sidebarCollapsed || sidebarHovered;
 
   // Icon rendering helper
   const renderIcon = (iconName: string, className: string = "w-4 h-4") => {
@@ -128,13 +132,16 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           />
         )}
 
-        {/* Professional Sidebar */}
+        {/* Professional Sidebar with Enhanced Hover Interactions */}
         <aside
           className={cn(
-            "fixed inset-y-0 left-0 z-50 bg-card border-r transition-all duration-300 ease-in-out lg:translate-x-0",
-            sidebarCollapsed ? "w-16" : "w-64",
+            "fixed inset-y-0 left-0 z-50 bg-card border-r transition-all duration-300 ease-in-out lg:translate-x-0 group",
+            sidebarCollapsed && !sidebarHovered ? "w-16" : "w-64",
+            sidebarCollapsed && sidebarHovered && "shadow-xl",
             sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           )}
+          onMouseEnter={() => setSidebarHovered(true)}
+          onMouseLeave={() => setSidebarHovered(false)}
         >
           <div className="flex h-full flex-col">
             {/* Logo and Brand */}
@@ -143,14 +150,14 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 href="/"
                 className={cn(
                   "flex items-center gap-3 p-6 transition-all duration-300 hover:bg-accent/50 group",
-                  sidebarCollapsed && "justify-center p-4"
+                  !shouldShowSidebarContent && "justify-center p-4"
                 )}
               >
                 <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110">
                   <Cloud className="w-5 h-5 text-white" />
                 </div>
-                {!sidebarCollapsed && (
-                  <div className="transition-opacity duration-300">
+                {shouldShowSidebarContent && (
+                  <div className="transition-all duration-300 overflow-hidden">
                     <h1 className="text-lg font-bold group-hover:text-primary transition-colors">
                       OpenConsole
                     </h1>
@@ -162,30 +169,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               </a>
             </div>
 
-            {/* Sidebar Toggle */}
-            <div className="border-b px-4 py-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-                className={cn(
-                  "w-full justify-start transition-all duration-300",
-                  sidebarCollapsed && "justify-center"
-                )}
-              >
-                {sidebarCollapsed ? (
-                  <PanelLeftOpen className="w-4 h-4" />
-                ) : (
-                  <>
-                    <PanelLeftClose className="w-4 h-4 mr-2" />
-                    <span className="text-xs">Collapse</span>
-                  </>
-                )}
-              </Button>
-            </div>
-
             {/* Cloud Provider Selection */}
-            {!sidebarCollapsed && (
+            {shouldShowSidebarContent && (
               <div className="p-4 border-b">
                 <div className="space-y-2">
                   <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
@@ -253,13 +238,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                               isPageActive(item.path)
                                 ? "bg-primary text-primary-foreground shadow-md"
                                 : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]",
-                              sidebarCollapsed && "justify-center"
+                              !shouldShowSidebarContent && "justify-center"
                             )}
                           >
                             <div className="w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-110">
                               {renderIcon(item.icon)}
                             </div>
-                            {!sidebarCollapsed && (
+                            {shouldShowSidebarContent && (
                               <>
                                 <span className="flex-1 text-sm font-medium">
                                   {item.label}
@@ -274,7 +259,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                             )}
                           </button>
                         </CollapsibleTrigger>
-                        {!sidebarCollapsed && (
+                        {shouldShowSidebarContent && (
                           <CollapsibleContent className="ml-8 mt-1 space-y-1">
                             {item.children.map((child) => (
                               <a
@@ -301,18 +286,18 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                           isPageActive(item.path)
                             ? "bg-primary text-primary-foreground shadow-md"
                             : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]",
-                          sidebarCollapsed && "justify-center"
+                          !shouldShowSidebarContent && "justify-center"
                         )}
                       >
                         <div className="w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-110">
                           {renderIcon(item.icon)}
                         </div>
-                        {!sidebarCollapsed && (
+                        {shouldShowSidebarContent && (
                           <span className="flex-1 text-sm font-medium">
                             {item.label}
                           </span>
                         )}
-                        {item.badge && !sidebarCollapsed && (
+                        {item.badge && shouldShowSidebarContent && (
                           <span className="bg-destructive text-destructive-foreground text-xs px-2 py-0.5 rounded-full transition-transform group-hover:scale-110 animate-pulse">
                             {item.badge}
                           </span>
@@ -334,13 +319,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                     isPageActive(settingsItem.path)
                       ? "bg-primary text-primary-foreground shadow-md"
                       : "hover:bg-accent hover:text-accent-foreground hover:shadow-sm hover:scale-[1.02]",
-                    sidebarCollapsed && "justify-center"
+                    !shouldShowSidebarContent && "justify-center"
                   )}
                 >
                   <div className="w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-110">
                     {renderIcon(settingsItem.icon)}
                   </div>
-                  {!sidebarCollapsed && (
+                  {shouldShowSidebarContent && (
                     <span className="flex-1 text-sm font-medium">
                       {settingsItem.label}
                     </span>
@@ -351,32 +336,54 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           </div>
         </aside>
 
-        {/* Main content area */}
-        <div className={cn("transition-all duration-300", sidebarCollapsed ? "lg:ml-16" : "lg:ml-64")}>
-          {/* Professional Header/Navbar */}
+        {/* Main content area with improved responsiveness */}
+        <div className={cn(
+          "transition-all duration-300", 
+          sidebarCollapsed && !sidebarHovered ? "lg:ml-16" : "lg:ml-64"
+        )}>
+          {/* Professional Header/Navbar - Improved Layout */}
           <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-6">
-            {/* Mobile menu button */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="lg:hidden"
-              onClick={() => setSidebarOpen(true)}
-            >
-              <Menu className="h-5 w-5" />
-              <span className="sr-only">Toggle navigation menu</span>
-            </Button>
+            {/* Left Side - Mobile Menu, Collapse Button, and Search */}
+            <div className="flex items-center gap-4 flex-1">
+              {/* Mobile menu button */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                onClick={() => setSidebarOpen(true)}
+              >
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Toggle navigation menu</span>
+              </Button>
 
-            {/* Enhanced Search bar */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <input
-                type="search"
-                placeholder="Search resources, services, documentation..."
-                className="w-full rounded-lg border border-input bg-background pl-10 pr-4 py-2 text-sm ring-offset-background transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:border-ring/50"
-              />
+              {/* Desktop Sidebar Collapse Button - Moved to Navbar */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hidden lg:flex"
+                onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              >
+                {sidebarCollapsed ? (
+                  <PanelLeftOpen className="h-5 w-5" />
+                ) : (
+                  <PanelLeftClose className="h-5 w-5" />
+                )}
+                <span className="sr-only">Toggle sidebar</span>
+              </Button>
+
+              {/* Enhanced Search bar - Repositioned with better spacing */}
+              <div className="relative max-w-md flex-1">
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <input
+                  type="search"
+                  placeholder="Search resources, services, documentation..."
+                  className="w-full rounded-lg border border-input bg-background pl-10 pr-4 py-2 text-sm ring-offset-background transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:border-ring/50"
+                />
+              </div>
             </div>
 
-            {/* Header actions */}
+            {/* Right Side - Notifications, Admin Avatar, Theme Toggle */}
             <div className="flex items-center gap-2">
               {/* Notifications */}
               <Button variant="ghost" size="icon" className="relative">
