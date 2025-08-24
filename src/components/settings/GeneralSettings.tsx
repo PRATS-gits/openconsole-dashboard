@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { ThemeSwitcher } from '@/components/ui/kibo-ui/theme-switcher';
 import { ColorSchemeSwitcher } from '@/components/ui/color-scheme-switcher';
+import { TypographyPreview } from '@/components/ui/typography-preview';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -123,6 +124,13 @@ export default function GeneralSettings({ onSave }: GeneralSettingsProps) {
           {/* Tweakcn Color Scheme System */}
           <div className="space-y-3">
             <ColorSchemeSwitcher />
+          </div>
+
+          <Separator />
+
+          {/* Provider Typography System */}
+          <div className="space-y-3">
+            <TypographyPreview />
           </div>
 
           <Separator />

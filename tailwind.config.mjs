@@ -138,6 +138,36 @@ export default {
         },
       },
       
+      // Provider-Specific Typography System
+      fontFamily: {
+        sans: ["ui-sans-serif", "system-ui", "sans-serif"],
+        'aws': ["'AWS Ember'", "'Inter'", "'Helvetica Neue'", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+        'gcp': ["'GCP Sans'", "'Roboto'", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+        'azure': ["'Segoe UI Variable'", "'Segoe UI'", "'Aptos'", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+        'provider': ["var(--font-family-provider)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      
+      // Typography optimization
+      fontSize: {
+        'aws-xs': ['0.75rem', { lineHeight: '1.5', letterSpacing: '-0.011em' }],
+        'aws-sm': ['0.875rem', { lineHeight: '1.5', letterSpacing: '-0.011em' }],
+        'aws-base': ['1rem', { lineHeight: '1.5', letterSpacing: '-0.011em' }],
+        'aws-lg': ['1.125rem', { lineHeight: '1.25', letterSpacing: '-0.025em' }],
+        'aws-xl': ['1.25rem', { lineHeight: '1.25', letterSpacing: '-0.025em' }],
+        
+        'gcp-xs': ['0.75rem', { lineHeight: '1.5', letterSpacing: '-0.0075em' }],
+        'gcp-sm': ['0.875rem', { lineHeight: '1.5', letterSpacing: '-0.0075em' }],
+        'gcp-base': ['1rem', { lineHeight: '1.5', letterSpacing: '-0.0075em' }],
+        'gcp-lg': ['1.125rem', { lineHeight: '1.3', letterSpacing: '-0.02em' }],
+        'gcp-xl': ['1.25rem', { lineHeight: '1.3', letterSpacing: '-0.02em' }],
+        
+        'azure-xs': ['0.75rem', { lineHeight: '1.4', letterSpacing: '-0.005em' }],
+        'azure-sm': ['0.875rem', { lineHeight: '1.4', letterSpacing: '-0.005em' }],
+        'azure-base': ['1rem', { lineHeight: '1.4', letterSpacing: '-0.005em' }],
+        'azure-lg': ['1.125rem', { lineHeight: '1.2', letterSpacing: '-0.015em' }],
+        'azure-xl': ['1.25rem', { lineHeight: '1.2', letterSpacing: '-0.015em' }],
+      },
+      
       // Hardware-Accelerated Transition System (Tweakcn Methodology)
       transitionProperty: {
         'colors': 'color, background-color, border-color, text-decoration-color, fill, stroke',

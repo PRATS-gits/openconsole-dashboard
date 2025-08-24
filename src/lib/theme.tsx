@@ -18,6 +18,29 @@ type Theme = "light" | "dark";
 type ProviderTheme = "default" | "aws" | "gcp" | "azure";
 type ColorScheme = "neutral" | "blue" | "semantic" | "provider"; // 4 Core Color Schemes
 
+interface FontFeatures {
+  weights: number[];
+  optimizations: string;
+  lineHeight: number;
+  letterSpacing: string;
+}
+
+interface ThemeColors {
+  primary: string;
+  secondary: string;
+  background: string;
+  surface: string;
+}
+
+interface ProviderThemeConfig {
+  name: string;
+  description: string;
+  fontFamily: string;
+  fontFeatures?: FontFeatures;
+  colors: ThemeColors;
+  darkColors: ThemeColors;
+}
+
 interface ThemeContextType {
   theme: Theme;
   providerTheme: ProviderTheme;
@@ -93,11 +116,17 @@ const duotoneColorSchemes = {
 };
 
 // Professional Cloud Provider Theme Configurations with Duotone Principles + Typography
-const providerThemes = {
+const providerThemes: Record<ProviderTheme, ProviderThemeConfig> = {
   default: {
     name: "OpenConsole Duotone",
     description: "Vercel Geist-inspired professional duotone theme",
     fontFamily: "ui-sans-serif, system-ui, sans-serif", // System fallback
+    fontFeatures: {
+      weights: [400, 500, 600],
+      optimizations: "font-feature-settings: 'kern', 'liga'",
+      lineHeight: 1.5,
+      letterSpacing: "0",
+    },
     colors: {
       primary: duotoneColorSchemes.neutral.light.primary,
       secondary: duotoneColorSchemes.neutral.light.secondary,
@@ -113,8 +142,14 @@ const providerThemes = {
   },
   aws: {
     name: "AWS Duotone",
-    description: "Amazon-inspired duotone with Amazon Ember typography",
-    fontFamily: "'Amazon Ember', 'Helvetica Neue', Arial, sans-serif",
+    description: "Amazon-inspired duotone with optimized typography",
+    fontFamily: "'AWS Ember', 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+    fontFeatures: {
+      weights: [400, 500, 600],
+      optimizations: "font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'", // Inter font features
+      lineHeight: 1.5,
+      letterSpacing: "-0.011em", // AWS-like letter spacing
+    },
     colors: {
       primary: duotoneColorSchemes.neutral.light.primary,
       secondary: "oklch(0.646 0.222 41.116)", // AWS Orange in OKLCH
@@ -130,8 +165,14 @@ const providerThemes = {
   },
   gcp: {
     name: "GCP Duotone",
-    description: "Google Cloud-inspired duotone with Google Sans typography",
-    fontFamily: "'Inter', 'Roboto', 'Google Sans', sans-serif", // Inter as Google Sans alternative
+    description: "Google Cloud-inspired duotone with Material Design typography",
+    fontFamily: "'GCP Sans', 'Roboto', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+    fontFeatures: {
+      weights: [400, 500, 600],
+      optimizations: "font-feature-settings: 'kern', 'liga'", // Roboto font features
+      lineHeight: 1.5,
+      letterSpacing: "-0.0075em", // Google Material Design letter spacing
+    },
     colors: {
       primary: duotoneColorSchemes.neutral.light.primary,
       secondary: duotoneColorSchemes.blue.light.secondary, // GCP Blue
@@ -147,8 +188,14 @@ const providerThemes = {
   },
   azure: {
     name: "Azure Duotone", 
-    description: "Microsoft Azure-inspired duotone with Segoe UI typography",
-    fontFamily: "'Segoe UI', 'Aptos', 'Helvetica Neue', Arial, sans-serif",
+    description: "Microsoft Azure-inspired duotone with Fluent UI typography",
+    fontFamily: "'Segoe UI Variable', 'Segoe UI', 'Aptos', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
+    fontFeatures: {
+      weights: [400, 500, 600],
+      optimizations: "font-feature-settings: 'kern', 'liga', 'clig'", // Segoe UI features
+      lineHeight: 1.4,
+      letterSpacing: "-0.005em", // Microsoft Fluent Design letter spacing
+    },
     colors: {
       primary: duotoneColorSchemes.neutral.light.primary,
       secondary: "oklch(0.627 0.265 303.9)", // Azure Blue in OKLCH
@@ -212,8 +259,24 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     root.style.setProperty('--duotone-background', colors.background);
     root.style.setProperty('--duotone-surface', colors.surface);
     
-    // Apply provider-specific typography
+    // Apply provider-specific typography with font features
     root.style.setProperty('--font-family-provider', themeConfig.fontFamily);
+    
+    // Apply font features if available (for advanced typography)
+    if (themeConfig.fontFeatures) {
+      const features = themeConfig.fontFeatures;
+      root.style.setProperty('--font-features', features.optimizations || '');
+      root.style.setProperty('--font-line-height', features.lineHeight?.toString() || '1.5');
+      root.style.setProperty('--font-letter-spacing', features.letterSpacing || '0');
+    }
+    
+    // Apply provider-specific font to body for immediate effect
+    document.body.style.fontFamily = themeConfig.fontFamily;
+    if (themeConfig.fontFeatures) {
+      document.body.style.fontFeatureSettings = themeConfig.fontFeatures.optimizations?.replace('font-feature-settings: ', '').replace(/['"]/g, '') || '';
+      document.body.style.lineHeight = themeConfig.fontFeatures.lineHeight?.toString() || '1.5';
+      document.body.style.letterSpacing = themeConfig.fontFeatures.letterSpacing || '0';
+    }
     
     // Update core Tailwind variables for duotone compliance
     root.style.setProperty('--foreground', colors.primary);
