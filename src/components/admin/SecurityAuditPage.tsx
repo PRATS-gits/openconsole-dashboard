@@ -30,18 +30,13 @@ import {
   RefreshCw,
   Activity,
   Lock,
-  Unlock,
   UserX,
-  Globe,
   Clock,
   Filter,
-  TrendingUp,
-  TrendingDown,
   Zap,
   CheckCircle,
   XCircle,
   MoreHorizontal,
-  ExternalLink,
   FileText
 } from 'lucide-react';
 import { auditLogs, securityEvents, users } from '@/data/admin-data';

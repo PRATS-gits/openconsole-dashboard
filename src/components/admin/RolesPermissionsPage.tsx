@@ -36,7 +36,6 @@ import {
   Copy,
   UserCheck,
   Lock,
-  Unlock,
   Crown,
   CheckCircle,
   XCircle

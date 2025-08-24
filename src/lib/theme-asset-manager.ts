@@ -311,7 +311,7 @@ class ThemeAssetManager {
 
   private async loadComponent(modulePath: string): Promise<void> {
     try {
-      await import(modulePath);
+      await import(/* @vite-ignore */ modulePath);
     } catch (error) {
       throw new Error(`Failed to load component: ${modulePath}`);
     }

@@ -5,8 +5,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { ThemeSwitcher } from '@/components/ui/kibo-ui/theme-switcher';
 import { ColorSchemeSwitcher } from '@/components/ui/color-scheme-switcher';
-import { TypographyPreview } from '@/components/ui/typography-preview';
-import { DuotoneStateDemo } from '@/components/ui/duotone-state-demo';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -129,9 +127,40 @@ export default function GeneralSettings({ onSave }: GeneralSettingsProps) {
 
           <Separator />
 
-          {/* Provider Typography System */}
+          {/* Provider Typography Settings */}
           <div className="space-y-3">
-            <TypographyPreview />
+            <Label>Typography Settings</Label>
+            <p className="text-sm text-muted-foreground">
+              Typography automatically adapts based on selected cloud provider (AWS Ember, Google Sans, Segoe UI)
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <Label htmlFor="font-size">Font Size</Label>
+                <Select defaultValue="medium">
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select font size" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="small">Small</SelectItem>
+                    <SelectItem value="medium">Medium</SelectItem>
+                    <SelectItem value="large">Large</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="line-height">Line Height</Label>
+                <Select defaultValue="normal">
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select line height" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="tight">Tight</SelectItem>
+                    <SelectItem value="normal">Normal</SelectItem>
+                    <SelectItem value="relaxed">Relaxed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
           </div>
 
           <Separator />
@@ -355,16 +384,52 @@ export default function GeneralSettings({ onSave }: GeneralSettingsProps) {
         </CardContent>
       </Card>
 
-      {/* Duotone State Management Demo */}
+      {/* Advanced UI Settings */}
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Duotone State Management System</CardTitle>
+          <CardTitle>Advanced UI Settings</CardTitle>
           <CardDescription>
-            Interactive preview of all duotone states and component interactions (Phase 6 Task 5)
+            Configure advanced interface behavior and visual preferences
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <DuotoneStateDemo />
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="animation-speed">Animation Speed</Label>
+              <Select defaultValue="normal">
+                <SelectTrigger>
+                  <SelectValue placeholder="Select animation speed" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="slow">Slow</SelectItem>
+                  <SelectItem value="normal">Normal</SelectItem>
+                  <SelectItem value="fast">Fast</SelectItem>
+                  <SelectItem value="disabled">Disabled</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="sidebar-behavior">Sidebar Behavior</Label>
+              <Select defaultValue="auto">
+                <SelectTrigger>
+                  <SelectValue placeholder="Select sidebar behavior" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="auto">Auto Collapse</SelectItem>
+                  <SelectItem value="persistent">Always Visible</SelectItem>
+                  <SelectItem value="hidden">Always Hidden</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="flex items-center space-x-2">
+            <Badge variant="secondary" className="text-xs">
+              Duotone Design System Active
+            </Badge>
+            <Badge variant="outline" className="text-xs">
+              Hardware Acceleration Enabled
+            </Badge>
+          </div>
         </CardContent>
       </Card>
 

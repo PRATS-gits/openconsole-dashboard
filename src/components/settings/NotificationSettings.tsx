@@ -10,8 +10,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { 
   Bell, 
   Mail, 
-  Smartphone, 
-  MessageSquare, 
   Slack, 
   Webhook,
   Info,

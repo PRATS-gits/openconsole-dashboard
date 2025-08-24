@@ -8,8 +8,7 @@ import {
   Activity, 
   Clock, 
   Database,
-  AlertTriangle,
-  TrendingUp
+  AlertTriangle
 } from 'lucide-react';
 
 export default function FullAdminDashboard() {

@@ -12,7 +12,6 @@ import {
   Eye, 
   EyeOff, 
   Plus, 
-  Edit2, 
   Trash2, 
   RefreshCw, 
   AlertTriangle,
