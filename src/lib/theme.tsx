@@ -16,21 +16,28 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 type Theme = "light" | "dark";
 type ProviderTheme = "default" | "aws" | "gcp" | "azure";
+type ColorScheme = "neutral" | "blue" | "semantic" | "provider"; // 4 Core Color Schemes
 
 interface ThemeContextType {
   theme: Theme;
   providerTheme: ProviderTheme;
+  colorScheme: ColorScheme;
   setTheme: (theme: Theme) => void;
   setProviderTheme: (provider: ProviderTheme) => void;
+  setColorScheme: (scheme: ColorScheme) => void;
   toggleTheme: () => void;
+  applyHardwareAcceleration: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
   theme: "light",
   providerTheme: "default",
+  colorScheme: "neutral",
   setTheme: () => {},
   setProviderTheme: () => {},
+  setColorScheme: () => {},
   toggleTheme: () => {},
+  applyHardwareAcceleration: () => {},
 });
 
 // Vercel Geist-Inspired Duotone Color System - Enterprise Professional
@@ -160,17 +167,22 @@ const providerThemes = {
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>("light");
   const [providerTheme, setProviderTheme] = useState<ProviderTheme>("default");
+  const [colorScheme, setColorScheme] = useState<ColorScheme>("neutral");
 
   // Load saved preferences
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme") as Theme;
     const storedProvider = localStorage.getItem("providerTheme") as ProviderTheme;
+    const storedScheme = localStorage.getItem("colorScheme") as ColorScheme;
     
     if (storedTheme && ["light", "dark"].includes(storedTheme)) {
       setTheme(storedTheme);
     }
     if (storedProvider && ["default", "aws", "gcp", "azure"].includes(storedProvider)) {
       setProviderTheme(storedProvider);
+    }
+    if (storedScheme && ["neutral", "blue", "semantic", "provider"].includes(storedScheme)) {
+      setColorScheme(storedScheme);
     }
   }, []);
 
@@ -236,6 +248,32 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem("providerTheme", providerTheme);
   }, [providerTheme]);
 
+  useEffect(() => {
+    localStorage.setItem("colorScheme", colorScheme);
+  }, [colorScheme]);
+
+  // Hardware acceleration function for smooth theme transitions
+  const applyHardwareAcceleration = () => {
+    const root = document.documentElement;
+    
+    // Apply color scheme classes
+    root.classList.remove("scheme-neutral", "scheme-blue", "scheme-semantic", "scheme-provider");
+    root.classList.add(`scheme-${colorScheme}`);
+    
+    // Add hardware acceleration classes
+    root.classList.add("theme-transition");
+    
+    // Remove hardware acceleration class after transition
+    setTimeout(() => {
+      root.classList.remove("theme-transition");
+    }, 200);
+  };
+
+  // Apply color scheme changes
+  useEffect(() => {
+    applyHardwareAcceleration();
+  }, [colorScheme, theme, providerTheme]);
+
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";
     setTheme(newTheme);
@@ -245,9 +283,12 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     <ThemeContext.Provider value={{ 
       theme, 
       providerTheme, 
+      colorScheme,
       setTheme, 
       setProviderTheme, 
-      toggleTheme 
+      setColorScheme,
+      toggleTheme,
+      applyHardwareAcceleration
     }}>
       {children}
     </ThemeContext.Provider>

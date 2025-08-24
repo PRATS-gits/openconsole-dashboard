@@ -55,6 +55,7 @@ export default {
         '9xl': '100rem',
       },
       colors: {
+        // Legacy Shadcn/UI Variables (HSL format)
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -88,7 +89,99 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        chart: {
+          "1": "hsl(var(--chart-1))",
+          "2": "hsl(var(--chart-2))",
+          "3": "hsl(var(--chart-3))",
+          "4": "hsl(var(--chart-4))",
+          "5": "hsl(var(--chart-5))",
+        },
+        
+        // Tweakcn-Compatible Duotone Color System (OKLCH format)
+        // 4 Core Color Schemes with Hardware-Accelerated Transitions
+        duotone: {
+          primary: "var(--duotone-primary)",
+          secondary: "var(--duotone-secondary)",
+          background: "var(--duotone-background)",
+          surface: "var(--duotone-surface)",
+          // Hardware-accelerated hover states
+          "primary-hover": "var(--duotone-primary-hover)",
+          "secondary-hover": "var(--duotone-secondary-hover)",
+        },
+        
+        // Provider-Specific Duotone Colors
+        provider: {
+          primary: "var(--provider-primary)",
+          secondary: "var(--provider-secondary)",
+          background: "var(--provider-background)",
+          surface: "var(--provider-surface)",
+        },
+        
+        // Core Color Scheme System (Tweakcn Methodology)
+        scheme: {
+          neutral: {
+            primary: "var(--scheme-neutral-primary)",
+            secondary: "var(--scheme-neutral-secondary)",
+          },
+          blue: {
+            primary: "var(--scheme-blue-primary)",
+            secondary: "var(--scheme-blue-secondary)",
+          },
+          semantic: {
+            primary: "var(--scheme-semantic-primary)",
+            secondary: "var(--scheme-semantic-secondary)",
+          },
+          provider: {
+            primary: "var(--scheme-provider-primary)",
+            secondary: "var(--scheme-provider-secondary)",
+          },
+        },
       },
+      
+      // Hardware-Accelerated Transition System (Tweakcn Methodology)
+      transitionProperty: {
+        'colors': 'color, background-color, border-color, text-decoration-color, fill, stroke',
+        'opacity': 'opacity',
+        'shadow': 'box-shadow',
+        'transform': 'transform',
+        'duotone': 'color, background-color, border-color, opacity, transform',
+        'theme': 'color, background-color, border-color, box-shadow, opacity',
+      },
+      
+      transitionDuration: {
+        '150': '150ms', // Optimized for duotone theme switching
+        '200': '200ms',
+        '250': '250ms',
+        '350': '350ms',
+      },
+      
+      transitionTimingFunction: {
+        'duotone': 'cubic-bezier(0.4, 0, 0.2, 1)', // Optimized easing for theme transitions
+        'theme': 'cubic-bezier(0.25, 0.1, 0.25, 1)', // Smooth theme switching
+      },
+      
+      // Animation enhancements for Tweakcn compatibility
+      animation: {
+        "theme-fade": "theme-fade 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "duotone-shift": "duotone-shift 200ms ease-out",
+        "provider-switch": "provider-switch 250ms cubic-bezier(0.25, 0.1, 0.25, 1)",
+      },
+      
+      keyframes: {
+        "theme-fade": {
+          "0%": { opacity: "0.9" },
+          "100%": { opacity: "1" },
+        },
+        "duotone-shift": {
+          "0%": { transform: "scale(0.98)", opacity: "0.9" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
+        "provider-switch": {
+          "0%": { transform: "translateY(-2px)", opacity: "0.8" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+      },
+      
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

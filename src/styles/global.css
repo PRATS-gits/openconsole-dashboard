@@ -18,6 +18,7 @@
 }
 
 /* Base Duotone Color System - Vercel Geist Inspired */
+/* Enhanced with Tweakcn Methodology for Seamless Theme Switching */
 :root {
   /* Duotone Core Variables - Only Two Colors Per State */
   --duotone-primary: oklch(0.205 0 0); /* Primary text/foreground */
@@ -25,9 +26,32 @@
   --duotone-background: oklch(1 0 0); /* Background */
   --duotone-surface: oklch(0.985 0 0); /* Surface elevation */
   
-  /* Duotone Hover States */
+  /* Duotone Hover States - Hardware Accelerated */
   --duotone-primary-hover: oklch(0.205 0 0 / 90%);
   --duotone-secondary-hover: oklch(0.922 0 0 / 80%);
+  
+  /* 4 Core Color Scheme System (Tweakcn Methodology) */
+  /* Scheme 1: Neutral Geist */
+  --scheme-neutral-primary: oklch(0.205 0 0);
+  --scheme-neutral-secondary: oklch(0.922 0 0);
+  
+  /* Scheme 2: Blue Accent */
+  --scheme-blue-primary: oklch(0.205 0 0);
+  --scheme-blue-secondary: oklch(0.646 0.222 264.376);
+  
+  /* Scheme 3: Semantic States */
+  --scheme-semantic-primary: oklch(0.205 0 0);
+  --scheme-semantic-secondary: oklch(0.577 0.245 27.325);
+  
+  /* Scheme 4: Provider Context */
+  --scheme-provider-primary: oklch(0.205 0 0);
+  --scheme-provider-secondary: oklch(0.97 0 0);
+  
+  /* Provider-Specific Variables */
+  --provider-primary: var(--duotone-primary);
+  --provider-secondary: var(--duotone-secondary);
+  --provider-background: var(--duotone-background);
+  --provider-surface: var(--duotone-surface);
   
   /* Provider Typography */
   --font-family-provider: ui-sans-serif, system-ui, sans-serif;
@@ -82,6 +106,29 @@
   /* Duotone Dark Hover States */
   --duotone-primary-hover: oklch(0.985 0 0 / 90%);
   --duotone-secondary-hover: oklch(0.371 0 0 / 80%);
+  
+  /* 4 Core Color Scheme System - Dark Mode (Tweakcn Methodology) */
+  /* Scheme 1: Neutral Geist Dark */
+  --scheme-neutral-primary: oklch(0.985 0 0);
+  --scheme-neutral-secondary: oklch(0.371 0 0);
+  
+  /* Scheme 2: Blue Accent Dark */
+  --scheme-blue-primary: oklch(0.985 0 0);
+  --scheme-blue-secondary: oklch(0.488 0.243 264.376);
+  
+  /* Scheme 3: Semantic States Dark */
+  --scheme-semantic-primary: oklch(0.985 0 0);
+  --scheme-semantic-secondary: oklch(0.704 0.191 22.216);
+  
+  /* Scheme 4: Provider Context Dark */
+  --scheme-provider-primary: oklch(0.985 0 0);
+  --scheme-provider-secondary: oklch(0.269 0 0);
+  
+  /* Provider-Specific Variables - Dark */
+  --provider-primary: var(--duotone-primary);
+  --provider-secondary: var(--duotone-secondary);
+  --provider-background: var(--duotone-background);
+  --provider-surface: var(--duotone-surface);
   
   /* Dark Theme Chart Colors */
   --chart-1: var(--duotone-primary);
@@ -196,6 +243,80 @@ p, span, div {
   outline: 2px solid var(--duotone-primary);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* ===== TWEAKCN METHODOLOGY - HARDWARE ACCELERATED TRANSITIONS ===== */
+/* Professional theme switching with GPU acceleration and minimal repaints */
+
+/* Hardware-Accelerated Theme Transition Base */
+.theme-transition {
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: color, background-color, border-color, opacity;
+}
+
+/* Core Color Scheme Switching Utilities */
+.scheme-neutral {
+  --duotone-primary: var(--scheme-neutral-primary);
+  --duotone-secondary: var(--scheme-neutral-secondary);
+}
+
+.scheme-blue {
+  --duotone-primary: var(--scheme-blue-primary);
+  --duotone-secondary: var(--scheme-blue-secondary);
+}
+
+.scheme-semantic {
+  --duotone-primary: var(--scheme-semantic-primary);
+  --duotone-secondary: var(--scheme-semantic-secondary);
+}
+
+.scheme-provider {
+  --duotone-primary: var(--scheme-provider-primary);
+  --duotone-secondary: var(--scheme-provider-secondary);
+}
+
+/* Hardware-Accelerated Component Transitions */
+.duotone-component {
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity, color, background-color;
+}
+
+/* Theme Switching Performance Optimizations */
+.theme-switching {
+  animation: theme-fade 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: color, background-color, opacity;
+}
+
+.provider-switching {
+  animation: provider-switch 250ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform, opacity;
+}
+
+/* Duotone State Indicators */
+.duotone-hover:hover {
+  transform: translateY(-1px) scale(1.02);
+  opacity: 0.9;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-selected {
+  background-color: var(--duotone-primary);
+  color: var(--duotone-background);
+  transform: scale(1.05);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-focus {
+  box-shadow: 0 0 0 2px var(--duotone-primary);
+  outline: none;
+  transition: box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ===== DUOTONE ICON SYSTEM - PHASE 6 TASK 2 ===== */

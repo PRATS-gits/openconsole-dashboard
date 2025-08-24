@@ -743,10 +743,10 @@ Based on feedback and design review:
    - [x] Implement duotone font rendering for optimal contrast
 
 3. **Tweakcn Theme Architecture Integration**
-   - [ ] Integrate Tweakcn methodology for seamless theme switching
-   - [ ] Implement 4 core color scheme system as foundation
-   - [ ] Create hardware-accelerated theme transitions
-   - [ ] Optimize CSS custom properties for Tweakcn compatibility
+   - [x] Integrate Tweakcn methodology for seamless theme switching
+   - [x] Implement 4 core color scheme system as foundation
+   - [x] Create hardware-accelerated theme transitions
+   - [x] Optimize CSS custom properties for Tweakcn compatibility
 
 4. **Provider-Specific Typography Implementation**
    - [ ] Integrate Amazon Ember font family for AWS theme
@@ -769,7 +769,9 @@ Based on feedback and design review:
 #### **Files to Modify:**
 - `src/lib/theme.tsx` (Vercel Geist color integration and Tweakcn architecture) [Status: ✅]
 - `src/styles/global.css` (Duotone color variables and font families) [Status: ✅]
-- `tailwind.config.mjs` (Tweakcn integration and duotone color system) [Status: ❌]
+- `tailwind.config.mjs` (Tweakcn integration and duotone color system) [Status: ✅]
+- `src/components/ui/color-scheme-switcher.tsx` (New Tweakcn-style color scheme selector) [Status: ✅]
+- `src/components/settings/GeneralSettings.tsx` (Integration of color scheme switcher) [Status: ✅]
 - `src/components/ui/Themetoggle.tsx` (Enhanced theme switcher with typography preview) [Status: ❌]
 - `src/components/ui/kibo-ui/theme-switcher/index.tsx` (Duotone theme selector) [Status: ❌]
 - `src/components/ui/button.tsx` (Duotone button states and provider fonts) [Status: ✅]
