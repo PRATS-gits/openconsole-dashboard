@@ -10,9 +10,22 @@
  * - Hardware-accelerated theme transitions
  * - Professional enterprise-grade design consistency
  * - WCAG AA compliance maintained in duotone format
+ * - Advanced lazy loading for theme assets
+ * - Performance optimization with sub-200ms transitions
  */
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { cloudProviders } from '@/data/cloud-providers';
+import { themePerformanceMonitor } from './theme-performance';
+import { themeAssetManager, registerCommonThemeAssets } from './theme-asset-manager';
+
+// Font loading optimization
+const fontLoadPromises: Map<string, Promise<void>> = new Map();
+
+// Initialize common theme assets on module load
+if (typeof window !== 'undefined') {
+  registerCommonThemeAssets();
+}
 
 type Theme = "light" | "dark";
 type ProviderTheme = "default" | "aws" | "gcp" | "azure";
@@ -248,61 +261,104 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   }, [theme, providerTheme]);
 
   // Apply Duotone Theme with Vercel Geist Principles and Provider Typography
+  // ===== PERFORMANCE-OPTIMIZED THEME APPLICATION - PHASE 6 TASK 6 =====
   const applyDuotoneTheme = (provider: ProviderTheme, mode: Theme) => {
+    if (typeof window === 'undefined') return;
+    
+    // Start performance monitoring
+    themePerformanceMonitor.startThemeSwitchMonitoring(provider, mode, colorScheme);
+    
     const themeConfig = providerThemes[provider];
     const colors = mode === "dark" ? themeConfig.darkColors : themeConfig.colors;
     const root = document.documentElement;
     
-    // Apply duotone colors - strict two-color system
-    root.style.setProperty('--duotone-primary', colors.primary);
-    root.style.setProperty('--duotone-secondary', colors.secondary);
-    root.style.setProperty('--duotone-background', colors.background);
-    root.style.setProperty('--duotone-surface', colors.surface);
-    
-    // Apply provider-specific typography with font features
-    root.style.setProperty('--font-family-provider', themeConfig.fontFamily);
-    
-    // Apply font features if available (for advanced typography)
-    if (themeConfig.fontFeatures) {
-      const features = themeConfig.fontFeatures;
-      root.style.setProperty('--font-features', features.optimizations || '');
-      root.style.setProperty('--font-line-height', features.lineHeight?.toString() || '1.5');
-      root.style.setProperty('--font-letter-spacing', features.letterSpacing || '0');
-    }
-    
-    // Apply provider-specific font to body for immediate effect
-    document.body.style.fontFamily = themeConfig.fontFamily;
-    if (themeConfig.fontFeatures) {
-      document.body.style.fontFeatureSettings = themeConfig.fontFeatures.optimizations?.replace('font-feature-settings: ', '').replace(/['"]/g, '') || '';
-      document.body.style.lineHeight = themeConfig.fontFeatures.lineHeight?.toString() || '1.5';
-      document.body.style.letterSpacing = themeConfig.fontFeatures.letterSpacing || '0';
-    }
-    
-    // Update core Tailwind variables for duotone compliance
-    root.style.setProperty('--foreground', colors.primary);
-    root.style.setProperty('--background', colors.background);
-    root.style.setProperty('--card', colors.surface);
-    root.style.setProperty('--card-foreground', colors.primary);
-    root.style.setProperty('--primary', colors.primary);
-    root.style.setProperty('--primary-foreground', colors.background);
-    root.style.setProperty('--secondary', colors.surface);
-    root.style.setProperty('--secondary-foreground', colors.primary);
-    root.style.setProperty('--muted', colors.surface);
-    root.style.setProperty('--muted-foreground', colors.secondary);
-    root.style.setProperty('--accent', colors.surface);
-    root.style.setProperty('--accent-foreground', colors.primary);
-    root.style.setProperty('--border', colors.secondary);
-    root.style.setProperty('--input', colors.secondary);
-    root.style.setProperty('--ring', colors.secondary);
-    
-    // Duotone hover states - slightly adjust opacity for depth
-    const hoverPrimary = colors.primary.replace(')', ' / 90%)');
-    const hoverSecondary = colors.secondary.replace(')', ' / 80%)');
-    root.style.setProperty('--duotone-primary-hover', hoverPrimary);
-    root.style.setProperty('--duotone-secondary-hover', hoverSecondary);
+    // Performance Optimization: Batch DOM updates using requestAnimationFrame
+    requestAnimationFrame(() => {
+      // Performance: Add theme switching class to prevent interactions
+      root.classList.add('theme-switching-active');
+      
+      // Batch CSS custom property updates for minimal repaints
+      const cssUpdates = [
+        // Core duotone colors - strict two-color system
+        ['--duotone-primary', colors.primary],
+        ['--duotone-secondary', colors.secondary],
+        ['--duotone-background', colors.background],
+        ['--duotone-surface', colors.surface],
+        
+        // Precomputed hover states for performance
+        ['--duotone-primary-hover', `${colors.primary.replace(')', ' / 90%)')}`],
+        ['--duotone-secondary-hover', `${colors.secondary.replace(')', ' / 80%)')}`],
+        
+        // Provider typography optimizations
+        ['--font-family-provider', themeConfig.fontFamily],
+        
+        // Core Tailwind variables for duotone compliance (batched)
+        ['--foreground', colors.primary],
+        ['--background', colors.background],
+        ['--card', colors.surface],
+        ['--card-foreground', colors.primary],
+        ['--primary', colors.primary],
+        ['--primary-foreground', colors.background],
+        ['--secondary', colors.surface],
+        ['--secondary-foreground', colors.primary],
+        ['--muted', colors.surface],
+        ['--muted-foreground', colors.primary],
+        ['--border', colors.secondary],
+        ['--input', colors.surface],
+        ['--ring', colors.secondary],
+      ];
+      
+      // Apply font features if available
+      if (themeConfig.fontFeatures) {
+        const features = themeConfig.fontFeatures;
+        cssUpdates.push(
+          ['--font-features', features.optimizations || ''],
+          ['--font-line-height', features.lineHeight?.toString() || '1.5'],
+          ['--font-letter-spacing', features.letterSpacing || '0']
+        );
+      }
+      
+      // Batch apply all CSS custom properties
+      cssUpdates.forEach(([property, value]) => {
+        root.style.setProperty(property, value);
+      });
+      
+      // Apply provider and mode classes for CSS targeting
+      root.className = root.className
+        .replace(/provider-\w+/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      root.classList.add(`provider-${provider}`);
+      
+      // Apply optimized typography to body
+      const bodyUpdates = {
+        fontFamily: themeConfig.fontFamily,
+        ...(themeConfig.fontFeatures && {
+          fontFeatureSettings: themeConfig.fontFeatures.optimizations?.replace('font-feature-settings: ', '').replace(/['"]/g, '') || '',
+          lineHeight: themeConfig.fontFeatures.lineHeight?.toString() || '1.5',
+          letterSpacing: themeConfig.fontFeatures.letterSpacing || '0',
+        }),
+      };
+      
+      Object.assign(document.body.style, bodyUpdates);
+      
+      // Performance: Remove theme switching class after transition
+      setTimeout(() => {
+        root.classList.remove('theme-switching-active');
+        root.classList.add('theme-switching-complete');
+        
+        // End performance monitoring
+        themePerformanceMonitor.endThemeSwitchMonitoring();
+        
+        // Clean up after animation frame
+        setTimeout(() => {
+          root.classList.remove('theme-switching-complete');
+        }, 50);
+      }, 200); // Match CSS transition duration
+    });
   };
 
-  // Save preferences
+  // Save preferences with performance optimization
   useEffect(() => {
     localStorage.setItem("theme", theme);
   }, [theme]);
@@ -315,26 +371,98 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem("colorScheme", colorScheme);
   }, [colorScheme]);
 
-  // Hardware acceleration function for smooth theme transitions
+  // ===== ADVANCED HARDWARE ACCELERATION - PHASE 6 TASK 6 =====
   const applyHardwareAcceleration = () => {
     const root = document.documentElement;
     
-    // Apply color scheme classes
-    root.classList.remove("scheme-neutral", "scheme-blue", "scheme-semantic", "scheme-provider");
-    root.classList.add(`scheme-${colorScheme}`);
-    
-    // Add hardware acceleration classes
-    root.classList.add("theme-transition");
-    
-    // Remove hardware acceleration class after transition
-    setTimeout(() => {
-      root.classList.remove("theme-transition");
-    }, 200);
+    // Performance: Batch class updates
+    requestAnimationFrame(() => {
+      // Apply color scheme classes efficiently
+      const schemeClasses = ["scheme-neutral", "scheme-blue", "scheme-semantic", "scheme-provider"];
+      schemeClasses.forEach(cls => root.classList.remove(cls));
+      root.classList.add(`scheme-${colorScheme}`);
+      
+      // Add hardware acceleration for theme transitions
+      root.classList.add("theme-transition", "theme-performance-boundary");
+      
+      // Clean up performance classes after transition
+      setTimeout(() => {
+        root.classList.remove("theme-transition");
+        // Keep theme-performance-boundary for ongoing optimization
+      }, 200);
+    });
   };
 
-  // Apply color scheme changes
+  // Performance-optimized font preloading strategy with lazy loading
+  const preloadProviderFonts = async (provider: ProviderTheme) => {
+    if (typeof window === 'undefined') return;
+
+    // Start performance monitoring
+    performance.mark('font-preload-start');
+    
+    try {
+      // Load provider-specific assets through the asset manager
+      await themeAssetManager.loadProviderAssets(provider);
+      
+      // Traditional font preloading as fallback
+      const fontMap = {
+        aws: ['Inter:wght@300;400;500;600;700'],
+        gcp: ['Roboto:wght@300;400;500;700'],
+        azure: ['Segoe+UI:wght@300;400;500;600;700'],
+        default: ['system-ui'],
+      };
+      
+      const fontsToLoad = fontMap[provider];
+      if (fontsToLoad && fontsToLoad[0] !== 'system-ui') {
+        const fontPromises = fontsToLoad.map(font => {
+          const fontUrl = `https://fonts.googleapis.com/css2?family=${font}&display=swap`;
+          
+          // Check if promise already exists
+          if (fontLoadPromises.has(fontUrl)) {
+            return fontLoadPromises.get(fontUrl)!;
+          }
+          
+          // Create new font loading promise
+          const promise = new Promise<void>((resolve, reject) => {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'font';
+            link.type = 'font/woff2';
+            link.crossOrigin = 'anonymous';
+            link.href = fontUrl;
+            link.onload = () => resolve();
+            link.onerror = () => reject(new Error(`Failed to preload font: ${fontUrl}`));
+            
+            // Only add if not already present
+            if (!document.head.querySelector(`link[href="${fontUrl}"]`)) {
+              document.head.appendChild(link);
+            } else {
+              resolve(); // Already loaded
+            }
+          });
+          
+          fontLoadPromises.set(fontUrl, promise);
+          return promise;
+        });
+        
+        await Promise.all(fontPromises);
+      }
+      
+      // End performance monitoring
+      performance.mark('font-preload-end');
+      performance.measure('font-preload-duration', 'font-preload-start', 'font-preload-end');
+      
+    } catch (error) {
+      console.warn('Font preloading failed:', error);
+      performance.mark('font-preload-error');
+    }
+  };
+
+  // Apply color scheme changes with performance optimization
   useEffect(() => {
     applyHardwareAcceleration();
+    // Preload fonts for current provider
+    preloadProviderFonts(providerTheme);
   }, [colorScheme, theme, providerTheme]);
 
   const toggleTheme = () => {
