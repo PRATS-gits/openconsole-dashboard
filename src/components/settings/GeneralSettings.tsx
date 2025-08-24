@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ThemeSwitcher } from '@/components/ui/kibo-ui/theme-switcher';
 import { ColorSchemeSwitcher } from '@/components/ui/color-scheme-switcher';
 import { TypographyPreview } from '@/components/ui/typography-preview';
+import { DuotoneStateDemo } from '@/components/ui/duotone-state-demo';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -351,6 +352,19 @@ export default function GeneralSettings({ onSave }: GeneralSettingsProps) {
               </Badge>
             </div>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Duotone State Management Demo */}
+      <Card className="w-full">
+        <CardHeader>
+          <CardTitle>Duotone State Management System</CardTitle>
+          <CardDescription>
+            Interactive preview of all duotone states and component interactions (Phase 6 Task 5)
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <DuotoneStateDemo />
         </CardContent>
       </Card>
 

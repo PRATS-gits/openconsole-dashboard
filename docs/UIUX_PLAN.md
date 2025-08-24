@@ -749,16 +749,16 @@ Based on feedback and design review:
    - [x] Optimize CSS custom properties for Tweakcn compatibility
 
 4. **Provider-Specific Typography Implementation**
-   - [ ] Integrate Amazon Ember font family for AWS theme
-   - [ ] Implement Google Sans typography for GCP theme
-   - [ ] Add Segoe UI/Aptos font support for Azure theme
-   - [ ] Create web font loading optimization with fallback strategies
+   - [x] Integrate Amazon Ember font family for AWS theme
+   - [x] Implement Google Sans typography for GCP theme
+   - [x] Add Segoe UI/Aptos font support for Azure theme
+   - [x] Create web font loading optimization with fallback strategies
 
 5. **Duotone State Management System**
-   - [ ] Design duotone hover states across all interactive elements
-   - [ ] Implement duotone selected states for consistency
-   - [ ] Create duotone focus indicators for accessibility
-   - [ ] Optimize duotone animations for smooth transitions
+   - [x] Design duotone hover states across all interactive elements
+   - [x] Implement duotone selected states for consistency
+   - [x] Create duotone focus indicators for accessibility
+   - [x] Optimize duotone animations for smooth transitions
 
 6. **Performance & Theme Optimization**
    - [ ] Implement efficient CSS custom property management

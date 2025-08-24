@@ -5,24 +5,24 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-  "inline-flex items-center justify-center rounded-lg border px-3 py-1.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1.5 [&>svg]:pointer-events-none focus-visible:border-[var(--duotone-secondary)] focus-visible:ring-[var(--duotone-secondary)]/20 focus-visible:ring-2 transition-all duration-150 overflow-hidden duotone-interactive",
+  "inline-flex items-center justify-center rounded-lg border px-3 py-1.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1.5 [&>svg]:pointer-events-none duotone-focus-ring duotone-fast-transition overflow-hidden",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-[var(--duotone-primary)] text-[var(--duotone-background)] shadow-sm [a&]:hover:bg-[var(--duotone-primary-hover)] [a&]:hover:shadow-md",
+          "duotone-badge-primary [a&]:duotone-hover-subtle",
         secondary:
-          "border-transparent bg-[var(--duotone-surface)] text-[var(--duotone-primary)] shadow-sm [a&]:hover:bg-[var(--duotone-secondary)] [a&]:hover:bg-opacity-20",
+          "duotone-badge-secondary [a&]:duotone-hover-subtle",
         destructive:
           "border-transparent bg-[var(--destructive)] text-[var(--destructive-foreground)] shadow-sm [a&]:hover:opacity-90",
         outline:
-          "text-[var(--duotone-primary)] border-[var(--duotone-secondary)] bg-transparent [a&]:hover:bg-[var(--duotone-surface)] [a&]:hover:border-[var(--duotone-secondary-hover)]",
+          "duotone-badge-outline [a&]:duotone-hover-subtle",
         success:
           "border-transparent bg-[var(--chart-4)] text-[var(--duotone-background)] shadow-sm [a&]:hover:opacity-90",
         warning:
           "border-transparent bg-[var(--destructive)] text-[var(--duotone-background)] shadow-sm [a&]:hover:opacity-90",
         info:
-          "border-transparent bg-[var(--duotone-secondary)] text-[var(--duotone-primary)] shadow-sm [a&]:hover:bg-[var(--duotone-secondary-hover)]",
+          "border-transparent bg-[var(--duotone-secondary)] text-[var(--duotone-primary)] shadow-sm [a&]:duotone-hover-subtle",
       },
       size: {
         default: "px-3 py-1.5 text-xs",

@@ -441,6 +441,381 @@ p, span, div {
   transition: box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ===== ENHANCED DUOTONE STATE MANAGEMENT SYSTEM - PHASE 6 TASK 5 ===== */
+/* Comprehensive interactive state system for all UI elements */
+
+/* Advanced Hover States */
+.duotone-hover-subtle:hover {
+  background-color: var(--duotone-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--duotone-primary-hover);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-hover-intense:hover {
+  background-color: var(--duotone-primary);
+  color: var(--duotone-background);
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px var(--duotone-primary-hover);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-hover-glow:hover {
+  box-shadow: 0 0 0 4px var(--duotone-primary-hover),
+              0 4px 16px var(--duotone-primary-hover);
+  transition: box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced Selection States */
+.duotone-selected-primary {
+  background-color: var(--duotone-primary);
+  color: var(--duotone-background);
+  border: 2px solid var(--duotone-primary);
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px var(--duotone-primary-hover);
+}
+
+.duotone-selected-secondary {
+  background-color: var(--duotone-secondary);
+  color: var(--duotone-primary);
+  border: 2px solid var(--duotone-secondary);
+  transform: scale(1.02);
+}
+
+.duotone-selected-outline {
+  background-color: transparent;
+  border: 3px solid var(--duotone-primary);
+  color: var(--duotone-primary);
+  box-shadow: inset 0 0 0 2px var(--duotone-background);
+}
+
+/* Accessibility-First Focus States */
+.duotone-focus-ring {
+  position: relative;
+}
+
+.duotone-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--duotone-primary),
+              0 0 0 5px var(--duotone-background),
+              0 0 0 7px var(--duotone-primary);
+  transition: box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-focus-inset:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--duotone-primary),
+              inset 0 0 0 4px var(--duotone-background);
+}
+
+.duotone-focus-glow:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--duotone-primary),
+              0 0 16px var(--duotone-primary-hover);
+}
+
+/* Interactive Element States */
+.duotone-button-primary {
+  background-color: var(--duotone-primary);
+  color: var(--duotone-background);
+  border: 1px solid var(--duotone-primary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-button-primary:hover {
+  background-color: var(--duotone-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--duotone-primary-hover);
+}
+
+.duotone-button-secondary {
+  background-color: var(--duotone-secondary);
+  color: var(--duotone-primary);
+  border: 1px solid var(--duotone-secondary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-button-secondary:hover {
+  background-color: var(--duotone-secondary-hover);
+  transform: translateY(-1px);
+}
+
+.duotone-button-ghost {
+  background-color: transparent;
+  color: var(--duotone-primary);
+  border: 1px solid transparent;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-button-ghost:hover {
+  background-color: var(--duotone-secondary);
+  border-color: var(--duotone-secondary);
+}
+
+/* Card Interactive States */
+.duotone-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px var(--duotone-primary-hover);
+  border-color: var(--duotone-secondary);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-card-selected {
+  border: 2px solid var(--duotone-primary);
+  box-shadow: 0 4px 16px var(--duotone-primary-hover);
+  background-color: var(--duotone-surface);
+}
+
+/* Navigation States */
+.duotone-nav-item {
+  position: relative;
+  color: var(--duotone-primary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-nav-item:hover {
+  color: var(--duotone-primary);
+  background-color: var(--duotone-secondary);
+}
+
+.duotone-nav-item.active {
+  color: var(--duotone-background);
+  background-color: var(--duotone-primary);
+}
+
+.duotone-nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--duotone-background);
+}
+
+/* Form Element States */
+.duotone-input {
+  border: 1px solid var(--duotone-secondary);
+  background-color: var(--duotone-background);
+  color: var(--duotone-primary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-input:focus {
+  outline: none;
+  border-color: var(--duotone-primary);
+  box-shadow: 0 0 0 2px var(--duotone-primary-hover);
+}
+
+.duotone-input:hover {
+  border-color: var(--duotone-primary);
+}
+
+/* Animation Performance Optimizations */
+.duotone-animate {
+  will-change: transform, opacity, box-shadow;
+  transform: translateZ(0); /* Force hardware acceleration */
+}
+
+.duotone-smooth-transition {
+  transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.duotone-fast-transition {
+  transition: all 100ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Loading and Disabled States */
+.duotone-loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.duotone-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--duotone-primary-hover),
+    transparent
+  );
+  animation: duotone-shimmer 1.5s infinite;
+}
+
+.duotone-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  filter: grayscale(50%);
+}
+
+@keyframes duotone-shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Provider-Specific State Overrides */
+.provider-aws .duotone-hover-primary:hover {
+  box-shadow: 0 4px 16px oklch(0.646 0.222 41.116 / 40%);
+}
+
+.provider-gcp .duotone-hover-primary:hover {
+  box-shadow: 0 4px 16px oklch(0.646 0.222 264.376 / 40%);
+}
+
+.provider-azure .duotone-hover-primary:hover {
+  box-shadow: 0 4px 16px oklch(0.627 0.265 303.9 / 40%);
+}
+
+/* Advanced Duotone State Combinations */
+.duotone-interactive-element {
+  position: relative;
+  transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.duotone-interactive-element:hover {
+  transform: translateY(-2px);
+}
+
+.duotone-interactive-element:active {
+  transform: translateY(0);
+  transition: all 100ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-interactive-element:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--duotone-primary-hover);
+}
+
+/* Badge State Management */
+.duotone-badge-primary {
+  background-color: var(--duotone-primary);
+  color: var(--duotone-background);
+  border: 1px solid var(--duotone-primary);
+}
+
+.duotone-badge-secondary {
+  background-color: var(--duotone-secondary);
+  color: var(--duotone-primary);
+  border: 1px solid var(--duotone-secondary);
+}
+
+.duotone-badge-outline {
+  background-color: transparent;
+  color: var(--duotone-primary);
+  border: 1px solid var(--duotone-primary);
+}
+
+/* Table Row States */
+.duotone-table-row {
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-table-row:hover {
+  background-color: var(--duotone-secondary);
+}
+
+.duotone-table-row.selected {
+  background-color: var(--duotone-primary-hover);
+  color: var(--duotone-primary);
+}
+
+/* Toggle States */
+.duotone-toggle {
+  background-color: var(--duotone-secondary);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-toggle[data-state="checked"] {
+  background-color: var(--duotone-primary);
+}
+
+.duotone-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--duotone-primary-hover);
+}
+
+/* Dropdown Menu States */
+.duotone-dropdown-item {
+  color: var(--duotone-primary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-dropdown-item:hover {
+  background-color: var(--duotone-secondary);
+  color: var(--duotone-primary);
+}
+
+.duotone-dropdown-item:focus {
+  background-color: var(--duotone-primary);
+  color: var(--duotone-background);
+  outline: none;
+}
+
+/* Progress Bar States */
+.duotone-progress-bar {
+  background-color: var(--duotone-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.duotone-progress-fill {
+  background-color: var(--duotone-primary);
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tab States */
+.duotone-tab {
+  color: var(--duotone-primary);
+  border-bottom: 2px solid transparent;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-tab:hover {
+  color: var(--duotone-primary);
+  border-bottom-color: var(--duotone-secondary);
+}
+
+.duotone-tab[data-state="active"] {
+  color: var(--duotone-primary);
+  border-bottom-color: var(--duotone-primary);
+  background-color: var(--duotone-secondary);
+}
+
+/* Accordion States */
+.duotone-accordion-trigger {
+  color: var(--duotone-primary);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-accordion-trigger:hover {
+  color: var(--duotone-primary);
+  background-color: var(--duotone-secondary);
+}
+
+.duotone-accordion-trigger[data-state="open"] {
+  color: var(--duotone-primary);
+  background-color: var(--duotone-secondary);
+}
+
+/* Scroll Area States */
+.duotone-scrollbar {
+  background-color: var(--duotone-secondary);
+}
+
+.duotone-scrollbar-thumb {
+  background-color: var(--duotone-primary);
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duotone-scrollbar-thumb:hover {
+  background-color: var(--duotone-primary-hover);
+}
+
 /* ===== DUOTONE ICON SYSTEM - PHASE 6 TASK 2 ===== */
 /* Professional duotone icon rendering with strict two-color principles */
 

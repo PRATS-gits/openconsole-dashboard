@@ -14,11 +14,9 @@ function Input({ className, type, error, loading, disabled, ...props }: InputPro
         type={type}
         data-slot="input"
         className={cn(
-          "border-input file:text-foreground placeholder:text-muted-foreground/70 flex h-10 w-full min-w-0 rounded-lg border bg-transparent px-4 py-2.5 text-sm shadow-xs transition-all duration-200 outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
-          "focus-visible:border-ring focus-visible:ring-ring/20 focus-visible:ring-2",
-          "hover:border-muted-foreground/50",
+          "duotone-input duotone-focus-ring duotone-smooth-transition file:text-foreground placeholder:text-muted-foreground/70 flex h-10 w-full min-w-0 rounded-lg px-4 py-2.5 text-sm shadow-xs outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:duotone-disabled",
           error && "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/20",
-          loading && "pr-10",
+          loading && "pr-10 duotone-loading",
           "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
           type === "search" &&
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
