@@ -194,7 +194,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         {/* Mobile sidebar backdrop */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+            className="fixed inset-0 z-40 bg-black/80 lg:hidden "
             onClick={() => setSidebarOpen(false)}
           />
         )}
@@ -202,7 +202,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         {/* Professional Sidebar with Enhanced Hover Interactions */}
         <aside
           className={cn(
-            "fixed inset-y-0 left-0 z-50 bg-card border-r transition-all duration-300 ease-in-out lg:translate-x-0 group",
+            "fixed inset-y-0 left-0 z-50 bg-card border-r transition-all duration-300 ease-in-out lg:translate-x-0 group backdrop-blur-3xl",
             sidebarCollapsed && !sidebarHovered ? "w-16" : "w-64",
             sidebarCollapsed && sidebarHovered && "shadow-xl",
             sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
