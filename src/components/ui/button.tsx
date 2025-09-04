@@ -10,7 +10,7 @@ const buttonVariants = cva(
       variant: {
         default: "duotone-button-primary",
         destructive: "bg-[var(--destructive)] text-[var(--destructive-foreground)] hover:opacity-90 shadow-sm hover:shadow-md border border-transparent",
-        outline: "border border-[var(--duotone-secondary)] bg-transparent text-[var(--duotone-primary)] hover:bg-[var(--duotone-surface)] hover:border-[var(--duotone-secondary-hover)] duotone-hover-subtle",
+        outline: "border-2 border-[var(--duotone-secondary)] bg-transparent text-[var(--duotone-primary)] hover:bg-[var(--duotone-surface)] hover:border-[var(--duotone-secondary-hover)] duotone-hover-subtle shadow-md",
         secondary: "duotone-button-secondary",
         ghost: "duotone-button-ghost",
         link: "text-[var(--duotone-primary)] underline-offset-4 hover:underline border border-transparent duotone-hover-subtle",
