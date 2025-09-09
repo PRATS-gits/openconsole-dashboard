@@ -62,6 +62,7 @@ Store: Create a new file at the project root named PROJECT_OVERVIEW.md and write
 Environment: You are operating within VS Code / VS Code Insiders on a WSL Ubuntu-24.04 LTS environment. Assume all standard command-line tools are available.
 MCP Server Utilization: You must actively utilize the following MCP (Model Context Protocol) servers provided within the VS Code environment to enhance your context and accuracy:
 GitHub: Access GitHub repositories, issues, and pull requests through secure API integration.
+Tavily MCP Server: Advanced web search, crawling, and data extraction capabilities.
 Context7: To get up-to-date, version-specific documentation and code examples from any library or framework.
 Playwright: Automate web browsers using accessibility trees for testing and data extraction.
 Sequential Thinking: To break down complex tasks into manageable steps with transparent tracking.

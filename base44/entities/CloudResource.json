@@ -1,0 +1,91 @@
+{
+  "name": "CloudResource",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Resource name"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "compute",
+        "storage",
+        "database",
+        "network",
+        "security"
+      ],
+      "description": "Resource type"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "aws",
+        "gcp",
+        "azure"
+      ],
+      "description": "Cloud provider"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "stopped",
+        "error",
+        "pending"
+      ],
+      "description": "Current status"
+    },
+    "health": {
+      "type": "string",
+      "enum": [
+        "healthy",
+        "warning",
+        "critical"
+      ],
+      "description": "Health status"
+    },
+    "region": {
+      "type": "string",
+      "description": "Deployment region"
+    },
+    "cost_per_month": {
+      "type": "number",
+      "description": "Monthly cost in USD"
+    },
+    "instance_type": {
+      "type": "string",
+      "description": "Instance or resource size"
+    },
+    "specs": {
+      "type": "object",
+      "properties": {
+        "cpu": {
+          "type": "string"
+        },
+        "memory": {
+          "type": "string"
+        },
+        "storage": {
+          "type": "string"
+        },
+        "network": {
+          "type": "string"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "provider",
+    "status",
+    "region"
+  ]
+}

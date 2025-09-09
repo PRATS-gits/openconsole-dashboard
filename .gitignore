@@ -6,6 +6,8 @@ dist/
 
 # dependencies
 node_modules/
+prompts/
+
 
 # logs
 npm-debug.log*
@@ -18,7 +20,7 @@ pnpm-debug.log*
 .env.production
 
 #GitHub
-.github/instructions
+
 
 # macOS-specific files
 .DS_Store

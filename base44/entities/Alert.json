@@ -1,0 +1,59 @@
+{
+  "name": "Alert",
+  "type": "object",
+  "properties": {
+    "resource_id": {
+      "type": "string",
+      "description": "ID of the related cloud resource"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "performance",
+        "security",
+        "cost",
+        "availability",
+        "compliance"
+      ],
+      "description": "Type of alert"
+    },
+    "message": {
+      "type": "string",
+      "description": "Alert message"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "description": "Alert severity level"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the alert was resolved"
+    },
+    "threshold_value": {
+      "type": "number",
+      "description": "The threshold value that triggered the alert"
+    },
+    "current_value": {
+      "type": "number",
+      "description": "Current value when alert was triggered"
+    },
+    "notification_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether notification was sent"
+    }
+  },
+  "required": [
+    "resource_id",
+    "type",
+    "message",
+    "severity"
+  ]
+}

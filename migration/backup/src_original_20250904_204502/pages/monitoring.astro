@@ -1,0 +1,113 @@
+---
+title: "Monitoring & Analytics"
+description: "Real-time monitoring, metrics dashboard, and advanced analytics for multi-cloud infrastructure"
+import Layout from '../layouts/Layout.astro';
+import DashboardLayout from '../components/dashboard/Layout';
+---
+
+<Layout title="Monitoring & Analytics - OpenConsole" description="Real-time monitoring, metrics dashboard, and advanced analytics for multi-cloud infrastructure">
+  <DashboardLayout client:load>
+    <div class="space-y-6">
+      
+      <!-- Page Header -->
+      <div class="space-y-4">
+        <h1 class="text-3xl font-bold">Monitoring & Analytics</h1>
+        <p class="text-muted-foreground">
+          Comprehensive real-time monitoring, performance metrics, and advanced analytics 
+          for your multi-cloud infrastructure ecosystem.
+        </p>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex justify-center">
+        <div class="inline-flex p-1 bg-muted rounded-lg">
+          <button 
+            id="dashboard-tab"
+            class="px-4 py-2 text-sm font-medium rounded-md bg-background text-foreground shadow-sm transition-all"
+          >
+            Dashboard Overview
+          </button>
+          <button 
+            id="realtime-tab"
+            class="px-4 py-2 text-sm font-medium rounded-md text-muted-foreground hover:text-foreground transition-all"
+          >
+            Real-time Analytics
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div id="dashboard-content" class="space-y-6">
+        <div id="monitoring-dashboard-root"></div>
+      </div>
+
+      <!-- Real-time Analytics Content -->
+      <div id="realtime-content" class="hidden space-y-6">
+        <div id="realtime-analytics-root"></div>
+      </div>
+    </div>
+  </DashboardLayout>
+</Layout>
+
+<script>
+  import { createRoot } from 'react-dom/client';
+  import React from 'react';
+  import MonitoringDashboard from '../components/monitoring/MonitoringDashboard';
+  import RealtimeAnalytics from '../components/monitoring/RealtimeAnalytics';
+
+  // Tab switching functionality
+  const dashboardTab = document.getElementById('dashboard-tab');
+  const realtimeTab = document.getElementById('realtime-tab');
+  const dashboardContent = document.getElementById('dashboard-content');
+  const realtimeContent = document.getElementById('realtime-content');
+
+  function switchTab(activeTab: HTMLElement, activeContent: HTMLElement, inactiveTab: HTMLElement, inactiveContent: HTMLElement) {
+    // Update tab styles
+    activeTab.classList.add('bg-background', 'text-foreground', 'shadow-sm');
+    activeTab.classList.remove('text-muted-foreground');
+    
+    inactiveTab.classList.remove('bg-background', 'text-foreground', 'shadow-sm');
+    inactiveTab.classList.add('text-muted-foreground');
+    
+    // Show/hide content
+    activeContent.classList.remove('hidden');
+    inactiveContent.classList.add('hidden');
+  }
+
+  dashboardTab?.addEventListener('click', () => {
+    switchTab(dashboardTab, dashboardContent!, realtimeTab!, realtimeContent!);
+  });
+
+  realtimeTab?.addEventListener('click', () => {
+    switchTab(realtimeTab, realtimeContent!, dashboardTab!, dashboardContent!);
+  });
+
+  // Initialize React components
+  const monitoringDashboardContainer = document.getElementById('monitoring-dashboard-root');
+  if (monitoringDashboardContainer) {
+    const root = createRoot(monitoringDashboardContainer);
+    root.render(React.createElement(MonitoringDashboard, {
+      onMetricClick: (metric: any) => {
+        console.log('Metric clicked:', metric);
+      },
+      onAlertAction: (action: string, alert: any) => {
+        console.log('Alert action:', action, alert);
+      },
+      onRefresh: () => {
+        console.log('Dashboard refreshed');
+      }
+    }));
+  }
+
+  const realtimeAnalyticsContainer = document.getElementById('realtime-analytics-root');
+  if (realtimeAnalyticsContainer) {
+    const root = createRoot(realtimeAnalyticsContainer);
+    root.render(React.createElement(RealtimeAnalytics, {
+      updateInterval: 5,
+      maxDataPoints: 100,
+      onMetricAlert: (metric: any) => {
+        console.log('Metric alert:', metric);
+      }
+    }));
+  }
+</script>

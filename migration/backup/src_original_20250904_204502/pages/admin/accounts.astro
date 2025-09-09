@@ -1,0 +1,13 @@
+---
+import UserAccountsPage from '../../components/admin/UserAccountsPage';
+import Layout from '../../layouts/Layout.astro';
+import DashboardLayout from '../../components/dashboard/Layout';
+
+export const prerender = true;
+---
+
+<Layout title="User Accounts - Admin - OpenConsole">
+  <DashboardLayout client:load activePage="/admin/accounts" isAdminMode={true}>
+    <UserAccountsPage client:load />
+  </DashboardLayout>
+</Layout>

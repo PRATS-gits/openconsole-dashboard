@@ -1,0 +1,232 @@
+---
+title: "Resource Management"
+description: "Manage and monitor cloud resources across AWS, GCP, and Azure platforms"
+import Layout from '../layouts/Layout.astro';
+import DashboardLayout from '../components/dashboard/Layout';
+---
+
+<Layout title="Resource Management - OpenConsole" description="Manage and monitor cloud resources across AWS, GCP, and Azure platforms">
+  <DashboardLayout client:load>
+    <div class="space-y-6">
+      
+      <!-- Page Header -->
+      <div class="space-y-4">
+        <h1 class="text-3xl font-bold">Resource Management</h1>
+        <p class="text-muted-foreground">
+          Comprehensive resource management and monitoring across all your cloud providers.
+          View, manage, and optimize your infrastructure from a unified interface.
+        </p>
+      </div>
+
+      <!-- Navigation Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="/resources/table" class="group block">
+          <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:scale-[1.02] hover:border-blue-500/20 group-hover:bg-accent/50">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-blue-200 group-hover:rotate-3">
+                <svg class="w-5 h-5 text-blue-600 group-hover:text-blue-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold group-hover:text-blue-600 transition-colors">All Resources</h3>
+            </div>
+            <p class="text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+              View and manage all cloud resources in a comprehensive table view with filtering and sorting capabilities.
+            </p>
+          </div>
+        </a>
+
+        <a href="/resources/compute" class="group block">
+          <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/10 hover:scale-[1.02] hover:border-green-500/20 group-hover:bg-accent/50">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-green-200 group-hover:rotate-3">
+                <svg class="w-5 h-5 text-green-600 group-hover:text-green-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold group-hover:text-green-600 transition-colors">Compute Resources</h3>
+            </div>
+            <p class="text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+              Manage virtual machines, containers, and serverless functions across AWS EC2, GCP Compute Engine, and Azure VMs.
+            </p>
+          </div>
+        </a>
+
+                <a href="/resources/storage" class="group block">
+          <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/10 hover:scale-[1.02] hover:border-orange-500/20 group-hover:bg-accent/50">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-orange-200 group-hover:rotate-3">
+                <svg class="w-5 h-5 text-orange-600 group-hover:text-orange-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold group-hover:text-orange-600 transition-colors">Storage Resources</h3>
+            </div>
+            <p class="text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+              Monitor and manage storage solutions including S3 buckets, blob storage, and file systems across all providers.
+            </p>
+          </div>
+        </a>
+
+        <a href="/resources/databases" class="group block">
+          <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-500/10 hover:scale-[1.02] hover:border-yellow-500/20 group-hover:bg-accent/50">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-yellow-200 group-hover:rotate-3">
+                <svg class="w-5 h-5 text-yellow-600 group-hover:text-yellow-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold group-hover:text-yellow-600 transition-colors">Database Resources</h3>
+            </div>
+            <p class="text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+              Manage relational and NoSQL databases including RDS, Cloud SQL, Cosmos DB, and DynamoDB instances.
+            </p>
+          </div>
+        </a>
+
+        <a href="/resources/network" class="group block">
+          <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10 hover:scale-[1.02] hover:border-indigo-500/20 group-hover:bg-accent/50">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-indigo-200 group-hover:rotate-3">
+                <svg class="w-5 h-5 text-indigo-600 group-hover:text-indigo-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9V3"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold group-hover:text-indigo-600 transition-colors">Network Resources</h3>
+            </div>
+            <p class="text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+              Configure and monitor VPCs, load balancers, CDNs, and networking components across cloud providers.
+            </p>
+          </div>
+        </a>
+
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/10 hover:scale-[1.02] hover:border-red-500/20 group">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-red-200">
+              <svg class="w-5 h-5 text-red-600 group-hover:text-red-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold group-hover:text-red-600 transition-colors">Resource Analytics</h3>
+          </div>
+          <p class="text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+            Get insights into resource utilization, cost optimization recommendations, and performance analytics.
+          </p>
+          <div class="mt-4 text-sm text-muted-foreground">
+            <span class="inline-flex items-center px-2 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-medium">
+              Coming Soon
+            </span>
+          </div>
+        </div>
+
+        <a href="/resources/databases" class="group block">
+          <div class="bg-card border rounded-lg p-6 hover:bg-accent transition-all group-hover:scale-105">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold">Database Resources</h3>
+            </div>
+            <p class="text-muted-foreground">
+              Manage relational and NoSQL databases including RDS, Cloud SQL, Cosmos DB, and DynamoDB instances.
+            </p>
+          </div>
+        </a>
+
+        <a href="/resources/network" class="group block">
+          <div class="bg-card border rounded-lg p-6 hover:bg-accent transition-all group-hover:scale-105">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9V3"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold">Network Resources</h3>
+            </div>
+            <p class="text-muted-foreground">
+              Configure and monitor VPCs, load balancers, CDNs, and networking components across cloud providers.
+            </p>
+          </div>
+        </a>
+
+                </a>
+
+        <div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/10 hover:scale-[1.02] hover:border-red-500/20 group cursor-pointer">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-red-200 group-hover:rotate-3">
+              <svg class="w-5 h-5 text-red-600 group-hover:text-red-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold group-hover:text-red-600 transition-colors">Resource Analytics</h3>
+          </div>
+          <p class="text-muted-foreground group-hover:text-muted-foreground/80 transition-colors">
+            Get insights into resource utilization, cost optimization recommendations, and performance analytics.
+          </p>
+          <div class="mt-4 text-sm text-muted-foreground">
+            <span class="inline-flex items-center px-2 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-medium transition-all group-hover:scale-105 group-hover:bg-amber-200">
+              Coming Soon
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-card border rounded-lg p-4 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:scale-[1.02] hover:border-blue-500/20 group cursor-pointer">
+          <div class="text-center">
+            <div class="text-2xl font-bold text-blue-600 group-hover:text-blue-700 transition-colors">127</div>
+            <div class="text-sm text-muted-foreground group-hover:text-blue-600/70 transition-colors">AWS Resources</div>
+          </div>
+        </div>
+        <div class="bg-card border rounded-lg p-4 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/10 hover:scale-[1.02] hover:border-green-500/20 group cursor-pointer">
+          <div class="text-center">
+            <div class="text-2xl font-bold text-green-600 group-hover:text-green-700 transition-colors">89</div>
+            <div class="text-sm text-muted-foreground group-hover:text-green-600/70 transition-colors">GCP Resources</div>
+          </div>
+        </div>
+        <div class="bg-card border rounded-lg p-4 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/10 hover:scale-[1.02] hover:border-purple-500/20 group cursor-pointer">
+          <div class="text-center">
+            <div class="text-2xl font-bold text-purple-600 group-hover:text-purple-700 transition-colors">64</div>
+            <div class="text-sm text-muted-foreground group-hover:text-purple-600/70 transition-colors">Azure Resources</div>
+          </div>
+        </div>
+        <div class="bg-card border rounded-lg p-4 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/10 hover:scale-[1.02] hover:border-orange-500/20 group cursor-pointer">
+          <div class="text-center">
+            <div class="text-2xl font-bold text-orange-600 group-hover:text-orange-700 transition-colors">$6,227</div>
+            <div class="text-sm text-muted-foreground group-hover:text-orange-600/70 transition-colors">Monthly Cost</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center pt-8 border-t border-border">
+        <p class="text-muted-foreground">
+          OpenConsole Resource Management - Unified cloud infrastructure control
+        </p>
+      </div>
+    </div>
+  </DashboardLayout>
+</Layout>
+
+<style>
+  /* Custom scrollbar with theme-aware colors */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(from hsl(var(--muted)) r g b / 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(from hsl(var(--muted-foreground)) r g b / 0.5);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(from hsl(var(--muted-foreground)) r g b / 0.7);
+  }
+</style>

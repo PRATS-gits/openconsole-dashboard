@@ -1,13 +1,11 @@
 ---
 title: "All Resources"
 description: "Complete resource table with filtering, sorting, and management capabilities"
-import Layout from '../../layouts/Layout.astro';
-import DashboardLayout from '../../components/dashboard/Layout';
+import ProfessionalLayout from '../../layouts/ProfessionalLayout.astro';
 ---
 
-<Layout title="All Resources - OpenConsole" description="Complete resource table with filtering, sorting, and management capabilities">
-  <DashboardLayout client:load>
-    <div class="space-y-6">
+<ProfessionalLayout title="All Resources - OpenConsole" description="Complete resource table with filtering, sorting, and management capabilities">
+  <div class="flex-1 space-y-6 p-6">
       
       <!-- Page Header -->
       <div class="space-y-4">
@@ -36,8 +34,8 @@ import DashboardLayout from '../../components/dashboard/Layout';
         </p>
       </div>
     </div>
-  </DashboardLayout>
-</Layout>
+  </div>
+</ProfessionalLayout>
 
 <script>
   import { createRoot } from 'react-dom/client';

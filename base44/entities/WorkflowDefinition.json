@@ -1,0 +1,80 @@
+{
+  "name": "WorkflowDefinition",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Workflow name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Workflow description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "deployment",
+        "testing",
+        "backup",
+        "monitoring",
+        "security",
+        "cost_optimization"
+      ],
+      "description": "Workflow category"
+    },
+    "definition": {
+      "type": "object",
+      "description": "JSON workflow definition with nodes and connections"
+    },
+    "version": {
+      "type": "string",
+      "default": "1.0.0",
+      "description": "Workflow version"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "draft"
+      ],
+      "default": "draft",
+      "description": "Workflow status"
+    },
+    "trigger_config": {
+      "type": "object",
+      "description": "Configuration for workflow triggers"
+    },
+    "last_execution": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last execution timestamp"
+    },
+    "execution_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Total number of executions"
+    },
+    "success_rate": {
+      "type": "number",
+      "default": 0,
+      "description": "Success rate percentage"
+    },
+    "is_template": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this workflow is a template"
+    },
+    "shared_with": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "User IDs this workflow is shared with"
+    }
+  },
+  "required": [
+    "name",
+    "definition"
+  ]
+}

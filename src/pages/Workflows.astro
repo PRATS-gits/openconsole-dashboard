@@ -1,0 +1,90 @@
+---
+title: "Workflow Management"
+description: "Advanced workflow builder and automation management with ReactFlow integration"
+import ProfessionalLayout from '../layouts/ProfessionalLayout.astro';
+---
+
+<ProfessionalLayout title="Workflows - OpenConsole Enterprise" description="Advanced workflow builder and automation management with ReactFlow integration">
+  <div class="flex-1 space-y-6 p-6">
+    <!-- Header Section -->
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">Workflow Management</h1>
+        <p class="text-muted-foreground">
+          Advanced workflow builder with drag-and-drop interface and automation capabilities
+        </p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+          <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          New Workflow
+        </button>
+        <button class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+          <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Import Template
+        </button>
+      </div>
+    </div>
+
+    <!-- Advanced ReactFlow Workflow Builder -->
+    <div class="bg-white rounded-lg border shadow-sm">
+      <div class="border-b border-gray-200 px-6 py-4">
+        <h3 class="text-lg font-medium text-gray-900">Workflow Builder</h3>
+        <p class="mt-1 text-sm text-gray-500">
+          Drag and drop components to build complex automation workflows
+        </p>
+      </div>
+      
+      <!-- ReactFlow Container -->
+      <div id="workflow-root" class="min-h-[600px] bg-gray-50">
+        <!-- Advanced WorkflowManagement React component will be rendered here -->
+        <div class="flex items-center justify-center h-96">
+          <div class="text-center">
+            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            <h3 class="mt-2 text-sm font-medium text-gray-900">Loading Advanced Workflow Builder...</h3>
+            <p class="mt-1 text-sm text-gray-500">
+              ReactFlow-powered workflow management system initializing
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ProfessionalLayout>
+
+<script>
+  import WorkflowManagement from '../components/workflows/WorkflowManagement.tsx';
+  import { createRoot } from 'react-dom/client';
+  import React from 'react';
+
+  // Professional workflow initialization
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('workflow-root');
+    if (container) {
+      const root = createRoot(container);
+      root.render(React.createElement(WorkflowManagement, {
+        onWorkflowSave: (workflow) => {
+          console.log('Workflow saved:', workflow);
+        },
+        onNodeAdd: (node) => {
+          console.log('Node added:', node);
+        },
+        onConnectionCreate: (connection) => {
+          console.log('Connection created:', connection);
+        },
+        onTemplateLoad: (template) => {
+          console.log('Template loaded:', template);
+        },
+        onWorkflowExecute: (execution) => {
+          console.log('Workflow executed:', execution);
+        }
+      }));
+    }
+  });
+</script>

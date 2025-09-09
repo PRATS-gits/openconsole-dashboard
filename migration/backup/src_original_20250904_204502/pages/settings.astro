@@ -1,0 +1,13 @@
+---
+title: "Settings"
+description: "Configure OpenConsole dashboard settings, integrations, and preferences"
+import Layout from '../layouts/Layout.astro';
+import DashboardLayout from '../components/dashboard/Layout';
+import SettingsLayout from '../components/settings/SettingsLayout';
+---
+
+<Layout title="Settings - OpenConsole" description="Configure OpenConsole dashboard settings, integrations, and preferences">
+  <DashboardLayout client:load>
+    <SettingsLayout client:load />
+  </DashboardLayout>
+</Layout>

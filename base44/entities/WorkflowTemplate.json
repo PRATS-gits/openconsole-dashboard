@@ -1,0 +1,70 @@
+{
+  "name": "WorkflowTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Template name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Template description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "deployment",
+        "testing",
+        "backup",
+        "monitoring",
+        "security",
+        "cost_optimization"
+      ],
+      "description": "Template category"
+    },
+    "definition": {
+      "type": "object",
+      "description": "JSON workflow definition template"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Template tags for search"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether template is publicly available"
+    },
+    "usage_count": {
+      "type": "number",
+      "default": 0,
+      "description": "How many times this template was used"
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Average user rating"
+    },
+    "provider_compatibility": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "aws",
+          "gcp",
+          "azure"
+        ]
+      },
+      "description": "Compatible cloud providers"
+    }
+  },
+  "required": [
+    "name",
+    "definition",
+    "category"
+  ]
+}

@@ -1,13 +1,12 @@
 ---
 import UserAccountsPage from '../../components/admin/UserAccountsPage';
-import Layout from '../../layouts/Layout.astro';
-import DashboardLayout from '../../components/dashboard/Layout';
+import ProfessionalLayout from '../../layouts/ProfessionalLayout.astro';
 
 export const prerender = true;
 ---
 
-<Layout title="User Accounts - Admin - OpenConsole">
-  <DashboardLayout client:load activePage="/admin/accounts" isAdminMode={true}>
+<ProfessionalLayout title="User Accounts - Admin - OpenConsole">
+  <div class="flex-1 space-y-6 p-6">
     <UserAccountsPage client:load />
-  </DashboardLayout>
-</Layout>
+  </div>
+</ProfessionalLayout>

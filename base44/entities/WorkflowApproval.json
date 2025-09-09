@@ -1,0 +1,55 @@
+{
+  "name": "WorkflowApproval",
+  "type": "object",
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "description": "ID of the workflow requiring approval"
+    },
+    "execution_id": {
+      "type": "string",
+      "description": "ID of the specific execution"
+    },
+    "requester_id": {
+      "type": "string",
+      "description": "ID of user requesting approval"
+    },
+    "approver_id": {
+      "type": "string",
+      "description": "ID of user who can approve"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Approval status"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for requesting approval"
+    },
+    "comments": {
+      "type": "string",
+      "description": "Approver comments"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When approval was granted/rejected"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When approval request expires"
+    }
+  },
+  "required": [
+    "workflow_id",
+    "requester_id",
+    "approver_id"
+  ]
+}

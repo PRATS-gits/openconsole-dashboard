@@ -1,0 +1,347 @@
+---
+import ProfessionalLayout from '../layouts/ProfessionalLayout.astro';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+import { Progress } from '../components/ui/progress';
+
+// Professional automation data
+const automationMetrics = {
+  overview: [
+    { 
+      title: 'Active Workflows', 
+      value: '34', 
+      change: '+18%', 
+      trend: 'positive',
+      description: 'Currently running automation workflows'
+    },
+    { 
+      title: 'Success Rate', 
+      value: '98.7%', 
+      change: '+2.1%', 
+      trend: 'positive',
+      description: 'Automation success rate this month'
+    },
+    { 
+      title: 'Time Saved', 
+      value: '247h', 
+      change: '+45%', 
+      trend: 'positive',
+      description: 'Manual hours saved through automation'
+    },
+    { 
+      title: 'Cost Savings', 
+      value: '$12,450', 
+      change: '+23%', 
+      trend: 'positive',
+      description: 'Monthly savings from automation'
+    },
+  ],
+  workflows: [
+    {
+      id: 'WF-001',
+      name: 'Auto-scaling Optimization',
+      description: 'Automatically adjusts resource capacity based on demand patterns',
+      status: 'active',
+      frequency: 'continuous',
+      lastRun: '2 minutes ago',
+      successRate: 99.2,
+      resourcesSaved: 15
+    },
+    {
+      id: 'WF-002',
+      name: 'Cost Alert System',
+      description: 'Monitors spending and sends alerts when thresholds are exceeded',
+      status: 'active',
+      frequency: 'hourly',
+      lastRun: '23 minutes ago',
+      successRate: 100,
+      resourcesSaved: 8
+    },
+    {
+      id: 'WF-003',
+      name: 'Security Compliance Check',
+      description: 'Validates security configurations across all cloud resources',
+      status: 'scheduled',
+      frequency: 'daily',
+      lastRun: '6 hours ago',
+      successRate: 96.8,
+      resourcesSaved: 32
+    },
+    {
+      id: 'WF-004',
+      name: 'Backup Verification',
+      description: 'Ensures all critical data is properly backed up and recoverable',
+      status: 'active',
+      frequency: 'daily',
+      lastRun: '1 hour ago',
+      successRate: 98.5,
+      resourcesSaved: 12
+    }
+  ],
+  recentExecutions: [
+    {
+      workflowId: 'WF-001',
+      workflowName: 'Auto-scaling Optimization',
+      status: 'completed',
+      duration: '2.3s',
+      timestamp: '2 minutes ago',
+      resourcesAffected: 5,
+      savings: '$127'
+    },
+    {
+      workflowId: 'WF-002',
+      workflowName: 'Cost Alert System',
+      status: 'completed',
+      duration: '1.8s',
+      timestamp: '23 minutes ago',
+      resourcesAffected: 12,
+      savings: '$0'
+    },
+    {
+      workflowId: 'WF-004',
+      workflowName: 'Backup Verification',
+      status: 'completed',
+      duration: '45.2s',
+      timestamp: '1 hour ago',
+      resourcesAffected: 28,
+      savings: '$89'
+    },
+    {
+      workflowId: 'WF-003',
+      workflowName: 'Security Compliance Check',
+      status: 'failed',
+      duration: '12.1s',
+      timestamp: '6 hours ago',
+      resourcesAffected: 2,
+      savings: '$0'
+    }
+  ],
+  templates: [
+    {
+      id: 'TPL-001',
+      name: 'Resource Provisioning',
+      description: 'Automated resource deployment with best practices',
+      category: 'provisioning',
+      usage: 45,
+      rating: 4.8
+    },
+    {
+      id: 'TPL-002',
+      name: 'Disaster Recovery',
+      description: 'Automated failover and recovery procedures',
+      category: 'recovery',
+      usage: 23,
+      rating: 4.9
+    },
+    {
+      id: 'TPL-003',
+      name: 'Performance Monitoring',
+      description: 'Continuous performance tracking and optimization',
+      category: 'monitoring',
+      usage: 67,
+      rating: 4.7
+    }
+  ]
+};
+
+const getStatusColor = (status: string) => {
+  switch (status) {
+    case 'active': return 'bg-green-500';
+    case 'scheduled': return 'bg-blue-500';
+    case 'paused': return 'bg-yellow-500';
+    case 'failed': return 'bg-red-500';
+    case 'completed': return 'bg-green-500';
+    default: return 'bg-gray-500';
+  }
+};
+
+const getStatusVariant = (status: string) => {
+  switch (status) {
+    case 'active': 
+    case 'completed': return 'default';
+    case 'scheduled': return 'secondary';
+    case 'failed': return 'destructive';
+    default: return 'outline';
+  }
+};
+---
+
+<ProfessionalLayout title="Automation - OpenConsole Enterprise">
+  <!-- Professional Automation Dashboard -->
+  <div class="flex-1 space-y-6 p-6">
+    <!-- Header Section -->
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">Automation Center</h1>
+        <p class="text-muted-foreground">
+          Intelligent automation workflows for efficient cloud resource management
+        </p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <Button variant="outline" size="sm">
+          <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          View Templates
+        </Button>
+        <Button size="sm">
+          <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          Create Workflow
+        </Button>
+      </div>
+    </div>
+
+    <!-- Automation Metrics Grid -->
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {automationMetrics.overview.map((metric) => (
+        <Card key={metric.title}>
+          <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle class="text-sm font-medium">
+              {metric.title}
+            </CardTitle>
+            <div class="h-4 w-4 text-green-600">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div class="text-2xl font-bold">{metric.value}</div>
+            <p class="text-xs text-green-600">
+              {metric.change} from last month
+            </p>
+            <p class="text-xs text-muted-foreground mt-1">
+              {metric.description}
+            </p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+
+    <!-- Active Workflows and Recent Executions -->
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- Active Workflows -->
+      <Card>
+        <CardHeader>
+          <CardTitle>Active Workflows</CardTitle>
+          <CardDescription>
+            Currently running and scheduled automation workflows
+          </CardDescription>
+        </CardHeader>
+        <CardContent class="space-y-4">
+          {automationMetrics.workflows.map((workflow) => (
+            <div key={workflow.id} class="flex items-center space-x-4 rounded-lg border p-4">
+              <div class={`h-3 w-3 rounded-full ${getStatusColor(workflow.status)}`} />
+              <div class="flex-1 space-y-1">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-sm font-medium">{workflow.name}</h4>
+                  <Badge variant={getStatusVariant(workflow.status)} class="text-xs">
+                    {workflow.status}
+                  </Badge>
+                </div>
+                <p class="text-sm text-muted-foreground">
+                  {workflow.description}
+                </p>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-muted-foreground">
+                    Runs {workflow.frequency} • {workflow.successRate}% success
+                  </span>
+                  <span class="text-muted-foreground">
+                    Last: {workflow.lastRun}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      <!-- Recent Executions -->
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Executions</CardTitle>
+          <CardDescription>
+            Latest workflow execution results and performance metrics
+          </CardDescription>
+        </CardHeader>
+        <CardContent class="space-y-4">
+          {automationMetrics.recentExecutions.map((execution, index) => (
+            <div key={index} class="flex items-center space-x-4 rounded-lg border p-4">
+              <div class={`h-2 w-2 rounded-full ${getStatusColor(execution.status)}`} />
+              <div class="flex-1 space-y-1">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-sm font-medium">{execution.workflowName}</h4>
+                  <Badge variant={getStatusVariant(execution.status)} class="text-xs">
+                    {execution.status}
+                  </Badge>
+                </div>
+                <div class="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>Duration: {execution.duration}</span>
+                  <span>{execution.timestamp}</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-muted-foreground">
+                    {execution.resourcesAffected} resources affected
+                  </span>
+                  {execution.savings !== '$0' && (
+                    <span class="text-green-600 font-medium">
+                      Saved {execution.savings}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    </div>
+
+    <!-- Workflow Templates -->
+    <Card>
+      <CardHeader>
+        <CardTitle>Workflow Templates</CardTitle>
+        <CardDescription>
+          Pre-built automation templates for common cloud management tasks
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div class="grid gap-4 md:grid-cols-3">
+          {automationMetrics.templates.map((template) => (
+            <div key={template.id} class="rounded-lg border p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-medium">{template.name}</h4>
+                <Badge variant="outline" class="text-xs">
+                  {template.category}
+                </Badge>
+              </div>
+              <p class="text-sm text-muted-foreground">
+                {template.description}
+              </p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-1 text-xs">
+                  <div class="flex items-center">
+                    {[...Array(5)].map((_, i) => (
+                      <svg key={i} class={`h-3 w-3 ${i < Math.floor(template.rating) ? 'text-yellow-400' : 'text-gray-300'}`} fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <span class="text-muted-foreground">({template.rating})</span>
+                </div>
+                <span class="text-xs text-muted-foreground">
+                  {template.usage} uses
+                </span>
+              </div>
+              <Button variant="outline" size="sm" class="w-full">
+                Use Template
+              </Button>
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  </div>
+</ProfessionalLayout>

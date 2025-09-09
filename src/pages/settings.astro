@@ -1,13 +1,37 @@
 ---
 title: "Settings"
 description: "Configure OpenConsole dashboard settings, integrations, and preferences"
-import Layout from '../layouts/Layout.astro';
-import DashboardLayout from '../components/dashboard/Layout';
+import ProfessionalLayout from '../layouts/ProfessionalLayout.astro';
 import SettingsLayout from '../components/settings/SettingsLayout';
 ---
 
-<Layout title="Settings - OpenConsole" description="Configure OpenConsole dashboard settings, integrations, and preferences">
-  <DashboardLayout client:load>
-    <SettingsLayout client:load />
-  </DashboardLayout>
-</Layout>
+---
+// Redirect from /settings to /Settings for Pascal case routing
+---
+
+<script>
+  window.location.replace('/Settings');
+</script>
+
+<meta http-equiv="refresh" content="0; url=/Settings">
+
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f8fafc;
+  }
+  .redirect-message {
+    text-align: center;
+    color: #64748b;
+  }
+</style>
+
+<div class="redirect-message">
+  <h2>Redirecting to Settings...</h2>
+  <p>If not redirected automatically, <a href="/Settings">click here</a>.</p>
+</div>

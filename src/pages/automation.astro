@@ -1,278 +1,39 @@
 ---
 title: "Automation Hub"
 description: "Automate cloud operations, deployments, and infrastructure management"
-import Layout from '../layouts/Layout.astro';
-import DashboardLayout from '../components/dashboard/Layout';
+import ProfessionalLayout from '../layouts/ProfessionalLayout.astro';
 ---
 
-<Layout title="Automation Hub - OpenConsole" description="Automate cloud operations, deployments, and infrastructure management">
-  <DashboardLayout client:load>
-    <div class="space-y-6">
-      
-      <!-- Page Header -->
-      <div class="space-y-4">
-        <div>
-          <h1 class="text-3xl font-bold">Automation Hub</h1>
-          <p class="text-lg text-muted-foreground">
-            Streamline operations with automated workflows, infrastructure as code, and intelligent scaling across all clouds.
-          </p>
-        </div>
-      </div>
+---
+// Redirect from /automation to /Automation for Pascal case routing
+---
 
-      <!-- Automation Stats -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-card border rounded-lg p-6">
-          <div class="flex items-center gap-3">
-            <div class="p-2 bg-green-100 rounded-lg">
-              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-sm text-muted-foreground">Active Workflows</p>
-              <p class="text-2xl font-bold">47</p>
-            </div>
-          </div>
-        </div>
+<script>
+  window.location.replace('/Automation');
+</script>
 
-        <div class="bg-card border rounded-lg p-6">
-          <div class="flex items-center gap-3">
-            <div class="p-2 bg-blue-100 rounded-lg">
-              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-sm text-muted-foreground">Executions Today</p>
-              <p class="text-2xl font-bold">324</p>
-            </div>
-          </div>
-        </div>
+<meta http-equiv="refresh" content="0; url=/Automation">
 
-        <div class="bg-card border rounded-lg p-6">
-          <div class="flex items-center gap-3">
-            <div class="p-2 bg-purple-100 rounded-lg">
-              <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-sm text-muted-foreground">Time Saved</p>
-              <p class="text-2xl font-bold">127h</p>
-            </div>
-          </div>
-        </div>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f8fafc;
+  }
+  .redirect-message {
+    text-align: center;
+    color: #64748b;
+  }
+</style>
 
-        <div class="bg-card border rounded-lg p-6">
-          <div class="flex items-center gap-3">
-            <div class="p-2 bg-yellow-100 rounded-lg">
-              <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-sm text-muted-foreground">Success Rate</p>
-              <p class="text-2xl font-bold text-green-600">98.5%</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Active Automations -->
-      <div class="bg-card border rounded-lg p-6">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-xl font-semibold">Active Automations</h2>
-          <button class="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors">
-            Create Workflow
-          </button>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="space-y-4">
-            <div class="p-4 border border-gray-200 rounded-lg hover:bg-muted transition-colors">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-medium">Auto-scaling EC2 Instances</h3>
-                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Running</span>
-              </div>
-              <p class="text-sm text-muted-foreground mb-3">Automatically scales EC2 instances based on CPU utilization</p>
-              <div class="flex justify-between text-sm text-gray-500">
-                <span>Last executed: 15 minutes ago</span>
-                <span>AWS</span>
-              </div>
-            </div>
-
-            <div class="p-4 border border-gray-200 rounded-lg hover:bg-muted transition-colors">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-medium">Database Backup Automation</h3>
-                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Scheduled</span>
-              </div>
-              <p class="text-sm text-muted-foreground mb-3">Daily backup of production databases across all providers</p>
-              <div class="flex justify-between text-sm text-gray-500">
-                <span>Next run: Tonight at 2:00 AM</span>
-                <span>Multi-cloud</span>
-              </div>
-            </div>
-
-            <div class="p-4 border border-gray-200 rounded-lg hover:bg-muted transition-colors">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-medium">Security Patch Deployment</h3>
-                <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Paused</span>
-              </div>
-              <p class="text-sm text-muted-foreground mb-3">Automated security patch installation for staging environments</p>
-              <div class="flex justify-between text-sm text-gray-500">
-                <span>Paused for manual review</span>
-                <span>Azure</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div class="p-4 border border-gray-200 rounded-lg hover:bg-muted transition-colors">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-medium">Cost Optimization Alerts</h3>
-                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Running</span>
-              </div>
-              <p class="text-sm text-muted-foreground mb-3">Monitors and alerts on cost anomalies and optimization opportunities</p>
-              <div class="flex justify-between text-sm text-gray-500">
-                <span>Last alert: 2 hours ago</span>
-                <span>GCP</span>
-              </div>
-            </div>
-
-            <div class="p-4 border border-gray-200 rounded-lg hover:bg-muted transition-colors">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-medium">CI/CD Pipeline Triggers</h3>
-                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Running</span>
-              </div>
-              <p class="text-sm text-muted-foreground mb-3">Automated deployment pipeline triggers on git commits</p>
-              <div class="flex justify-between text-sm text-gray-500">
-                <span>Last trigger: 1 hour ago</span>
-                <span>Multi-cloud</span>
-              </div>
-            </div>
-
-            <div class="p-4 border border-gray-200 rounded-lg hover:bg-muted transition-colors">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-medium">Log Analysis & Alerts</h3>
-                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Running</span>
-              </div>
-              <p class="text-sm text-muted-foreground mb-3">Analyzes application logs and triggers alerts on errors</p>
-              <div class="flex justify-between text-sm text-gray-500">
-                <span>Processing 12K logs/min</span>
-                <span>AWS</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Automation Categories -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-card border rounded-lg p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 bg-blue-100 rounded-lg">
-              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold">Infrastructure as Code</h3>
-          </div>
-          <div class="space-y-3">
-            <div class="flex justify-between">
-              <span class="text-sm">Terraform Scripts</span>
-              <span class="text-sm font-medium">23 active</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">CloudFormation</span>
-              <span class="text-sm font-medium">12 stacks</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">ARM Templates</span>
-              <span class="text-sm font-medium">8 templates</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">Deployment Success</span>
-              <span class="text-sm font-medium text-green-600">99.2%</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-card border rounded-lg p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 bg-green-100 rounded-lg">
-              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold">Auto-scaling</h3>
-          </div>
-          <div class="space-y-3">
-            <div class="flex justify-between">
-              <span class="text-sm">EC2 Auto Scaling</span>
-              <span class="text-sm font-medium">15 groups</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">GCP Managed Groups</span>
-              <span class="text-sm font-medium">8 groups</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">Azure Scale Sets</span>
-              <span class="text-sm font-medium">6 sets</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">Cost Savings</span>
-              <span class="text-sm font-medium text-green-600">$4,200/mo</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-card border rounded-lg p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 bg-purple-100 rounded-lg">
-              <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4 19h6v-2H4v2zM20 3H4v10a4 4 0 004 4h6a4 4 0 004-4V3z"/>
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold">Monitoring & Alerts</h3>
-          </div>
-          <div class="space-y-3">
-            <div class="flex justify-between">
-              <span class="text-sm">Alert Rules</span>
-              <span class="text-sm font-medium">67 active</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">Webhooks</span>
-              <span class="text-sm font-medium">23 configured</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">Notifications</span>
-              <span class="text-sm font-medium">156 today</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-sm">Response Time</span>
-              <span class="text-sm font-medium text-green-600">2.3 min avg</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Actions -->
-      <div class="flex flex-wrap gap-4">
-        <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
-          Create Workflow
-        </button>
-        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-          Deploy Infrastructure
-        </button>
-        <button class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
-          Schedule Task
-        </button>
-        <button class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
-          View Logs
-        </button>
-      </div>
-    </div>
-  </DashboardLayout>
-</Layout>
+<div class="redirect-message">
+  <h2>Redirecting to Automation Center...</h2>
+  <p>If not redirected automatically, <a href="/Automation">click here</a>.</p>
+</div>
 
 <style>
   /* Custom scrollbar */

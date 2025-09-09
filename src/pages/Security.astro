@@ -1,0 +1,306 @@
+---
+import ProfessionalLayout from '../layouts/ProfessionalLayout.astro';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+import { Progress } from '../components/ui/progress';
+import { Alert, AlertDescription } from '../components/ui/alert';
+
+// Professional security data
+const securityMetrics = {
+  overview: [
+    { 
+      title: 'Security Score', 
+      value: '98.5%', 
+      change: '+0.3%', 
+      trend: 'positive',
+      description: 'Overall security compliance across all resources'
+    },
+    { 
+      title: 'Active Threats', 
+      value: '2', 
+      change: '-75%', 
+      trend: 'negative',
+      description: 'Currently detected security threats'
+    },
+    { 
+      title: 'Vulnerabilities', 
+      value: '14', 
+      change: '-23%', 
+      trend: 'negative',
+      description: 'Open vulnerabilities requiring attention'
+    },
+    { 
+      title: 'Compliance Rate', 
+      value: '96.8%', 
+      change: '+1.2%', 
+      trend: 'positive',
+      description: 'Compliance with security policies'
+    },
+  ],
+  threats: [
+    {
+      id: 'THR-001',
+      severity: 'high',
+      title: 'Suspicious API Access',
+      description: 'Unusual API access patterns detected from unknown IP range',
+      source: 'AWS EC2 Instance',
+      timestamp: '5 minutes ago',
+      status: 'investigating'
+    },
+    {
+      id: 'THR-002', 
+      severity: 'medium',
+      title: 'Outdated Security Group Rules',
+      description: 'Security group allows unrestricted access on port 22',
+      source: 'Azure Network Security Group',
+      timestamp: '2 hours ago',
+      status: 'mitigation_applied'
+    }
+  ],
+  vulnerabilities: [
+    {
+      id: 'CVE-2024-8976',
+      severity: 'critical',
+      title: 'Container Image Vulnerability',
+      description: 'Critical vulnerability in base container image requires immediate update',
+      affectedResources: 12,
+      provider: 'AWS',
+      status: 'patching_available'
+    },
+    {
+      id: 'CVE-2024-7823',
+      severity: 'high', 
+      title: 'Database Access Control',
+      description: 'Database credentials stored in plaintext configuration',
+      affectedResources: 3,
+      provider: 'GCP',
+      status: 'remediation_pending'
+    },
+    {
+      id: 'CVE-2024-6754',
+      severity: 'medium',
+      title: 'Outdated SSL Certificate',
+      description: 'SSL certificate expires within 30 days',
+      affectedResources: 5,
+      provider: 'Azure',
+      status: 'renewal_scheduled'
+    }
+  ],
+  compliance: [
+    {
+      framework: 'SOC 2 Type II',
+      status: 'compliant',
+      score: 98,
+      lastAudit: '2024-08-15',
+      nextAudit: '2024-11-15'
+    },
+    {
+      framework: 'ISO 27001',
+      status: 'compliant',
+      score: 96,
+      lastAudit: '2024-07-20',
+      nextAudit: '2024-10-20'
+    },
+    {
+      framework: 'PCI DSS',
+      status: 'compliant',
+      score: 94,
+      lastAudit: '2024-06-30',
+      nextAudit: '2024-12-30'
+    }
+  ]
+};
+
+const getSeverityColor = (severity: string) => {
+  switch (severity) {
+    case 'critical': return 'bg-red-500';
+    case 'high': return 'bg-orange-500';
+    case 'medium': return 'bg-yellow-500';
+    case 'low': return 'bg-blue-500';
+    default: return 'bg-gray-500';
+  }
+};
+
+const getStatusColor = (status: string) => {
+  switch (status) {
+    case 'compliant': return 'bg-green-500';
+    case 'investigating': return 'bg-yellow-500';
+    case 'mitigation_applied': return 'bg-blue-500';
+    case 'patching_available': return 'bg-orange-500';
+    default: return 'bg-gray-500';
+  }
+};
+---
+
+<ProfessionalLayout title="Security - OpenConsole Enterprise">
+  <!-- Professional Security Dashboard -->
+  <div class="flex-1 space-y-6 p-6">
+    <!-- Header Section -->
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">Security Center</h1>
+        <p class="text-muted-foreground">
+          Comprehensive security monitoring and threat management across your infrastructure
+        </p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <Button variant="outline" size="sm">
+          <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Run Security Scan
+        </Button>
+        <Button size="sm">
+          <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          Security Report
+        </Button>
+      </div>
+    </div>
+
+    <!-- Security Metrics Grid -->
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {securityMetrics.overview.map((metric) => (
+        <Card key={metric.title}>
+          <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle class="text-sm font-medium">
+              {metric.title}
+            </CardTitle>
+            <div class={`h-4 w-4 ${metric.trend === 'positive' ? 'text-green-600' : 'text-red-600'}`}>
+              {metric.trend === 'positive' ? (
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              ) : (
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                </svg>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div class="text-2xl font-bold">{metric.value}</div>
+            <p class={`text-xs ${metric.trend === 'positive' ? 'text-green-600' : 'text-red-600'}`}>
+              {metric.change} from last week
+            </p>
+            <p class="text-xs text-muted-foreground mt-1">
+              {metric.description}
+            </p>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+
+    <!-- Active Threats Section -->
+    <div class="grid gap-6 lg:grid-cols-2">
+      <Card>
+        <CardHeader>
+          <CardTitle>Active Threats</CardTitle>
+          <CardDescription>
+            Current security threats requiring immediate attention
+          </CardDescription>
+        </CardHeader>
+        <CardContent class="space-y-4">
+          {securityMetrics.threats.map((threat) => (
+            <Alert key={threat.id}>
+              <div class="flex items-start space-x-3">
+                <div class={`h-3 w-3 rounded-full ${getSeverityColor(threat.severity)} mt-1`} />
+                <div class="flex-1 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-medium">{threat.title}</h4>
+                    <Badge variant="outline" class="text-xs">
+                      {threat.id}
+                    </Badge>
+                  </div>
+                  <AlertDescription class="text-sm">
+                    {threat.description}
+                  </AlertDescription>
+                  <div class="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>{threat.source}</span>
+                    <span>{threat.timestamp}</span>
+                  </div>
+                </div>
+              </div>
+            </Alert>
+          ))}
+        </CardContent>
+      </Card>
+
+      <!-- Compliance Status -->
+      <Card>
+        <CardHeader>
+          <CardTitle>Compliance Status</CardTitle>
+          <CardDescription>
+            Security framework compliance and audit status
+          </CardDescription>
+        </CardHeader>
+        <CardContent class="space-y-4">
+          {securityMetrics.compliance.map((framework) => (
+            <div key={framework.framework} class="space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <div class={`h-2 w-2 rounded-full ${getStatusColor(framework.status)}`} />
+                  <span class="font-medium text-sm">{framework.framework}</span>
+                </div>
+                <Badge variant={framework.status === 'compliant' ? 'default' : 'secondary'}>
+                  {framework.score}%
+                </Badge>
+              </div>
+              <Progress value={framework.score} class="h-2" />
+              <div class="flex justify-between text-xs text-muted-foreground">
+                <span>Last audit: {framework.lastAudit}</span>
+                <span>Next: {framework.nextAudit}</span>
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    </div>
+
+    <!-- Vulnerabilities Table -->
+    <Card>
+      <CardHeader>
+        <CardTitle>Security Vulnerabilities</CardTitle>
+        <CardDescription>
+          Identified vulnerabilities across your infrastructure requiring remediation
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div class="space-y-4">
+          {securityMetrics.vulnerabilities.map((vuln) => (
+            <div key={vuln.id} class="flex items-center space-x-4 rounded-lg border p-4">
+              <div class={`h-3 w-3 rounded-full ${getSeverityColor(vuln.severity)}`} />
+              <div class="flex-1 space-y-1">
+                <div class="flex items-center space-x-2">
+                  <h4 class="text-sm font-medium">{vuln.title}</h4>
+                  <Badge variant="outline" class="text-xs">
+                    {vuln.id}
+                  </Badge>
+                  <Badge variant="outline" class="text-xs">
+                    {vuln.provider}
+                  </Badge>
+                </div>
+                <p class="text-sm text-muted-foreground">
+                  {vuln.description}
+                </p>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-muted-foreground">
+                    {vuln.affectedResources} affected resources
+                  </span>
+                  <Badge variant={vuln.status === 'patching_available' ? 'default' : 'secondary'} class="text-xs">
+                    {vuln.status.replace('_', ' ')}
+                  </Badge>
+                </div>
+              </div>
+              <Button variant="outline" size="sm">
+                Remediate
+              </Button>
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  </div>
+</ProfessionalLayout>

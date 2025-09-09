@@ -1,13 +1,12 @@
 ---
-import SecurityAuditPage from '../../components/admin/SecurityAuditPage';
-import Layout from '../../layouts/Layout.astro';
-import DashboardLayout from '../../components/dashboard/Layout';
+import SecurityManagementPage from '../../components/admin/SecurityManagementPage';
+import ProfessionalLayout from '../../layouts/ProfessionalLayout.astro';
 
 export const prerender = true;
 ---
 
-<Layout title="Security & Audit - Admin - OpenConsole">
-  <DashboardLayout client:load activePage="/admin/security" isAdminMode={true}>
-    <SecurityAuditPage client:load />
-  </DashboardLayout>
-</Layout>
+<ProfessionalLayout title="Security Management - Admin - OpenConsole">
+  <div class="flex-1 space-y-6 p-6">
+    <SecurityManagementPage client:load />
+  </div>
+</ProfessionalLayout>

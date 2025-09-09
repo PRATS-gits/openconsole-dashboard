@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DashboardLayout from '../components/dashboard/Layout';
+---
+
+<Layout>
+	<DashboardLayout client:load>
+		<div class="space-y-6">
+			<div>
+				<h1 class="text-3xl font-bold">Dashboard Overview</h1>
+				<p class="text-muted-foreground">Welcome to OpenConsole - Your unified multi-cloud management platform</p>
+			</div>
+			
+			<!-- Provider Overview Cards -->
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+				<div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/10 hover:scale-[1.02] hover:border-orange-500/20 group cursor-pointer">
+					<div class="flex items-center gap-4">
+						<div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-3">
+							<span class="text-white font-bold">AWS</span>
+						</div>
+						<div>
+							<h3 class="font-semibold group-hover:text-orange-600 transition-colors">Amazon Web Services</h3>
+							<p class="text-sm text-muted-foreground">127 resources • $2,847/month</p>
+						</div>
+					</div>
+				</div>
+				
+				<div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:scale-[1.02] hover:border-blue-500/20 group cursor-pointer">
+					<div class="flex items-center gap-4">
+						<div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-3">
+							<span class="text-white font-bold">GCP</span>
+						</div>
+						<div>
+							<h3 class="font-semibold group-hover:text-blue-600 transition-colors">Google Cloud Platform</h3>
+							<p class="text-sm text-muted-foreground">89 resources • $1,924/month</p>
+						</div>
+					</div>
+				</div>
+				
+				<div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-600/10 hover:scale-[1.02] hover:border-blue-600/20 group cursor-pointer">
+					<div class="flex items-center gap-4">
+						<div class="w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-400 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-3">
+							<span class="text-white font-bold">AZ</span>
+						</div>
+						<div>
+							<h3 class="font-semibold group-hover:text-blue-700 transition-colors">Microsoft Azure</h3>
+							<p class="text-sm text-muted-foreground">64 resources • $1,456/month</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Quick Actions -->
+			<div class="bg-card border rounded-lg p-6 transition-all duration-300 hover:shadow-lg hover:border-primary/20">
+				<h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+				<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+					<a href="/resources/compute" class="flex flex-col items-center gap-2 p-4 rounded-lg border transition-all duration-300 hover:bg-accent hover:scale-105 hover:shadow-md hover:border-blue-500/30 group">
+						<div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-blue-200">
+							<span class="text-blue-600 text-sm group-hover:text-blue-700">🚀</span>
+						</div>
+						<span class="text-sm font-medium group-hover:text-blue-600 transition-colors">Deploy Resource</span>
+					</a>
+					<a href="/monitoring" class="flex flex-col items-center gap-2 p-4 rounded-lg border transition-all duration-300 hover:bg-accent hover:scale-105 hover:shadow-md hover:border-green-500/30 group">
+						<div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-green-200">
+							<span class="text-green-600 text-sm group-hover:text-green-700">📊</span>
+						</div>
+						<span class="text-sm font-medium group-hover:text-green-600 transition-colors">View Metrics</span>
+					</a>
+					<a href="/costs" class="flex flex-col items-center gap-2 p-4 rounded-lg border transition-all duration-300 hover:bg-accent hover:scale-105 hover:shadow-md hover:border-orange-500/30 group">
+						<div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-orange-200">
+							<span class="text-orange-600 text-sm group-hover:text-orange-700">💰</span>
+						</div>
+						<span class="text-sm font-medium group-hover:text-orange-600 transition-colors">Cost Analysis</span>
+					</a>
+					<a href="/settings" class="flex flex-col items-center gap-2 p-4 rounded-lg border transition-all duration-300 hover:bg-accent hover:scale-105 hover:shadow-md hover:border-purple-500/30 group">
+						<div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-purple-200">
+							<span class="text-purple-600 text-sm group-hover:text-purple-700">⚙️</span>
+						</div>
+						<span class="text-sm font-medium group-hover:text-purple-600 transition-colors">Settings</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</DashboardLayout>
+</Layout>

@@ -1,0 +1,78 @@
+{
+  "name": "WorkflowExecution",
+  "type": "object",
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "description": "ID of the workflow definition"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "success",
+        "failed",
+        "cancelled"
+      ],
+      "description": "Execution status"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When execution started"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When execution completed"
+    },
+    "duration": {
+      "type": "number",
+      "description": "Execution duration in seconds"
+    },
+    "logs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Execution logs"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error message if execution failed"
+    },
+    "triggered_by": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "scheduled",
+        "event",
+        "webhook"
+      ],
+      "description": "What triggered this execution"
+    },
+    "context": {
+      "type": "object",
+      "description": "Additional context data for the execution"
+    }
+  },
+  "required": [
+    "workflow_id",
+    "status",
+    "started_at"
+  ]
+}

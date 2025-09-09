@@ -1,0 +1,65 @@
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of user who performed the action"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "create",
+        "update",
+        "delete",
+        "start",
+        "stop",
+        "restart",
+        "backup",
+        "restore",
+        "scale",
+        "configure"
+      ],
+      "description": "Action performed"
+    },
+    "resource_id": {
+      "type": "string",
+      "description": "ID of affected resource"
+    },
+    "resource_type": {
+      "type": "string",
+      "description": "Type of affected resource"
+    },
+    "details": {
+      "type": "object",
+      "description": "Additional action details"
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "IP address of user"
+    },
+    "user_agent": {
+      "type": "string",
+      "description": "User agent string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failure",
+        "pending"
+      ],
+      "description": "Action result status"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error message if action failed"
+    }
+  },
+  "required": [
+    "user_id",
+    "action",
+    "resource_id",
+    "status"
+  ]
+}

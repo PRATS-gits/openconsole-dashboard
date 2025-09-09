@@ -1,0 +1,78 @@
+{
+  "name": "Workflow",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Workflow name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Workflow description"
+    },
+    "trigger_type": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "threshold",
+        "manual",
+        "event"
+      ],
+      "description": "What triggers the workflow"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "order": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Actions to execute"
+    },
+    "schedule": {
+      "type": "string",
+      "description": "Cron expression for scheduled workflows"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether workflow is active"
+    },
+    "last_execution": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last execution time"
+    },
+    "success_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of successful executions"
+    },
+    "failure_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of failed executions"
+    },
+    "target_resources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Resource IDs this workflow applies to"
+    }
+  },
+  "required": [
+    "name",
+    "trigger_type",
+    "actions"
+  ]
+}
