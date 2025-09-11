@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "tailwind.config.mjs",
-    "css": "src/styles/global.css",
+    "css": "src/styles/globals.css",
     "baseColor": "stone",
     "cssVariables": true,
     "prefix": ""
@@ -27,6 +27,7 @@
     "@shadcn": "https://www.shadcn.io/registry/{name}.json",
     "@lina": "https://lina.sameer.sh/r/{name}.json",
     "@kokonutui": "https://kokonutui.com/r/{name}.json",
-    "@magicui": "https://magicui.design/r/{name}.json"
-  }  
+    "@magicui": "https://magicui.design/r/{name}.json",
+    "@smoothui": "https://smoothui.dev/r/{name}.json"
+  }
 }

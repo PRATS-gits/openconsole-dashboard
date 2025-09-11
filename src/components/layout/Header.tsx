@@ -1,9 +1,9 @@
-import { IoSunny, IoMoon } from "react-icons/io5"
+import { Sun, Moon } from "lucide-react"
 import { Button } from "../ui/button"
 import { useTheme } from "../ui/theme-provider"
 import { useNavigate } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
-import { FaUserAlt } from "react-icons/fa"
+import UserAccountAvatar from "../ui/user-account-avatar"
 
 export function Header() {
   const { theme, setTheme } = useTheme()
@@ -44,7 +44,7 @@ export function Header() {
                 transition={{ duration: 0.3 }}
                 className="text-2xl "
               >
-                <IoSunny />
+                <Sun />
               </motion.div>
             ) : (
               <motion.div
@@ -55,23 +55,32 @@ export function Header() {
                 transition={{ duration: 0.3 }}
                 className="text-2xl"
               >
-                <IoMoon />
+                <Moon />
               </motion.div>
             )}
           </AnimatePresence>
         </Button>
 
         {/* User avatar */}
-        <motion.div
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          className="flex items-center gap-2"
-        >
-          <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
-            <FaUserAlt />
-          </div>
-          <span className="text-sm font-medium">Admin User</span>
-        </motion.div>
+        <UserAccountAvatar
+          user={{
+            name: "Admin User",
+            email: "admin@openconsole.dev",
+            avatar: "https://github.com/shadcn.png",
+            role: "Administrator"
+          }}
+          onProfileEdit={(user) => {
+            console.log("Profile updated:", user)
+            // Handle profile update
+          }}
+          onSettingsClick={() => {
+            navigate("/settings")
+          }}
+          onLogout={() => {
+            console.log("User logged out")
+            // Handle logout
+          }}
+        />
       </div>
     </header>
   )
