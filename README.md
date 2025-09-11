@@ -218,7 +218,32 @@ All domains follow established design standards with:
 - **Mobile Support** - Responsive design for all device sizes
 - **Accessibility** - WCAG 2.1 AA compliance with Radix UI
 
-## 📞 Support & Contributing
+## � Troubleshooting
+
+### **Shadcn Component Installation Issues**
+If you encounter errors when installing shadcn components:
+
+```bash
+# Error: "Invalid configuration found in components.json"
+# Solution: Reinitialize the configuration
+rm components.json
+npx shadcn@latest init --defaults --src-dir
+
+# Then install components normally:
+npx shadcn@latest add @smoothui/user-account-avatar
+```
+
+**Common Issues:**
+- **baseColor mismatch**: Use `"neutral"` instead of `"stone"`
+- **Registry URL format**: Ensure `{name}` placeholder is included
+- **Component not found**: Check component name with search command
+
+**Verified Working Registries:**
+- `@originui`, `@magicui`, `@smoothui`, `@aceternity`, `@cult`, `@kokonutui`, `@reui`
+
+See [SHADCN_COMPATIBILITY_RESOLUTION.md](SHADCN_COMPATIBILITY_RESOLUTION.md) for detailed resolution steps.
+
+## �📞 Support & Contributing
 
 - **📧 Issues:** [GitHub Issues](https://github.com/PRATS-gits/openconsole-dashboard/issues)
 - **💬 Discussions:** [GitHub Discussions](https://github.com/PRATS-gits/openconsole-dashboard/discussions)
