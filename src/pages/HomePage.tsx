@@ -1,49 +1,64 @@
-import { Button } from "../components/ui/button"
+import { Button } from "../components/ui/button";
+import { HiServerStack } from "react-icons/hi2";
+import { VscGraph } from "react-icons/vsc";
+import { IoShieldCheckmark } from "react-icons/io5";
+import { TbReceiptDollar } from "react-icons/tb";
 
 export function HomePage() {
   return (
-    <div className="space-y-6">
+    <div className="">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-3xl font-bold text-center mt-0 pt-0 py-4">
+          Dashboard
+        </h1>
+        {/* <p className="text-muted-foreground">
           Welcome to your OpenConsole Dashboard. Monitor and manage your cloud infrastructure.
-        </p>
+        </p> */}
       </div>
 
+      {/* The feature notfying cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-lg border bg-card p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-2xl">☁️</span>
-            <h3 className="font-semibold">Resources</h3>
+        <div className="rounded-lg border bg-card p-4 flex justify-center align-middle">
+          <div className="flex align-middle  gap-2 mb-2">
+            <span className="text-2xl">
+              <HiServerStack />
+            </span>
+            <h3 className="font-semibold">Resources : </h3>
           </div>
-          <p className="text-2xl font-bold">24</p>
+          <p className="text-2xl font-bold text-blue-600">24</p>
           <p className="text-sm text-muted-foreground">Active resources</p>
         </div>
 
-        <div className="rounded-lg border bg-card p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-2xl">📈</span>
-            <h3 className="font-semibold">Performance</h3>
+        <div className="rounded-lg border bg-card p-4 flex align-middle justify-center">
+          <div className="flex align-middle gap-2 mb-2">
+            <span className="text-2xl">
+              <VscGraph />
+            </span>
+            <h3 className="font-semibold">Performance : </h3>
           </div>
-          <p className="text-2xl font-bold">98.5%</p>
+          <p className="text-2xl font-bold text-yellow-500">98.5%</p>
           <p className="text-sm text-muted-foreground">Uptime</p>
         </div>
 
-        <div className="rounded-lg border bg-card p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-2xl">��</span>
-            <h3 className="font-semibold">Costs</h3>
+        <div className="rounded-lg border bg-card p-4 flex align-middle justify-center">
+          <div className="flex align-middle gap-2 mb-2">
+            <span className="text-2xl">
+              <TbReceiptDollar />
+            </span>
+            <h3 className="font-semibold">Costs : </h3>
           </div>
           <p className="text-2xl font-bold">$1,234</p>
           <p className="text-sm text-muted-foreground">This month</p>
         </div>
 
-        <div className="rounded-lg border bg-card p-4">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-2xl">🔒</span>
-            <h3 className="font-semibold">Security</h3>
+        <div className="rounded-lg border bg-card p-4 flex align-middle justify-center">
+          <div className="flex align-middle gap-2 mb-2">
+            <span className="text-2xl">
+              <IoShieldCheckmark />
+            </span>
+            <h3 className="font-semibold">Security : </h3>
           </div>
-          <p className="text-2xl font-bold">100%</p>
+          <p className="text-2xl font-bold text-green-500">100%</p>
           <p className="text-sm text-muted-foreground">Compliance</p>
         </div>
       </div>
@@ -51,15 +66,9 @@ export function HomePage() {
       <div className="rounded-lg border bg-card p-6">
         <h2 className="text-xl font-semibold mb-4">Quick Actions</h2>
         <div className="flex gap-4 flex-wrap">
-          <Button>
-            Create Resource
-          </Button>
-          <Button variant="outline">
-            View Reports
-          </Button>
-          <Button variant="outline">
-            Manage Users
-          </Button>
+          <Button>Create Resource</Button>
+          <Button variant="outline">View Reports</Button>
+          <Button variant="outline">Manage Users</Button>
         </div>
       </div>
 
@@ -90,5 +99,5 @@ export function HomePage() {
         </div>
       </div>
     </div>
-  )
+  );
 }
