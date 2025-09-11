@@ -19,6 +19,7 @@
     "hooks": "@/hooks"
   },
   "registries": {
+    "@lina": "https://lina.sameer.sh/r/{name}.json",
     "@originui": "https://originui.com/r/{name}.json",
     "@magicui": "https://magicui.design/r/{name}.json",
     "@smoothui": "https://smoothui.dev/r/{name}.json",
