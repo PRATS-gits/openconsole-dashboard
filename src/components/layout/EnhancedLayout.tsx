@@ -39,6 +39,7 @@ import {
   SidebarFooter,
   SidebarProvider,
   SidebarTrigger,
+  SidebarInset,
 } from "@/components/ui/sidebar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -173,7 +174,7 @@ export function EnhancedLayout({ children }: EnhancedLayoutProps) {
         }
       `}</style>
       
-      <div className={`min-h-screen flex w-full ${theme === 'dark' ? 'dark' : ''}`}>
+      <div className={`min-h-screen w-full ${theme === 'dark' ? 'dark' : ''}`}>
         <Sidebar className="border-r border-border bg-card">
           {/* Sidebar Header - Matching Base44 */}
           <SidebarHeader className="border-b border-border p-6">
@@ -262,8 +263,8 @@ export function EnhancedLayout({ children }: EnhancedLayoutProps) {
           </SidebarFooter>
         </Sidebar>
 
-        {/* Main Content Area */}
-        <main className="flex-1 flex flex-col overflow-hidden">
+        {/* Main Content Area with SidebarInset for proper spacing */}
+        <SidebarInset>
           {/* Mobile Header with SidebarTrigger */}
           <header className="border-b border-border px-6 py-4 lg:hidden bg-card">
             <div className="flex items-center gap-4">
@@ -272,13 +273,13 @@ export function EnhancedLayout({ children }: EnhancedLayoutProps) {
             </div>
           </header>
 
-          {/* Professional ScrollArea for main content */}
+          {/* Professional ScrollArea for main content with smooth animations */}
           <ScrollArea className="flex-1">
-            <div className="p-6">
+            <div className="p-6 transition-all duration-300 ease-in-out">
               {children || <Outlet />}
             </div>
           </ScrollArea>
-        </main>
+        </SidebarInset>
       </div>
     </SidebarProvider>
   );

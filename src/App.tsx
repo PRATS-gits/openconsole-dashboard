@@ -2,15 +2,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { ThemeProvider } from "./components/ui/theme-provider"
 import { EnhancedLayout } from "./components/layout/EnhancedLayout"
 import { HomePage } from "./pages/HomePage"
-import { ResourcesPage } from "./pages/resources/ResourcesPage"
-
-// Placeholder components for other routes
-const MonitoringPage = () => <div className="text-center py-8"><h1 className="text-2xl font-bold">Monitoring</h1><p>Coming soon...</p></div>
-const AutomationPage = () => <div className="text-center py-8"><h1 className="text-2xl font-bold">Automation</h1><p>Coming soon...</p></div>
-const WorkflowsPage = () => <div className="text-center py-8"><h1 className="text-2xl font-bold">Workflows</h1><p>Coming soon...</p></div>
-const CostsPage = () => <div className="text-center py-8"><h1 className="text-2xl font-bold">Costs</h1><p>Coming soon...</p></div>
-const SecurityPage = () => <div className="text-center py-8"><h1 className="text-2xl font-bold">Security</h1><p>Coming soon...</p></div>
-const SettingsPage = () => <div className="text-center py-8"><h1 className="text-2xl font-bold">Settings</h1><p>Coming soon...</p></div>
+import ResourcesPage from "./pages/ResourcesPage"
+import MonitoringPage from "./pages/MonitoringPage"
+import SecurityPage from "./pages/SecurityPage"
+import CostsPage from "./pages/CostsPage"
+import AutomationPage from "./pages/AutomationPage"
+import WorkflowsPage from "./pages/WorkflowsPage"
+import SettingsPage from "./pages/SettingsPage"
 
 function App() {
   return (
@@ -21,10 +19,10 @@ function App() {
             <Route index element={<HomePage />} />
             <Route path="resources" element={<ResourcesPage />} />
             <Route path="monitoring" element={<MonitoringPage />} />
+            <Route path="security" element={<SecurityPage />} />
+            <Route path="costs" element={<CostsPage />} />
             <Route path="automation" element={<AutomationPage />} />
             <Route path="workflows" element={<WorkflowsPage />} />
-            <Route path="costs" element={<CostsPage />} />
-            <Route path="security" element={<SecurityPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Routes>
