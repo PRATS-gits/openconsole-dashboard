@@ -238,10 +238,32 @@ npx shadcn@latest add @smoothui/user-account-avatar
 - **Registry URL format**: Ensure `{name}` placeholder is included
 - **Component not found**: Check component name with search command
 
+**Registry Component Import Fix:**
+Some registry components use `motion/react` instead of `framer-motion`. Run the automated fixer:
+```bash
+./fix-motion-imports.sh
+```
+
 **Verified Working Registries:**
 - `@originui`, `@magicui`, `@smoothui`, `@aceternity`, `@cult`, `@kokonutui`, `@reui`
 
-See [SHADCN_COMPATIBILITY_RESOLUTION.md](SHADCN_COMPATIBILITY_RESOLUTION.md) for detailed resolution steps.
+### **Dependency Management**
+All dependencies are compatible with React 19 and Vite 7. For maintenance:
+
+```bash
+# Security audit (run monthly)
+npm audit
+
+# Check for updates (run monthly)  
+npm outdated
+
+# Safe minor updates
+npx npm-check-updates --target minor -u && npm install
+```
+
+**📊 Current Status**: ✅ 0 vulnerabilities, 0 outdated packages, 0 peer dependency conflicts
+
+See [DEPENDENCY_COMPATIBILITY_AUDIT.md](DEPENDENCY_COMPATIBILITY_AUDIT.md) for detailed resolution steps.
 
 ## �📞 Support & Contributing
 

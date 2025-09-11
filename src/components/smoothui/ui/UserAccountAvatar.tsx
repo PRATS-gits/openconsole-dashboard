@@ -1,7 +1,7 @@
 import { useState } from "react"
 import * as Popover from "@radix-ui/react-popover"
 import { Eye, Package, User } from "lucide-react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion } from "framer-motion"
 
 export interface UserData {
   name: string
