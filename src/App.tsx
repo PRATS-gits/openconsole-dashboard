@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-import { ThemeProvider } from "./components/ui/theme-provider"
+import { VercelThemeProvider } from "./components/ui/theme-provider"
 import AdminLayout from "./components/mvpblocks/AdminLayout"
 import { HomePage } from "./pages/HomePage"
 import ResourcesPage from "./pages/ResourcesPage"
@@ -9,10 +9,15 @@ import CostsPage from "./pages/CostsPage"
 import AutomationPage from "./pages/AutomationPage"
 import WorkflowsPage from "./pages/WorkflowsPage"
 import SettingsPage from "./pages/SettingsPage"
+import VercelThemeShowcase from "./components/ui/vercel-theme-showcase"
 
 function App() {
   return (
-    <ThemeProvider defaultTheme="dark" storageKey="openconsole-theme">
+    <VercelThemeProvider 
+      defaultTheme="dark" 
+      defaultAccent="blue"
+      storageKey="openconsole-theme"
+    >
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<AdminLayout />}>
@@ -24,10 +29,11 @@ function App() {
             <Route path="automation" element={<AutomationPage />} />
             <Route path="workflows" element={<WorkflowsPage />} />
             <Route path="settings" element={<SettingsPage />} />
+            <Route path="theme-demo" element={<VercelThemeShowcase />} />
           </Route>
         </Routes>
       </BrowserRouter>
-    </ThemeProvider>
+    </VercelThemeProvider>
   )
 }
 

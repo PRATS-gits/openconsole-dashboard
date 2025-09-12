@@ -18,7 +18,6 @@ import {
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
-  BarChart3,
   FileText,
   Activity,
   Database,
@@ -28,6 +27,8 @@ import {
   Moon,
   Sun,
   User,
+  GitBranch,
+  Palette,
 } from 'lucide-react';
 
 const menuItems = [
@@ -36,9 +37,10 @@ const menuItems = [
   { title: 'Monitoring', icon: Activity, href: '/monitoring' },
   { title: 'Security', icon: Shield, href: '/security' },
   { title: 'Automation', icon: Zap, href: '/automation' },
-  { title: 'Workflows', icon: BarChart3, href: '/workflows' },
+  { title: 'Workflows', icon: GitBranch, href: '/workflows' },
   { title: 'Costs', icon: FileText, href: '/costs' },
   { title: 'Settings', icon: Settings, href: '/settings' },
+  { title: 'Theme Demo', icon: Palette, href: '/theme-demo' },
 ];
 
 export const AdminSidebar = memo(() => {
