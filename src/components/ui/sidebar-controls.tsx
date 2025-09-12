@@ -1,114 +1,224 @@
-import React from 'react';
+/**
+ * Enhanced Sidebar Controls - Phase 4.2 Implementation
+ * Advanced sidebar interaction patterns with accessibility, touch gestures,
+ * and performance optimization
+ * 
+ * Integrates with Phase 4.2 sidebar store and responsive breakpoint system
+ */
+
+import React, { useCallback, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ChevronLeft, Keyboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useSidebarStore } from '@/stores/sidebarStore';
+import { 
+  useResponsiveBreakpoint, 
+  useSidebarKeyboard,
+  useSidebarTouchGestures,
+  useSidebarPerformance 
+} from '@/hooks/useResponsiveBreakpoint';
+import "@/styles/sidebar-animations.css";
 
 interface HamburgerButtonProps {
-  isOpen: boolean;
-  onClick: () => void;
+  isOpen?: boolean;
+  onClick?: () => void;
   className?: string;
   size?: 'sm' | 'md' | 'lg';
+  variant?: 'mobile' | 'desktop' | 'collapse';
+  showTooltip?: boolean;
 }
 
 /**
- * Professional Hamburger Button Component
- * Phase 2 - Sidebar Enhancement Implementation
+ * Enhanced Hamburger Button Component - Phase 4.2
+ * Professional sidebar toggle with multiple interaction patterns
  * 
  * Features:
- * - Animated icon transition (Menu ↔ X)
- * - Multiple size variants for responsive design
- * - Accessibility-first with proper ARIA labels
- * - Touch-friendly 44px minimum target size
- * - Hardware-accelerated animations
+ * - Animated icon transitions with performance optimization
+ * - Multiple variants for different contexts
+ * - Touch gesture support and accessibility
+ * - Keyboard navigation integration
+ * - Hardware-accelerated animations with reduced motion support
  */
-export function HamburgerButton({ 
-  isOpen, 
-  onClick, 
+export const HamburgerButton = React.memo<HamburgerButtonProps>(({ 
+  isOpen: propIsOpen, 
+  onClick: propOnClick, 
   className,
-  size = 'md' 
-}: HamburgerButtonProps) {
-  const sizeVariants = {
+  size = 'md',
+  variant = 'mobile',
+  showTooltip = false
+}) => {
+  // Phase 4.2 Store Integration
+  const {
+    isOpen: storeIsOpen,
+    isCollapsed,
+    isMobile,
+    toggleSidebar,
+    setCollapsed,
+    animationsEnabled,
+    performanceMode
+  } = useSidebarStore();
+
+  // Phase 4.2 Hook Integration
+  useResponsiveBreakpoint();
+  useSidebarKeyboard();
+  useSidebarTouchGestures();
+  useSidebarPerformance();
+
+  // Use prop values or store values
+  const isOpen = propIsOpen !== undefined ? propIsOpen : storeIsOpen;
+  const handleClick = useCallback(() => {
+    if (propOnClick) {
+      propOnClick();
+    } else if (variant === 'collapse') {
+      setCollapsed(!isCollapsed);
+    } else {
+      toggleSidebar();
+    }
+  }, [propOnClick, variant, setCollapsed, isCollapsed, toggleSidebar]);
+
+  // Memoized size and icon variants
+  const sizeVariants = useMemo(() => ({
     sm: 'h-8 w-8',
     md: 'h-10 w-10', 
     lg: 'h-11 w-11'
-  };
+  }), []);
 
-  const iconSizeVariants = {
+  const iconSizeVariants = useMemo(() => ({
     sm: 'h-4 w-4',
     md: 'h-5 w-5',
     lg: 'h-6 w-6'
-  };
+  }), []);
+
+  // Enhanced accessibility labels
+  const getAriaLabel = useCallback(() => {
+    switch (variant) {
+      case 'collapse':
+        return isCollapsed ? "Expand sidebar" : "Collapse sidebar";
+      case 'desktop':
+        return isOpen ? "Close sidebar" : "Open sidebar";
+      case 'mobile':
+      default:
+        return isOpen ? "Close navigation menu" : "Open navigation menu";
+    }
+  }, [variant, isOpen, isCollapsed]);
+
+  // Performance optimized animation classes
+  const animationClasses = useMemo(() => {
+    if (performanceMode === 'reduced-motion' || !animationsEnabled) {
+      return "";
+    }
+    return "transition-all duration-200 ease-out";
+  }, [performanceMode, animationsEnabled]);
+
+  // Icon selection based on variant
+  const iconConfig = useMemo(() => {
+    switch (variant) {
+      case 'collapse':
+        return {
+          primary: ChevronLeft,
+          secondary: ChevronLeft,
+          primaryTransform: isCollapsed ? "rotate-180" : "rotate-0",
+          secondaryTransform: ""
+        };
+      case 'desktop':
+      case 'mobile':
+      default:
+        return {
+          primary: Menu,
+          secondary: X,
+          primaryTransform: isOpen ? "rotate-180 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100",
+          secondaryTransform: isOpen ? "rotate-0 scale-100 opacity-100" : "rotate-180 scale-0 opacity-0"
+        };
+    }
+  }, [variant, isOpen, isCollapsed]);
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={onClick}
+      onClick={handleClick}
       className={cn(
         sizeVariants[size],
-        "relative transition-all duration-200 ease-out",
+        "sidebar-toggle relative sidebar-focusable",
+        animationClasses,
         "hover:bg-accent hover:text-accent-foreground",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         "active:scale-95",
+        isMobile && "touch-manipulation",
         className
       )}
-      aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-      aria-expanded={isOpen}
-      aria-controls="sidebar-navigation"
+      aria-label={getAriaLabel()}
+      aria-expanded={variant !== 'collapse' ? isOpen : undefined}
+      aria-controls={variant !== 'collapse' ? "sidebar-navigation" : undefined}
+      data-sidebar-variant={variant}
+      data-performance-mode={performanceMode}
     >
       <div className="relative flex items-center justify-center">
-        {/* Menu Icon */}
-        <Menu 
+        {/* Primary Icon */}
+        <iconConfig.primary 
           className={cn(
             iconSizeVariants[size],
-            "absolute transition-all duration-200 ease-out",
-            isOpen 
-              ? "rotate-180 scale-0 opacity-0" 
-              : "rotate-0 scale-100 opacity-100"
+            "absolute",
+            animationClasses,
+            iconConfig.primaryTransform
           )} 
         />
         
-        {/* Close Icon */}
-        <X 
-          className={cn(
-            iconSizeVariants[size],
-            "absolute transition-all duration-200 ease-out",
-            isOpen 
-              ? "rotate-0 scale-100 opacity-100" 
-              : "rotate-180 scale-0 opacity-0"
-          )} 
-        />
+        {/* Secondary Icon (for variants that need two icons) */}
+        {variant !== 'collapse' && (
+          <iconConfig.secondary 
+            className={cn(
+              iconSizeVariants[size],
+              "absolute",
+              animationClasses,
+              iconConfig.secondaryTransform
+            )} 
+          />
+        )}
       </div>
+      
+      {/* Keyboard Shortcut Indicator */}
+      {showTooltip && (
+        <div className="sr-only">
+          Keyboard shortcut: Ctrl+B
+        </div>
+      )}
     </Button>
   );
-}
+});
+
+// Display name for debugging
+HamburgerButton.displayName = 'HamburgerButton';
 
 /**
- * Mobile Header Component with Hamburger Integration
- * Responsive header that shows hamburger on mobile/tablet
+ * Enhanced Mobile Header Component - Phase 4.2
+ * Responsive header with sidebar integration and accessibility
  */
 interface MobileHeaderProps {
-  isOpen: boolean;
-  onToggle: () => void;
   title?: string;
   children?: React.ReactNode;
+  showKeyboardHints?: boolean;
 }
 
-export function MobileHeader({ 
-  isOpen, 
-  onToggle, 
+export const MobileHeader = React.memo<MobileHeaderProps>(({ 
   title = "OpenConsole",
-  children 
-}: MobileHeaderProps) {
+  children,
+  showKeyboardHints = false
+}) => {
+  const { isMobile } = useSidebarStore();
+
+  // Only render on mobile/tablet
+  if (!isMobile) return null;
+
   return (
     <header className="lg:hidden sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-14 items-center px-4">
-        {/* Hamburger Button - Left side */}
+        {/* Enhanced Hamburger Button - Left side */}
         <HamburgerButton
-          isOpen={isOpen}
-          onClick={onToggle}
+          variant="mobile"
           className="mr-3"
           size="md"
+          showTooltip={showKeyboardHints}
         />
         
         {/* App Title/Logo */}
@@ -125,91 +235,63 @@ export function MobileHeader({
             {children}
           </div>
         )}
+        
+        {/* Accessibility Indicator */}
+        {showKeyboardHints && (
+          <div className="flex items-center gap-1 text-xs text-muted-foreground ml-2">
+            <Keyboard className="w-3 h-3" />
+            <span className="hidden sm:inline">Ctrl+B</span>
+          </div>
+        )}
       </div>
     </header>
   );
-}
+});
+
+// Display name for debugging
+MobileHeader.displayName = 'MobileHeader';
 
 /**
- * Responsive Sidebar Trigger Integration
- * Replaces default SidebarTrigger with context-aware hamburger
+ * Enhanced Responsive Sidebar Trigger - Phase 4.2
+ * Context-aware sidebar control with accessibility and keyboard support
  */
 interface ResponsiveSidebarTriggerProps {
-  isOpen: boolean;
-  onToggle: () => void;
   className?: string;
+  showDesktopTrigger?: boolean;
+  variant?: 'hamburger' | 'collapse' | 'auto';
 }
 
-export function ResponsiveSidebarTrigger({ 
-  isOpen, 
-  onToggle, 
-  className 
-}: ResponsiveSidebarTriggerProps) {
+export const ResponsiveSidebarTrigger = React.memo<ResponsiveSidebarTriggerProps>(({ 
+  className,
+  showDesktopTrigger = true,
+  variant = 'auto'
+}) => {
+  const { isMobile } = useSidebarStore();
+  
+  // Auto-detect variant based on context
+  const effectiveVariant = useMemo(() => {
+    if (variant === 'auto') {
+      return isMobile ? 'mobile' : 'collapse';
+    }
+    return variant === 'hamburger' ? 'mobile' : variant;
+  }, [variant, isMobile]);
+
   return (
     <>
-      {/* Desktop: Traditional sidebar trigger (optional - can be removed for hamburger-only) */}
-      <div className="hidden lg:block">
+      {/* Desktop: Conditional sidebar trigger */}
+      {showDesktopTrigger && !isMobile && (
         <HamburgerButton
-          isOpen={isOpen}
-          onClick={onToggle}
+          variant={effectiveVariant}
           size="sm"
           className={cn("ml-2", className)}
+          showTooltip={true}
         />
-      </div>
+      )}
       
-      {/* Mobile: Integrated in MobileHeader */}
+      {/* Mobile: Integrated in MobileHeader - no additional trigger needed */}
     </>
   );
-}
+});
 
-/**
- * CSS Variables for Sidebar Animation States
- * To be used with the animation specifications
- */
-export const sidebarAnimationCSS = `
-  /* Sidebar Animation States */
-  :root {
-    --sidebar-width: 280px;
-    --sidebar-width-collapsed: 0px;
-    --sidebar-transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
-                         width 350ms cubic-bezier(0.16, 1, 0.3, 1),
-                         opacity 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Mobile Sidebar Overlay */
-  .sidebar-mobile-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: hsl(var(--background) / 0.8);
-    backdrop-filter: blur(4px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .sidebar-mobile-overlay.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  /* Content area adjustments */
-  .content-area {
-    transition: margin-left var(--sidebar-transition);
-  }
-
-  .content-area.sidebar-open {
-    margin-left: var(--sidebar-width);
-  }
-
-  .content-area.sidebar-closed {
-    margin-left: var(--sidebar-width-collapsed);
-  }
-
-  /* Responsive behavior */
-  @media (max-width: 1024px) {
-    .content-area {
-      margin-left: 0 !important;
-    }
-  }
-`;
+// Display name for debugging
+ResponsiveSidebarTrigger.displayName = 'ResponsiveSidebarTrigger';

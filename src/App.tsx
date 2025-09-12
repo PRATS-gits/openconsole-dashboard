@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { ThemeProvider } from "./components/ui/theme-provider"
-import { Layout } from "./components/layout/Layout"
+import AdminLayout from "./components/mvpblocks/AdminLayout"
 import { HomePage } from "./pages/HomePage"
 import ResourcesPage from "./pages/ResourcesPage"
 import MonitoringPage from "./pages/MonitoringPage"
@@ -15,7 +15,7 @@ function App() {
     <ThemeProvider defaultTheme="dark" storageKey="openconsole-theme">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Layout />}>
+          <Route path="/" element={<AdminLayout />}>
             <Route index element={<HomePage />} />
             <Route path="resources" element={<ResourcesPage />} />
             <Route path="monitoring" element={<MonitoringPage />} />

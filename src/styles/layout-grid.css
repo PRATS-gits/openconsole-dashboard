@@ -63,32 +63,67 @@
   --z-toast: 70;
 }
 
-/* Dynamic CSS Custom Properties */
+/* Dynamic CSS Custom Properties - Modern 2024 Breakpoint System */
 :root {
-  /* Mobile Overlay */
+  /* Modern Responsive Breakpoints (Content-First Approach) */
+  --breakpoint-xs: 320px;   /* Small mobile */
+  --breakpoint-sm: 480px;   /* Large mobile */
+  --breakpoint-md: 640px;   /* Small tablet / Large phone */
+  --breakpoint-lg: 1008px;  /* Standard desktop (Microsoft recommended) */
+  --breakpoint-xl: 1366px;  /* Wide desktop */
+  --breakpoint-2xl: 1920px; /* Ultra-wide desktop */
+  
+  /* Intelligent Sidebar Width System */
   --sidebar-width-mobile-overlay: 280px;
-  
-  /* Desktop States */
   --sidebar-width-collapsed: 60px;
-  --sidebar-width-expanded: 280px;
+  --sidebar-width-standard: 280px;
+  --sidebar-width-wide: 320px;
   
-  /* Dynamic Width (controlled by state) */
-  --sidebar-width: var(--sidebar-width-expanded);
+  /* Dynamic Width (controlled by intelligent system) */
+  --sidebar-width: var(--sidebar-width-standard);
   
-  /* Header Height */
-  --header-height: 64px;
+  /* Adaptive Header Heights */
+  --header-height-mobile: 56px;
+  --header-height-tablet: 60px;
+  --header-height-desktop: 64px;
+  --header-height: var(--header-height-desktop);
   
-  /* Content Spacing */
-  --content-padding-mobile: 16px;
-  --content-padding-tablet: 20px;
-  --content-padding-desktop: 24px;
-  --content-padding: var(--content-padding-desktop);
+  /* Content Spacing - Scales with viewport */
+  --content-padding-xs: 12px;
+  --content-padding-sm: 16px;
+  --content-padding-md: 20px;
+  --content-padding-lg: 24px;
+  --content-padding-xl: 32px;
+  --content-padding: var(--content-padding-lg);
+  
+  /* Optimal Content Width */
+  --content-max-width: 1400px;
+  --content-optimal-width: 1200px;
 }
 
-/* Mobile Layout (320px - 768px) - Overlay Pattern */
-@media (max-width: 768px) {
+/* Modern Responsive Breakpoint System (2024) */
+
+/* Small Mobile (320px - 479px) */
+@media (max-width: 479px) {
   :root {
-    --content-padding: var(--content-padding-mobile);
+    --content-padding: var(--content-padding-xs);
+    --header-height: var(--header-height-mobile);
+  }
+}
+
+/* Large Mobile (480px - 639px) */
+@media (min-width: 480px) and (max-width: 639px) {
+  :root {
+    --content-padding: var(--content-padding-sm);
+    --header-height: var(--header-height-mobile);
+  }
+}
+
+/* Tablet / Large Phone (640px - 1007px) - Overlay Pattern */
+@media (max-width: 1007px) {
+  :root {
+    --content-padding: var(--content-padding-md);
+    --header-height: var(--header-height-tablet);
   }
   
   .layout-container {
@@ -114,15 +149,14 @@
   }
 }
 
-/* Tablet Transition (481px - 768px) */
-@media (min-width: 481px) and (max-width: 768px) {
+/* Standard Desktop (1008px - 1365px) - Standard Sidebar */
+@media (min-width: 1008px) and (max-width: 1365px) {
   :root {
-    --content-padding: var(--content-padding-tablet);
+    --content-padding: var(--content-padding-lg);
+    --header-height: var(--header-height-desktop);
+    --sidebar-width: var(--sidebar-width-standard);
   }
-}
-
-/* Desktop Layout (769px+) - Push Content Pattern */
-@media (min-width: 769px) {
+  
   .layout-container {
     grid-template-columns: var(--sidebar-width) 1fr;
     grid-template-areas: 
@@ -137,10 +171,44 @@
   }
 }
 
-/* Hardware-Accelerated Grid Transitions */
+/* Wide Desktop (1366px+) - Enhanced Sidebar */
+@media (min-width: 1366px) {
+  :root {
+    --content-padding: var(--content-padding-xl);
+    --header-height: var(--header-height-desktop);
+    --sidebar-width: var(--sidebar-width-wide);
+  }
+  
+  .layout-container {
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-areas: 
+      "sidebar header"
+      "sidebar main";
+  }
+  
+  .layout-sidebar {
+    position: sticky;
+    transform: none;
+    transition: width 250ms ease-out;
+  }
+}
+
+/* Ultra-Wide Desktop (1920px+) - Optimized Layout */
+@media (min-width: 1920px) {
+  .layout-main {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+  }
+}
+
+/* Layout Stability & Performance Optimizations */
 .layout-container {
   transition: grid-template-columns 250ms ease-out;
   will-change: grid-template-columns;
+  /* Prevent layout shift during navigation */
+  min-height: 100vh;
+  position: relative;
 }
 
 .layout-sidebar {
@@ -148,23 +216,31 @@
     width 250ms ease-out,
     transform 250ms ease-out;
   will-change: width, transform;
+  /* Ensure sidebar maintains consistent positioning */
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .layout-main {
-  transition: margin-left 250ms ease-out;
-  will-change: margin-left;
+  /* Prevent content jumping during transitions */
+  transition: margin-left 250ms ease-out, max-width 250ms ease-out;
+  will-change: margin-left, max-width;
+  /* Stable content area */
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-/* Reduced Motion Support */
+/* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
   .layout-container,
   .layout-sidebar,
   .layout-main {
     transition: none;
+    will-change: auto;
   }
 }
 
-/* Mobile Sidebar Backdrop */
+/* Enhanced Mobile Backdrop */
 .layout-mobile-backdrop {
   position: fixed;
   inset: 0;
@@ -181,26 +257,41 @@
   pointer-events: auto;
 }
 
-/* Responsive Breakpoint System */
-:root {
-  --breakpoint-xs: 320px;   /* Small mobile */
-  --breakpoint-sm: 480px;   /* Large mobile */
-  --breakpoint-md: 768px;   /* Tablet */
-  --breakpoint-lg: 1024px;  /* Desktop */
-  --breakpoint-xl: 1280px;  /* Large desktop */
-  --breakpoint-2xl: 1440px; /* Extra large */
+/* Intelligent Sidebar States */
+.layout-sidebar.collapsed {
+  width: var(--sidebar-width-collapsed);
 }
 
-/* Large desktop optimization */
-@media (min-width: 1024px) {
-  :root {
-    --content-padding: var(--content-padding-desktop);
-  }
+.layout-sidebar.expanded {
+  width: var(--sidebar-width);
 }
 
-/* Extra large spacing */
-@media (min-width: 1280px) {
-  :root {
-    --content-padding: 32px;
+/* Desktop Sidebar Toggle - Always Visible */
+.sidebar-desktop-toggle {
+  position: fixed;
+  top: calc(var(--header-height) + 16px);
+  left: 16px;
+  z-index: calc(var(--z-header) + 1);
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 200ms ease-out;
+  box-shadow: 0 2px 8px hsl(var(--background) / 0.1);
+}
+
+.sidebar-desktop-toggle:hover {
+  background: hsl(var(--muted));
+  box-shadow: 0 4px 12px hsl(var(--background) / 0.15);
+}
+
+@media (max-width: 1007px) {
+  .sidebar-desktop-toggle {
+    display: none;
   }
 }

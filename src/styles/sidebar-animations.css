@@ -1,0 +1,383 @@
+/**
+ * Sidebar Animation System - Phase 4.2 Implementation
+ * Professional CSS animations with performance optimization
+ * 
+ * Based on sidebar-integration-specifications.md by UI/UX Agent
+ * Implements hardware acceleration, reduced motion support, and micro-interactions
+ */
+
+/* =====================================================
+   ANIMATION FOUNDATION
+   ===================================================== */
+
+/* Base animation properties with hardware acceleration */
+.sidebar-component,
+.sidebar-overlay,
+.sidebar-backdrop,
+.main-content {
+  will-change: transform;
+  transform: translateZ(0); /* Force hardware acceleration */
+  backface-visibility: hidden;
+}
+
+/* CSS Custom Properties for Animation Control */
+:root {
+  /* Animation Durations */
+  --sidebar-duration-fast: 150ms;
+  --sidebar-duration-standard: 250ms;
+  --sidebar-duration-slow: 350ms;
+  
+  /* Easing Functions */
+  --sidebar-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --sidebar-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --sidebar-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --sidebar-ease-sharp: cubic-bezier(0.4, 0, 0.6, 1);
+  
+  /* Animation States */
+  --sidebar-animation-duration: var(--sidebar-duration-standard);
+  --sidebar-animation-easing: var(--sidebar-ease-standard);
+}
+
+/* Performance mode overrides */
+.performance-mode-high-performance,
+.performance-mode-reduced-motion {
+  --sidebar-duration-fast: 0ms;
+  --sidebar-duration-standard: 0ms;
+  --sidebar-duration-slow: 0ms;
+}
+
+/* =====================================================
+   SIDEBAR SLIDE ANIMATIONS
+   ===================================================== */
+
+/* Desktop Sidebar Slide Animation */
+@media (min-width: 1025px) {
+  .sidebar-component {
+    transform: translateX(0);
+    transition: 
+      transform var(--sidebar-animation-duration) var(--sidebar-animation-easing),
+      width var(--sidebar-animation-duration) var(--sidebar-animation-easing);
+  }
+  
+  /* Collapsed state - slide to show only icon width */
+  .sidebar-component.collapsed {
+    transform: translateX(0);
+    width: 60px;
+  }
+  
+  /* Content push animation for desktop */
+  .main-content {
+    margin-left: var(--sidebar-width);
+    transition: margin-left var(--sidebar-animation-duration) var(--sidebar-animation-easing);
+  }
+}
+
+/* Tablet Sidebar Animation (1024px and below) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar-component {
+    transform: translateX(-100%);
+    transition: transform var(--sidebar-animation-duration) var(--sidebar-animation-easing);
+  }
+  
+  .sidebar-component.open {
+    transform: translateX(0);
+  }
+  
+  /* Content overlay pattern for tablet */
+  .main-content {
+    transition: transform var(--sidebar-animation-duration) var(--sidebar-animation-easing);
+  }
+  
+  .main-content.sidebar-open {
+    transform: translateX(calc(var(--sidebar-width) * 0.3));
+  }
+}
+
+/* Mobile Sidebar Animation (768px and below) */
+@media (max-width: 768px) {
+  .sidebar-component {
+    transform: translateX(-100%);
+    transition: transform var(--sidebar-animation-duration) var(--sidebar-animation-easing);
+  }
+  
+  .sidebar-component.open {
+    transform: translateX(0);
+  }
+  
+  /* Mobile backdrop fade animation */
+  .sidebar-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    transition: 
+      opacity var(--sidebar-animation-duration) var(--sidebar-animation-easing),
+      visibility 0ms linear var(--sidebar-animation-duration);
+  }
+  
+  .sidebar-backdrop.visible {
+    opacity: 1;
+    visibility: visible;
+    transition: 
+      opacity var(--sidebar-animation-duration) var(--sidebar-animation-easing),
+      visibility 0ms linear 0ms;
+  }
+}
+
+/* =====================================================
+   SWIPE GESTURE ANIMATIONS
+   ===================================================== */
+
+/* Smooth tracking during swipe gestures */
+.sidebar-component.swiping {
+  transition: none; /* Disable transition during gesture */
+  transform: translateX(var(--swipe-offset, -100%));
+}
+
+/* Bounce animation for invalid swipe attempts */
+.sidebar-component.swipe-bounce {
+  animation: swipe-bounce var(--sidebar-duration-fast) var(--sidebar-ease-sharp);
+}
+
+@keyframes swipe-bounce {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(-80%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* =====================================================
+   MICRO-INTERACTIONS & HOVER EFFECTS
+   ===================================================== */
+
+/* Sidebar toggle button animations */
+.sidebar-toggle {
+  transition: 
+    background-color var(--sidebar-duration-fast) var(--sidebar-ease-standard),
+    transform var(--sidebar-duration-fast) var(--sidebar-ease-standard),
+    box-shadow var(--sidebar-duration-fast) var(--sidebar-ease-standard);
+}
+
+.sidebar-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-toggle:active {
+  transform: scale(0.95);
+  transition-duration: var(--sidebar-duration-fast);
+}
+
+/* Navigation item hover animations */
+.sidebar-nav-item {
+  position: relative;
+  transition: 
+    background-color var(--sidebar-duration-fast) var(--sidebar-ease-standard),
+    color var(--sidebar-duration-fast) var(--sidebar-ease-standard);
+}
+
+.sidebar-nav-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background-color: var(--primary-color);
+  transform: scaleY(0);
+  transition: transform var(--sidebar-duration-standard) var(--sidebar-ease-standard);
+  transform-origin: bottom;
+}
+
+.sidebar-nav-item:hover::before,
+.sidebar-nav-item.active::before {
+  transform: scaleY(1);
+  transform-origin: top;
+}
+
+/* Icon rotation animations */
+.sidebar-icon {
+  transition: transform var(--sidebar-duration-standard) var(--sidebar-ease-standard);
+}
+
+.sidebar-nav-item:hover .sidebar-icon {
+  transform: scale(1.1);
+}
+
+.sidebar-collapse-icon {
+  transition: transform var(--sidebar-duration-standard) var(--sidebar-ease-standard);
+}
+
+.sidebar-component.collapsed .sidebar-collapse-icon {
+  transform: rotate(180deg);
+}
+
+/* =====================================================
+   CONTENT ANIMATIONS
+   ===================================================== */
+
+/* Text fade animations for collapsed state */
+.sidebar-text {
+  opacity: 1;
+  transition: 
+    opacity var(--sidebar-duration-fast) var(--sidebar-ease-standard),
+    transform var(--sidebar-duration-fast) var(--sidebar-ease-standard);
+}
+
+.sidebar-component.collapsed .sidebar-text {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+/* Badge and notification animations */
+.sidebar-badge {
+  transform: scale(1);
+  transition: transform var(--sidebar-duration-fast) var(--sidebar-ease-standard);
+}
+
+.sidebar-badge.pulse {
+  animation: badge-pulse 2s infinite var(--sidebar-ease-standard);
+}
+
+@keyframes badge-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* =====================================================
+   FOCUS ANIMATIONS & ACCESSIBILITY
+   ===================================================== */
+
+/* Enhanced focus indicators with animation */
+.sidebar-focusable {
+  position: relative;
+  outline: none;
+}
+
+.sidebar-focusable::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid var(--focus-color, #2563eb);
+  border-radius: 6px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: 
+    opacity var(--sidebar-duration-fast) var(--sidebar-ease-standard),
+    transform var(--sidebar-duration-fast) var(--sidebar-ease-standard);
+}
+
+.sidebar-focusable:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Keyboard navigation highlight */
+.sidebar-nav-item.keyboard-focus {
+  background-color: var(--focus-background, rgba(37, 99, 235, 0.1));
+  animation: keyboard-highlight var(--sidebar-duration-standard) var(--sidebar-ease-standard);
+}
+
+@keyframes keyboard-highlight {
+  0% { background-color: transparent; }
+  50% { background-color: var(--focus-background, rgba(37, 99, 235, 0.2)); }
+  100% { background-color: var(--focus-background, rgba(37, 99, 235, 0.1)); }
+}
+
+/* =====================================================
+   LOADING & STATE TRANSITIONS
+   ===================================================== */
+
+/* Loading skeleton animation for sidebar items */
+.sidebar-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base, #f3f4f6) 25%,
+    var(--skeleton-highlight, #e5e7eb) 50%,
+    var(--skeleton-base, #f3f4f6) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* State transition animations */
+.sidebar-state-enter {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.sidebar-state-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: 
+    opacity var(--sidebar-duration-standard) var(--sidebar-ease-decelerate),
+    transform var(--sidebar-duration-standard) var(--sidebar-ease-decelerate);
+}
+
+.sidebar-state-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sidebar-state-exit-active {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: 
+    opacity var(--sidebar-duration-fast) var(--sidebar-ease-accelerate),
+    transform var(--sidebar-duration-fast) var(--sidebar-ease-accelerate);
+}
+
+/* =====================================================
+   RESPONSIVE ANIMATION ADJUSTMENTS
+   ===================================================== */
+
+/* Reduce animations on smaller screens for performance */
+@media (max-width: 480px) {
+  :root {
+    --sidebar-duration-standard: 200ms;
+    --sidebar-duration-slow: 250ms;
+  }
+}
+
+/* High refresh rate display optimizations */
+@media (min-resolution: 120dpi) {
+  :root {
+    --sidebar-duration-fast: 120ms;
+    --sidebar-duration-standard: 200ms;
+  }
+}
+
+/* Prefers reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .sidebar-skeleton {
+    animation: none;
+    background: var(--skeleton-base, #f3f4f6);
+  }
+}
+
+/* =====================================================
+   DARK MODE ANIMATION ADJUSTMENTS
+   ===================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --skeleton-base: #374151;
+    --skeleton-highlight: #4b5563;
+    --focus-background: rgba(59, 130, 246, 0.1);
+  }
+}
