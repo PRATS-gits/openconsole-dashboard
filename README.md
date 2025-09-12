@@ -1,41 +1,43 @@
 # OpenConsole Dashboard
 
-A comprehensive multi-cloud management platform built with modern web technologies. OpenConsole provides a unified interface for managing AWS, Google Cloud Platform, and Microsoft Azure resources through a single, intuitive dashboard with **complete implementation** of all core features.
+A comprehensive multi-cloud management platform built with modern web technologies. OpenConsole provides a unified interface for managing AWS, Google Cloud Platform, and Microsoft Azure resources through a single, intuitive dashboard with **complete implementation** of all core features and **professional UI/UX enhancements**.
 
-**Current Status:** ✅ **Production-Ready - Full Implementation Complete**  
-**Version:** v2.1.0 - Enhanced Pages & Features  
-**Architecture:** Vite 7.1.2 + React 19.1.1 + TypeScript 5.8.3 🚀
+**Current Status:** 🟡 **Professional Enhancement - Phase 3 Complete**  
+**Version:** v2.2.0 - Professional UI/UX Enhancement  
+**Architecture:** Vite 7.1.5 + React 19.1.1 + TypeScript 5.9.2 + Zustand 🚀
 
-## 🌟 Key Features
+## 🌟 Enhanced Key Features
 
-- 🌐 **Multi-Cloud Management** - Unified control across AWS, GCP, and Azure
+- 🌐 **Multi-Cloud Management** - Unified control across AWS, GCP, and Azure with persistent provider selection
 - 📊 **Real-Time Monitoring** - Live metrics, alerts, and performance analytics  
 - 🔄 **Workflow Automation** - CI/CD pipeline management with infinite canvas
 - 🛡️ **Security Center** - Compliance tracking and vulnerability monitoring
 - 💰 **Cost Optimization** - Spending analysis and savings recommendations
 - ⚙️ **Infrastructure as Code** - Terraform, CloudFormation, and ARM support
-- 🎨 **Professional UI** - Enterprise-grade design with sophisticated animations
+- 🎨 **Professional UI** - Vercel-inspired design with sophisticated animations and responsive layout
 - 👥 **Admin Management** - Complete RBAC system with enterprise security features
 - 🤖 **Automation Center** - ML-powered scaling and intelligent resource optimization
 - ⚙️ **Settings Management** - Comprehensive user profiles and cloud provider configuration
+- 🎛️ **Professional Sidebar** - Hamburger toggle controls with smooth slide animations
+- 💾 **Persistent State** - Cloud provider selection persists across browser sessions
 
 ## 🚀 Tech Stack (Production Versions)
 
 ### Core Framework
-- **[Vite 7.1.2](https://vitejs.dev/)** - Lightning-fast build tool with native ESM HMR
+- **[Vite 7.1.5](https://vitejs.dev/)** - Lightning-fast build tool with native ESM HMR
 - **[React 19.1.1](https://reactjs.org/)** - Latest React with Concurrent Features
-- **[TypeScript 5.8.3](https://www.typescriptlang.org/)** - Strict type safety with latest compiler
+- **[TypeScript 5.9.2](https://www.typescriptlang.org/)** - Strict type safety with latest compiler
 - **[React Router 7.8.2](https://reactrouter.com/)** - Modern SPA routing with nested layouts
 
 ### Styling & UI Components
 - **[Tailwind CSS 4.1.13](https://tailwindcss.com/)** - Native CSS with Vite integration
-- **[Shadcn/UI](https://ui.shadcn.com/)** - Modern component system with 9 registries
+- **[Shadcn/UI](https://ui.shadcn.com/)** - Modern component system with 8 registries
 - **[Radix UI](https://www.radix-ui.com/)** - Accessible component primitives
-- **[Lucide React 0.543.0](https://lucide.dev/)** - Beautiful, customizable icons
+- **[Lucide React 0.544.0](https://lucide.dev/)** - Beautiful, customizable icons
 - **[Framer Motion 12.23.12](https://www.framer.com/motion/)** - Production-ready animations
 
 ### State Management & Data
-- **[Jotai 2.14.0](https://jotai.org/)** - Atomic state management
+- **[Zustand 5.0.8](https://zustand-demo.pmnd.rs/)** - Lightweight state management with persistence
 - **[React Hook Form 7.62.0](https://react-hook-form.com/)** - Performant form management
 - **[TanStack Table 8.21.3](https://tanstack.com/table)** - Headless table components
 - **[React Flow 12.8.4](https://reactflow.dev/)** - Interactive node-based diagrams
@@ -46,30 +48,33 @@ A comprehensive multi-cloud management platform built with modern web technologi
 - **[React Chart.js 5.3.0](https://react-chartjs-2.js.org/)** - React wrapper for Chart.js
 
 ### Developer Experience
-- **[ESLint 9.33.0](https://eslint.org/)** - Code quality and consistency
-- **[TypeScript ESLint 8.39.1](https://typescript-eslint.io/)** - TypeScript-specific linting
+- **[ESLint 9.35.0](https://eslint.org/)** - Code quality and consistency
+- **[TypeScript ESLint 8.43.0](https://typescript-eslint.io/)** - TypeScript-specific linting
 - **[@uidotdev/usehooks 2.4.1](https://usehooks.com/)** - Collection of useful React hooks
 
 ## 🏗️ Project Architecture
 
 ```
-📁 openconsole-dashboard/
+📁 openconsole-dashboard/ (v2.2.0 - Professional Enhancement)
 ├── 📋 Configuration
 │   ├── vite.config.ts           # Vite configuration with optimizations
-│   ├── tailwind.config.mjs      # Tailwind CSS 4.0 configuration
+│   ├── tailwind.config.mjs      # Tailwind CSS 4.1.13 configuration
 │   ├── tsconfig.json           # TypeScript project references
 │   ├── tsconfig.app.json       # App-specific TypeScript config
 │   ├── tsconfig.node.json      # Node.js TypeScript config
-│   ├── components.json         # Shadcn/UI configuration with 9 registries
-│   └── package.json            # Dependencies and scripts
+│   ├── components.json         # Shadcn/UI configuration with 8 registries
+│   └── package.json            # Dependencies and scripts (Zustand added)
 │
-├── 🎨 Source Code (src/)
+├── 🎨 Source Code (src/) - Enhanced Professional Architecture
 │   ├── components/
-│   │   ├── ui/                 # Shadcn/UI components (Button, ThemeProvider)
-│   │   ├── layout/             # Layout components (Header, Sidebar, MainLayout)
+│   │   ├── ui/                 # Shadcn/UI components (Enhanced)
+│   │   ├── layout/             # Enhanced layout components with responsive design
+│   │   │   ├── Layout.tsx      # Main responsive layout with dynamic spacing
+│   │   │   ├── Header.tsx      # Professional header with hamburger button
+│   │   │   └── SidebarComponent.tsx # Enhanced sidebar with toggle functionality
 │   │   └── features/           # Feature-specific components
-│   ├── pages/                  # Route components
-│   │   ├── HomePage.tsx        # Enhanced dashboard homepage
+│   ├── pages/                  # Route components (Enhanced)
+│   │   ├── HomePage.tsx        # Enhanced dashboard with provider-aware content
 │   │   ├── ResourcesPage.tsx   # Advanced multi-cloud resource management (637 lines)
 │   │   ├── MonitoringPage.tsx  # Real-time infrastructure monitoring (620 lines)
 │   │   ├── SecurityPage.tsx    # Comprehensive security dashboard (710 lines)
@@ -77,25 +82,31 @@ A comprehensive multi-cloud management platform built with modern web technologi
 │   │   ├── AutomationPage.tsx  # ML-powered workflow automation (500+ lines)
 │   │   ├── WorkflowsPage.tsx   # Visual workflow builder & management (700+ lines)
 │   │   └── SettingsPage.tsx    # Application & user configuration (800+ lines)
-│   ├── hooks/                  # Custom React hooks
+│   ├── stores/                 # Zustand state management (NEW)
+│   │   └── cloudProviderStore.ts # Cloud provider state with persistence
+│   ├── types/                  # TypeScript type definitions (Enhanced)
+│   │   └── cloudProvider.ts    # Cloud provider type definitions
+│   ├── hooks/                  # Custom React hooks (Enhanced)
+│   │   └── useCloudProvider.ts # Cloud provider selection hook
 │   ├── lib/                    # Utility libraries
 │   ├── utils/                  # Helper functions (cn.ts, etc.)
-│   ├── types/                  # TypeScript type definitions
-│   ├── stores/                 # Jotai state stores
 │   ├── services/               # API services and external integrations
 │   ├── constants/              # Application constants
 │   ├── data/                   # Mock data and static assets
 │   └── styles/                 # Global CSS and theme variables
 │
-├── 📚 Reference Implementation
-│   └── base44/                 # Original Astro components for reference
-│       ├── components/         # Advanced React components
-│       ├── pages/              # Page implementations
-│       └── entities/           # Data models
+├── 📚 Reference Implementation & Research
+│   ├── base44/                 # Original Astro components for reference
+│   └── docs/research/          # Phase 1-3 research documentation
+│       ├── vercel-design-principles.md      # Vercel design system research
+│       ├── component-preservation-analysis.md # Component architecture analysis
+│       ├── animation-specifications.md      # Animation patterns research
+│       └── state-migration-plan.md         # Zustand migration strategy
 │
 ├── 📖 Documentation
 │   ├── docs/
 │   │   ├── plans/              # Project planning documents
+│   │   │   └── frontend/FRONTEND_PLAN.md # Phase 1-3 Complete
 │   │   └── misc/               # Migration and archive docs
 │   ├── reports/                # Project completion reports
 │   ├── designs/                # Figma design files
@@ -108,7 +119,7 @@ A comprehensive multi-cloud management platform built with modern web technologi
 │   └── prompts/                # AI development prompts
 │
 └── 📋 Project Management
-    ├── PROJECT_OVERVIEW.md     # Comprehensive project status
+    ├── PROJECT_OVERVIEW.md     # Comprehensive project status (Updated)
     ├── MIGRATION_COMPLETE.md   # Migration completion report
     └── CONTRIBUTING.md         # Contribution guidelines
 ```
@@ -136,18 +147,31 @@ npm run preview
 npm run lint
 ```
 
-**🌍 Development Server:** [http://localhost:3000](http://localhost:3000)  
-**📦 Build Output:** `dist/` directory with optimized assets
+## 🚀 Professional Enhancement Features (Phase 1-3 Complete)
+
+### **� Enhanced UI/UX**
+- **Professional Sidebar** - Hamburger toggle controls with smooth slide animations
+- **Responsive Layout** - Dynamic spacing and content area adjustments
+- **Vercel-Inspired Design** - Professional design system following Vercel principles
+- **Enhanced State Management** - Migrated from Jotai to Zustand with localStorage persistence
+- **Cloud Provider Selection** - Persistent provider switching with professional UI
+
+### **⚡ Technical Improvements**
+- **State Management Migration** - Zustand 5.0.8 with persistence middleware
+- **Enhanced TypeScript** - Updated to 5.9.2 with strict type safety
+- **Modern Build System** - Vite 7.1.5 with optimized configurations
+- **Professional Animations** - Smooth transitions and micro-interactions
+- **Component Architecture** - Enhanced layout system with proper animation support
 
 ## 🏗️ Implemented Pages & Features
 
-### **📊 Dashboard (HomePage.tsx)**
-**Executive-level overview with comprehensive KPIs**
-- Multi-cloud provider status and utilization metrics
+### **📊 Dashboard (HomePage.tsx) - Enhanced**
+**Executive-level overview with provider-aware content**
+- Multi-cloud provider status with persistent selection
 - Real-time resource counts and health indicators  
-- Cost trending and budget tracking
+- Cost trending and budget tracking with provider filtering
 - Recent activity feed and quick actions
-- Interactive charts and performance indicators
+- Interactive charts with provider-specific data
 
 ### **🌐 Resources (ResourcesPage.tsx) - 637 Lines**
 **Advanced multi-cloud resource management interface**
@@ -218,24 +242,16 @@ This project follows a **standardized contributor framework** with domain-specif
 
 ### **🎯 Planning & Documentation**
 - **[PLAN_RULE.md](docs/plans/PLAN_RULE.md)** - Global standards and guidelines for all contributors
-- **[PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)** - Comprehensive project analysis and status
+- **[PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)** - Comprehensive project analysis and status (Updated)
+- **[FRONTEND_PLAN.md](docs/plans/frontend/FRONTEND_PLAN.md)** - Phase 1-3 Complete, Phase 4 Ready
 
-### **🎯 Domain-Specific Plans**
-- **[DESIGN_PLAN.md](docs/plans/DESIGN_PLAN.md)** - Design system and component library development
-- **[FRONTEND_PLAN.md](docs/plans/FRONTEND_PLAN.md)** - Frontend development and optimization tracking
-- **[UIUX_PLAN.md](docs/plans/UIUX_PLAN.md)** - User experience and interface implementation
-- **[MIGRATION_PLAN.md](docs/plans/MIGRATION_PLAN.md)** - Migration strategy and execution
-
-### **🔄 Git Workflow**
-- **[GitHub Workflows](.github/)** - Automated CI/CD and code quality checks
-- **[Reports Structure](reports/)** - Standardized reporting for all development phases
-
-### **🎨 Design System**
-All domains follow established design standards with:
-- **Modern Component Architecture** - Shadcn/UI with 9 registry integrations
-- **Responsive Design** - Mobile-first approach with Tailwind CSS
-- **Accessibility** - WCAG 2.1 compliance with Radix UI primitives
-- **Dark/Light Themes** - System-aware theme switching
+### **🔄 Current Development Status**
+- **✅ Phase 1:** Vercel Design Research & Architecture Analysis - COMPLETE
+- **✅ Phase 2:** Layout Foundation & Sidebar Enhancement - COMPLETE  
+- **✅ Phase 3:** State Management Migration & Cloud Provider Selection - COMPLETE
+- **🔄 Phase 4:** Professional Theming & Visual Consistency - READY TO START
+- **⏳ Phase 5:** Advanced Animations & Transitions - PLANNED
+- **⏳ Phase 6:** Dynamic Resource Display & Page Enhancement - PLANNED
 
 ## 🚀 Development Features
 

@@ -231,7 +231,7 @@
 - **Dependencies:** Phase 3 completion
 
 #### **Objectives:**
-- [ ] Implement Vercel-inspired color system and typography
+- [ ] Implement Vercel-inspired color system and typography (Vercel Geist)
 - [ ] Fix component visibility issues in dark/light modes
 - [ ] Enhance theme switching performance and consistency
 - [ ] Apply strategic color coordination across all components
