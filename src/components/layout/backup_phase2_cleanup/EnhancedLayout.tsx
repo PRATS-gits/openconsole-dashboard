@@ -12,6 +12,8 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 import { useTheme } from "@/components/ui/theme-provider";
+import { useSidebarState } from "@/hooks/useSidebarState";
+import { HamburgerButton } from "@/components/ui/sidebar-controls";
 import {
   LayoutDashboard,
   Server,
@@ -38,8 +40,6 @@ import {
   SidebarHeader,
   SidebarFooter,
   SidebarProvider,
-  SidebarTrigger,
-  SidebarInset,
 } from "@/components/ui/sidebar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -69,6 +69,9 @@ export function EnhancedLayout({ children }: EnhancedLayoutProps) {
   const { theme, setTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
+  
+  // Integrate sidebar state management from Phase 2
+  const { isOpen, isMobile, toggle } = useSidebarState();
 
   // Load user data (simulated for now)
   useEffect(() => {
@@ -154,8 +157,8 @@ export function EnhancedLayout({ children }: EnhancedLayoutProps) {
   };
 
   return (
-    <SidebarProvider>
-      {/* Dynamic CSS Variables - Base44 Style */}
+    <SidebarProvider open={isOpen} onOpenChange={toggle}>
+      {/* Dynamic CSS Variables - Base44 Style + Phase 2 Sidebar Animations */}
       <style>{`
         :root {
           --background: ${theme === 'dark' ? '222.2 84% 4.9%' : '0 0% 100%'};
@@ -167,15 +170,42 @@ export function EnhancedLayout({ children }: EnhancedLayoutProps) {
           --muted: ${theme === 'dark' ? '217.2 32.6% 17.5%' : '210 40% 96%'};
           --muted-foreground: ${theme === 'dark' ? '215 20.2% 65.1%' : '215.4 16.3% 46.9%'};
           --border: ${theme === 'dark' ? '217.2 32.6% 17.5%' : '214.3 31.8% 91.4%'};
+          
+          /* Phase 2: Professional sidebar variables */
+          --sidebar-width: 280px;
+          --sidebar-width-mobile: 0px;
         }
+        
         body {
           background-color: ${theme === 'dark' ? 'hsl(222.2, 84%, 4.9%)' : 'hsl(0, 0%, 98%)'};
           color: ${theme === 'dark' ? 'hsl(210, 40%, 98%)' : 'hsl(222.2, 84%, 4.9%)'};
         }
+        
+        /* Professional sidebar transitions */
+        .sidebar-transition {
+          transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Content area with proper margin handling */
+        .main-content {
+          margin-left: ${isOpen && !isMobile ? 'var(--sidebar-width)' : '0'};
+          transition: margin-left 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @media (max-width: 1024px) {
+          .main-content {
+            margin-left: 0 !important;
+          }
+        }
       `}</style>
       
       <div className={`min-h-screen w-full ${theme === 'dark' ? 'dark' : ''}`}>
-        <Sidebar className="border-r border-border bg-card">
+        {/* Professional Sidebar - Fixed position for clean separation */}
+        <Sidebar 
+          variant="sidebar" 
+          collapsible={isMobile ? "offcanvas" : "icon"}
+          className="fixed inset-y-0 z-50 w-72 border-r border-border bg-card sidebar-transition"
+        >
           {/* Sidebar Header - Matching Base44 */}
           <SidebarHeader className="border-b border-border p-6">
             <div className="flex items-center gap-3">
@@ -263,23 +293,102 @@ export function EnhancedLayout({ children }: EnhancedLayoutProps) {
           </SidebarFooter>
         </Sidebar>
 
-        {/* Main Content Area with SidebarInset for proper spacing */}
-        <SidebarInset>
-          {/* Mobile Header with SidebarTrigger */}
-          <header className="border-b border-border px-6 py-4 lg:hidden bg-card">
-            <div className="flex items-center gap-4">
-              <SidebarTrigger className="p-2 rounded-lg transition-colors duration-200 hover:bg-muted" />
-              <h1 className="text-xl font-semibold text-foreground">OpenConsole</h1>
+        {/* Main Content Area - Professional Layout */}
+        <div className="main-content min-h-screen">
+          {/* Professional Top Navbar */}
+          <header className="sticky top-0 z-40 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
+            <div className="flex h-16 items-center px-6">
+              {/* Left section: Hamburger + Title */}
+              <div className="flex items-center gap-4">
+                <HamburgerButton 
+                  isOpen={isOpen}
+                  onClick={toggle}
+                  size="md"
+                  className="flex-shrink-0"
+                />
+                
+                {/* Professional branding */}
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-gradient-to-br from-blue-500 via-purple-600 to-indigo-700 rounded-lg flex items-center justify-center shadow-sm">
+                    <LayoutDashboard className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="hidden sm:block">
+                    <h1 className="text-lg font-semibold text-foreground">OpenConsole</h1>
+                    <p className="text-xs text-muted-foreground hidden md:block">Multi-Cloud Management</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Center section: Breadcrumb/Page title (if needed) */}
+              <div className="flex-1 flex justify-center">
+                {/* This can be used for breadcrumbs or current page title */}
+              </div>
+
+              {/* Right section: User controls */}
+              <div className="flex items-center gap-2">
+                {/* Theme toggle */}
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+                  className="w-9 h-9"
+                >
+                  {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+                </Button>
+
+                {/* User menu */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="flex items-center gap-2 px-3 py-2 h-9">
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center bg-muted">
+                        <UserIcon className="w-3 h-3 text-muted-foreground" />
+                      </div>
+                      <span className="hidden md:block text-sm font-medium">
+                        {user?.full_name || 'User'}
+                      </span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <div className="px-2 py-1.5">
+                      <p className="text-sm font-medium">{user?.full_name || 'User'}</p>
+                      <p className="text-xs text-muted-foreground">{user?.email}</p>
+                      {user?.role && (
+                        <Badge className={`text-xs mt-1 ${getRoleBadgeColor(user.role)}`}>
+                          {user.role}
+                        </Badge>
+                      )}
+                    </div>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>
+                      <Settings className="w-4 h-4 mr-2" />
+                      Settings
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={handleLogout}>
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Sign Out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
             </div>
           </header>
 
-          {/* Professional ScrollArea for main content with smooth animations */}
-          <ScrollArea className="flex-1">
-            <div className="p-6 transition-all duration-300 ease-in-out">
+          {/* Main content with proper scrolling */}
+          <main className="flex-1">
+            <div className="container mx-auto p-6">
               {children || <Outlet />}
             </div>
-          </ScrollArea>
-        </SidebarInset>
+          </main>
+        </div>
+
+        {/* Mobile overlay for sidebar */}
+        {isMobile && isOpen && (
+          <div 
+            className="fixed inset-0 z-40 bg-black/50 lg:hidden" 
+            onClick={toggle}
+          />
+        )}
       </div>
     </SidebarProvider>
   );
