@@ -130,6 +130,7 @@ export function Layout({ children }: LayoutProps) {
             isOpen={isOpen}
             onToggle={toggle}
             onLogout={handleLogout}
+            resourceCounts={{ aws: 23, gcp: 15, azure: 9 }} // Mock resource counts - Phase 3: Connect to real data
           />
         </div>
 

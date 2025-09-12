@@ -6,7 +6,9 @@
  * replacing the basic implementation with comprehensive cloud management features
  */
 
-import { useState } from 'react';
+// Phase 3: Import new cloud provider hook
+import { useCloudProvider } from '@/hooks/useCloudProvider';
+import type { CloudProvider } from '@/types/cloudProvider';
 
 // Import our Phase 2 dashboard components
 import { OverviewCards } from '@/components/dashboard/OverviewCards';
@@ -82,12 +84,13 @@ const mockResources = [
   }
 ];
 
-export function HomePage() {
-  // State management for provider switching
-  const [activeProvider, setActiveProvider] = useState<string>('aws');
+export const HomePage = () => {
+  // Phase 3: Migration from useState to Zustand store
+  // Backward compatible migration - same interface as useState
+  const [activeProvider, setActiveProvider] = useCloudProvider();
 
-  // Handle provider change
-  const handleProviderChange = (provider: string) => {
+  // Handle provider change - Phase 3: Updated for CloudProvider type
+  const handleProviderChange = (provider: CloudProvider) => {
     setActiveProvider(provider);
   };
 

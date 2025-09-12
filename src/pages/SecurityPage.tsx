@@ -43,6 +43,11 @@ import {
   Area,
   AreaChart
 } from 'recharts';
+import { useCloudProviderStore } from "@/stores/cloudProviderStore";
+import { 
+  getLocalProviderFilterOptions,
+  getFilterSummary 
+} from "@/utils/providerFiltering";
 import {
   Shield,
   ShieldAlert,
@@ -236,12 +241,18 @@ const generateSecurityTrendData = () => {
 };
 
 export default function SecurityPage() {
+  // Global provider state
+  const globalProvider = useCloudProviderStore(state => state.provider);
+  
   const [securityTrendData] = useState(generateSecurityTrendData());
-  const [selectedProvider, setSelectedProvider] = useState("all");
+  const [providerFilter, setProviderFilter] = useState("all");
   const [selectedSeverity, setSelectedSeverity] = useState("all");
 
   const filteredVulnerabilities = vulnerabilities.filter(vuln => {
-    if (selectedProvider !== "all" && vuln.provider !== selectedProvider) return false;
+    // First filter by global provider
+    if (vuln.provider !== globalProvider) return false;
+    // Then apply local provider filter within global scope
+    if (providerFilter !== "all" && vuln.provider !== providerFilter) return false;
     if (selectedSeverity !== "all" && vuln.severity !== selectedSeverity) return false;
     return true;
   });
@@ -452,17 +463,23 @@ export default function SecurityPage() {
               <CardTitle className="flex items-center justify-between">
                 <span>Vulnerability Management</span>
                 <div className="flex gap-2">
-                  <Select value={selectedProvider} onValueChange={setSelectedProvider}>
-                    <SelectTrigger className="w-[150px]">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Providers</SelectItem>
-                      <SelectItem value="aws">AWS</SelectItem>
-                      <SelectItem value="gcp">Google Cloud</SelectItem>
-                      <SelectItem value="azure">Azure</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div className="flex flex-col gap-1">
+                    <div className="text-xs text-muted-foreground">
+                      {getFilterSummary(globalProvider, providerFilter)}
+                    </div>
+                    <Select value={providerFilter} onValueChange={setProviderFilter}>
+                      <SelectTrigger className="w-[150px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {getLocalProviderFilterOptions(globalProvider).map(option => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
                   <Select value={selectedSeverity} onValueChange={setSelectedSeverity}>
                     <SelectTrigger className="w-[150px]">
                       <SelectValue />

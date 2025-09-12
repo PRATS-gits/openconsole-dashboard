@@ -36,6 +36,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useCloudProviderStore } from "@/stores/cloudProviderStore";
+import { 
+  getLocalProviderFilterOptions,
+  getFilterSummary 
+} from "@/utils/providerFiltering";
 import { 
   Play, 
   Pause, 
@@ -252,12 +257,15 @@ const categoryData = [
 ];
 
 export default function AutomationPage() {
+  // Global provider state
+  const globalProvider = useCloudProviderStore(state => state.provider);
+  
   const [workflows] = useState<AutomationWorkflow[]>(mockWorkflows);
   const [filteredWorkflows, setFilteredWorkflows] = useState<AutomationWorkflow[]>(mockWorkflows);
   const [metrics] = useState<AutomationMetrics>(mockMetrics);
   const [executionHistory] = useState<ExecutionHistory[]>(mockExecutionHistory);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [selectedProvider, setSelectedProvider] = useState<string>("all");
+  const [providerFilter, setProviderFilter] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -265,12 +273,15 @@ export default function AutomationPage() {
   useEffect(() => {
     let filtered = workflows;
 
+    // First filter by global provider
+    filtered = filtered.filter(wf => wf.provider === globalProvider);
+
     if (selectedCategory !== "all") {
       filtered = filtered.filter(wf => wf.category === selectedCategory);
     }
 
-    if (selectedProvider !== "all") {
-      filtered = filtered.filter(wf => wf.provider === selectedProvider);
+    if (providerFilter !== "all") {
+      filtered = filtered.filter(wf => wf.provider === providerFilter);
     }
 
     if (selectedStatus !== "all") {
@@ -286,7 +297,7 @@ export default function AutomationPage() {
     }
 
     setFilteredWorkflows(filtered);
-  }, [workflows, selectedCategory, selectedProvider, selectedStatus, searchTerm]);
+  }, [workflows, selectedCategory, providerFilter, selectedStatus, searchTerm, globalProvider]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -454,18 +465,23 @@ export default function AutomationPage() {
                 </div>
                 <div className="min-w-[150px]">
                   <Label>Provider</Label>
-                  <Select value={selectedProvider} onValueChange={setSelectedProvider}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Providers</SelectItem>
-                      <SelectItem value="aws">AWS</SelectItem>
-                      <SelectItem value="gcp">Google Cloud</SelectItem>
-                      <SelectItem value="azure">Azure</SelectItem>
-                      <SelectItem value="multi-cloud">Multi-Cloud</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <div className="space-y-1">
+                    <div className="text-xs text-muted-foreground">
+                      {getFilterSummary(globalProvider, providerFilter)}
+                    </div>
+                    <Select value={providerFilter} onValueChange={setProviderFilter}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {getLocalProviderFilterOptions(globalProvider).map(option => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
                 <div className="min-w-[150px]">
                   <Label>Status</Label>

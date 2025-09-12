@@ -22,6 +22,10 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+
+// Phase 3: Global + Local Hybrid - Import global provider state and filtering utilities
+import { useCloudProviderStore } from '@/stores/cloudProviderStore';
+import { filterByProviderHierarchy, getLocalProviderFilterOptions, getFilterSummary } from '@/utils/providerFiltering';
 import {
   Table,
   TableBody,
@@ -196,20 +200,28 @@ const providerColors = {
 };
 
 export default function ResourcesPage() {
+  // Phase 3: Global + Local Hybrid - Get global provider state
+  const globalProvider = useCloudProviderStore((state) => state.provider);
+  
   const [resources] = useState<EnhancedResource[]>(mockResources);
   const [filteredResources, setFilteredResources] = useState<EnhancedResource[]>(mockResources);
   const [selectedResources, setSelectedResources] = useState<string[]>([]);
   
-  // Filter states
+  // Filter states - providerFilter now works within global provider scope
   const [searchTerm, setSearchTerm] = useState("");
-  const [providerFilter, setProviderFilter] = useState<string>("all");
+  const [providerFilter, setProviderFilter] = useState<string>("all"); // "all" = all within global provider
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [healthFilter, setHealthFilter] = useState<string>("all");
   
-  // Apply filters whenever filter state changes
+  // Apply filters whenever filter state changes - Phase 3: Global + Local Hybrid
   useEffect(() => {
     let filtered = [...resources];
+    
+    // Step 1: Apply global provider filter (PRIMARY - from navbar)
+    filtered = filterByProviderHierarchy(filtered, globalProvider, providerFilter);
+    
+    // Step 2: Apply remaining filters within global provider scope (SECONDARY)
     
     // Search filter
     if (searchTerm) {
@@ -218,11 +230,6 @@ export default function ResourcesPage() {
         resource.region.toLowerCase().includes(searchTerm.toLowerCase()) ||
         resource.instance_type?.toLowerCase().includes(searchTerm.toLowerCase())
       );
-    }
-    
-    // Provider filter
-    if (providerFilter !== "all") {
-      filtered = filtered.filter(resource => resource.provider === providerFilter);
     }
     
     // Type filter
@@ -241,7 +248,7 @@ export default function ResourcesPage() {
     }
     
     setFilteredResources(filtered);
-  }, [resources, searchTerm, providerFilter, typeFilter, statusFilter, healthFilter]);
+  }, [resources, globalProvider, searchTerm, providerFilter, typeFilter, statusFilter, healthFilter]);
 
   const handleSelectResource = useCallback((resourceId: string, selected: boolean) => {
     setSelectedResources(prev => 
@@ -365,6 +372,11 @@ export default function ResourcesPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          {/* Filter Summary */}
+          <div className="text-sm text-muted-foreground">
+            {getFilterSummary(globalProvider, providerFilter)}
+          </div>
+          
           {/* Filter Controls */}
           <div className="flex flex-wrap gap-4">
             <div className="flex-1 min-w-[200px]">
@@ -384,10 +396,11 @@ export default function ResourcesPage() {
                 <SelectValue placeholder="Provider" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Providers</SelectItem>
-                <SelectItem value="aws">AWS</SelectItem>
-                <SelectItem value="gcp">Google Cloud</SelectItem>
-                <SelectItem value="azure">Azure</SelectItem>
+                {getLocalProviderFilterOptions(globalProvider).map(option => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
             

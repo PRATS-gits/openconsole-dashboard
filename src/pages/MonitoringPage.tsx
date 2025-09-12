@@ -1,13 +1,5 @@
 /**
- * Monitoriimport { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
-} from "@/components/ui/select";Enhanced Monitoring Dashboard
+ * Enhanced Monitoring Dashboard
  * Real-time monitoring and analytics with integrated Phase 4 components
  * 
  * @description Professional monitoring interface featuring:
@@ -30,6 +22,11 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+import { useCloudProviderStore } from "@/stores/cloudProviderStore";
+import { 
+  getLocalProviderFilterOptions,
+  getFilterSummary 
+} from "@/utils/providerFiltering";
 import {
   LineChart,
   Line,
@@ -207,12 +204,25 @@ const alertTypeColors = {
 };
 
 export default function MonitoringPage() {
+  // Global provider state
+  const globalProvider = useCloudProviderStore(state => state.provider);
+  
   const [metricData, setMetricData] = useState<MetricData[]>(generateMetricData());
   const [resourceMetrics, setResourceMetrics] = useState<ResourceMetrics[]>(mockResourceMetrics);
   const [alerts] = useState<Alert[]>(mockAlerts);
-  const [selectedProvider, setSelectedProvider] = useState<string>("all");
+  const [providerFilter, setProviderFilter] = useState<string>("all");
   const [selectedTimeRange, setSelectedTimeRange] = useState<string>("24h");
   const [isRealTime, setIsRealTime] = useState(true);
+
+  // Filter data based on global provider and local filters
+  const filteredResourceMetrics = resourceMetrics.filter(resource => {
+    // First filter by global provider
+    if (resource.provider !== globalProvider) return false;
+    
+    // Then apply local provider filter within global scope
+    if (providerFilter === "all") return true;
+    return resource.provider === providerFilter;
+  });
 
   // Real-time data updates
   useEffect(() => {
@@ -254,9 +264,7 @@ export default function MonitoringPage() {
     ];
   };
 
-  const filteredResources = selectedProvider === "all" 
-    ? resourceMetrics 
-    : resourceMetrics.filter(r => r.provider === selectedProvider);
+  const filteredResources = filteredResourceMetrics;
 
   const healthData = getResourcesByHealth();
   const activeAlerts = getActiveAlerts();
@@ -463,17 +471,23 @@ export default function MonitoringPage() {
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               <span>Resource Metrics</span>
-              <Select value={selectedProvider} onValueChange={setSelectedProvider}>
-                <SelectTrigger className="w-[150px]">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Providers</SelectItem>
-                  <SelectItem value="aws">AWS</SelectItem>
-                  <SelectItem value="gcp">Google Cloud</SelectItem>
-                  <SelectItem value="azure">Azure</SelectItem>
-                </SelectContent>
-              </Select>
+              <div className="flex items-center gap-2">
+                <div className="text-sm text-muted-foreground">
+                  {getFilterSummary(globalProvider, providerFilter)}
+                </div>
+                <Select value={providerFilter} onValueChange={setProviderFilter}>
+                  <SelectTrigger className="w-[150px]">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {getLocalProviderFilterOptions(globalProvider).map(option => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </CardTitle>
           </CardHeader>
           <CardContent>

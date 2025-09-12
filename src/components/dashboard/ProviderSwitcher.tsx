@@ -4,30 +4,32 @@
  * 
  * @description Professional provider switching interface with AWS, GCP, Azure
  * support, real-time resource counts, and provider-specific styling
+ * Phase 3: Updated for CloudProvider type compatibility
  */
 
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Cloud } from 'lucide-react';
+import type { CloudProvider } from '@/types/cloudProvider';
 
 // Provider configuration matching Base44 patterns
 const providers = [
   { 
-    id: 'aws', 
+    id: 'aws' as CloudProvider, 
     name: 'AWS', 
     color: 'bg-orange-500', 
     textColor: 'text-orange-700', 
     bgLight: 'bg-orange-50' 
   },
   { 
-    id: 'gcp', 
+    id: 'gcp' as CloudProvider, 
     name: 'Google Cloud', 
     color: 'bg-blue-500', 
     textColor: 'text-blue-700', 
     bgLight: 'bg-blue-50' 
   },
   { 
-    id: 'azure', 
+    id: 'azure' as CloudProvider, 
     name: 'Azure', 
     color: 'bg-cyan-500', 
     textColor: 'text-cyan-700', 
@@ -35,11 +37,11 @@ const providers = [
   }
 ];
 
-// TypeScript interfaces for type safety
+// TypeScript interfaces for type safety - Phase 3: Updated for CloudProvider
 interface ProviderSwitcherProps {
-  activeProvider: string;
-  onProviderChange: (provider: string) => void;
-  resourceCounts: Record<string, number>;
+  activeProvider: CloudProvider;
+  onProviderChange: (provider: CloudProvider) => void;
+  resourceCounts: Record<CloudProvider, number>;
 }
 
 export function ProviderSwitcher({ 
