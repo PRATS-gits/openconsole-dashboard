@@ -1,0 +1,264 @@
+/**
+ * Responsive Container System
+ * Phase 4.1 - Layout Architecture Foundation Implementation
+ * 
+ * Mobile-first container system with responsive grid layouts
+ * Based on layout-grid-specifications.md by UI/UX Agent
+ */
+
+/* Base Container System */
+.page-container {
+  width: 100%;
+  min-height: calc(100vh - var(--header-height));
+  padding: var(--content-padding);
+  overflow-y: auto;
+}
+
+/* Container Max-Width System */
+.container-responsive {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+/* Mobile Container (320px - 480px) */
+@media (min-width: 320px) {
+  .page-container {
+    padding: 16px;
+    max-width: 100%;
+  }
+  
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Large Mobile Container (481px - 768px) */
+@media (min-width: 481px) {
+  .page-container {
+    padding: 20px;
+  }
+  
+  .content-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Tablet Container Specifications (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .page-container {
+    padding: 20px;
+    max-width: calc(100vw - 40px);
+  }
+  
+  /* Hybrid Layout - Still Overlay Sidebar */
+  .container-responsive {
+    max-width: 100%;
+  }
+}
+
+/* Desktop Container (769px+) */
+@media (min-width: 769px) {
+  .page-container {
+    padding: 24px;
+  }
+  
+  .content-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  
+  .container-responsive {
+    max-width: calc(100vw - var(--sidebar-width) - 48px);
+  }
+}
+
+/* Large Desktop Optimization (1024px+) */
+@media (min-width: 1024px) {
+  .page-container {
+    padding: 24px;
+  }
+  
+  .content-grid {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 28px;
+  }
+  
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+}
+
+/* Extra Large Screens (1280px+) */
+@media (min-width: 1280px) {
+  .page-container {
+    padding: 32px;
+  }
+  
+  .container-responsive {
+    max-width: 1200px;
+  }
+  
+  .content-grid {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 32px;
+  }
+  
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 28px;
+  }
+}
+
+/* Extra Large Screens (1440px+) */
+@media (min-width: 1440px) {
+  .container-responsive {
+    max-width: 1400px;
+  }
+}
+
+/* Dynamic Content Area Adjustments */
+.content-area {
+  transition: margin-left var(--sidebar-transition, 250ms ease-out);
+}
+
+.content-area.sidebar-open {
+  margin-left: var(--sidebar-width);
+}
+
+.content-area.sidebar-closed {
+  margin-left: var(--sidebar-width-collapsed);
+}
+
+/* Mobile content area - no margin adjustments */
+@media (max-width: 768px) {
+  .content-area {
+    margin-left: 0 !important;
+  }
+}
+
+/* Utility Classes for Responsive Spacing */
+.responsive-padding {
+  padding: var(--content-padding);
+}
+
+.responsive-margin {
+  margin: var(--content-padding);
+}
+
+.responsive-gap {
+  gap: var(--content-padding);
+}
+
+/* Grid Layout Utilities */
+.grid-responsive-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--content-padding);
+}
+
+.grid-responsive-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--content-padding);
+}
+
+.grid-responsive-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--content-padding);
+}
+
+.grid-responsive-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--content-padding);
+}
+
+/* Responsive Text Sizing */
+.text-responsive-xs {
+  font-size: 0.75rem; /* 12px */
+  line-height: 1rem; /* 16px */
+}
+
+.text-responsive-sm {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+}
+
+.text-responsive-base {
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+}
+
+@media (min-width: 481px) {
+  .text-responsive-xs {
+    font-size: 0.8125rem; /* 13px */
+  }
+  
+  .text-responsive-sm {
+    font-size: 0.9375rem; /* 15px */
+  }
+  
+  .text-responsive-base {
+    font-size: 1.0625rem; /* 17px */
+  }
+}
+
+@media (min-width: 769px) {
+  .text-responsive-xs {
+    font-size: 0.875rem; /* 14px */
+  }
+  
+  .text-responsive-sm {
+    font-size: 1rem; /* 16px */
+  }
+  
+  .text-responsive-base {
+    font-size: 1.125rem; /* 18px */
+  }
+}
+
+/* Scrollable Content Areas */
+.scrollable-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+.scrollable-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollable-content::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+.scrollable-content::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+.scrollable-content::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}

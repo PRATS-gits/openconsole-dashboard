@@ -1,0 +1,206 @@
+/**
+ * Layout Grid System Styles
+ * Phase 4.1 - Layout Architecture Foundation Implementation
+ * 
+ * Professional CSS Grid architecture for OpenConsole Dashboard
+ * Based on layout-grid-specifications.md by UI/UX Agent
+ */
+
+/* CSS Grid Architecture Specification */
+.layout-container {
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: var(--header-height) 1fr;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-areas: 
+    "sidebar header"
+    "sidebar main";
+  transition: grid-template-columns 250ms ease-out;
+  will-change: grid-template-columns;
+}
+
+/* Grid Zone Assignments */
+.layout-header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  overflow: hidden;
+}
+
+.layout-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: var(--z-sidebar);
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 250ms ease-out;
+  will-change: width;
+}
+
+.layout-main {
+  grid-area: main;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: calc(100vh - var(--header-height));
+  z-index: var(--z-content);
+  transition: margin-left 250ms ease-out;
+  will-change: margin-left;
+}
+
+/* Professional Z-Index Architecture */
+:root {
+  --z-base: 0;
+  --z-content: 1;
+  --z-sidebar: 10;
+  --z-header: 20;
+  --z-sidebar-mobile: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-tooltip: 60;
+  --z-toast: 70;
+}
+
+/* Dynamic CSS Custom Properties */
+:root {
+  /* Mobile Overlay */
+  --sidebar-width-mobile-overlay: 280px;
+  
+  /* Desktop States */
+  --sidebar-width-collapsed: 60px;
+  --sidebar-width-expanded: 280px;
+  
+  /* Dynamic Width (controlled by state) */
+  --sidebar-width: var(--sidebar-width-expanded);
+  
+  /* Header Height */
+  --header-height: 64px;
+  
+  /* Content Spacing */
+  --content-padding-mobile: 16px;
+  --content-padding-tablet: 20px;
+  --content-padding-desktop: 24px;
+  --content-padding: var(--content-padding-desktop);
+}
+
+/* Mobile Layout (320px - 768px) - Overlay Pattern */
+@media (max-width: 768px) {
+  :root {
+    --content-padding: var(--content-padding-mobile);
+  }
+  
+  .layout-container {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "header"
+      "main";
+  }
+  
+  .layout-sidebar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: var(--sidebar-width-mobile-overlay);
+    height: calc(100vh - var(--header-height));
+    transform: translateX(-100%);
+    transition: transform 250ms ease-out;
+    z-index: var(--z-sidebar-mobile);
+  }
+  
+  .layout-sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* Tablet Transition (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  :root {
+    --content-padding: var(--content-padding-tablet);
+  }
+}
+
+/* Desktop Layout (769px+) - Push Content Pattern */
+@media (min-width: 769px) {
+  .layout-container {
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-areas: 
+      "sidebar header"
+      "sidebar main";
+  }
+  
+  .layout-sidebar {
+    position: sticky;
+    transform: none;
+    transition: width 250ms ease-out;
+  }
+}
+
+/* Hardware-Accelerated Grid Transitions */
+.layout-container {
+  transition: grid-template-columns 250ms ease-out;
+  will-change: grid-template-columns;
+}
+
+.layout-sidebar {
+  transition: 
+    width 250ms ease-out,
+    transform 250ms ease-out;
+  will-change: width, transform;
+}
+
+.layout-main {
+  transition: margin-left 250ms ease-out;
+  will-change: margin-left;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .layout-container,
+  .layout-sidebar,
+  .layout-main {
+    transition: none;
+  }
+}
+
+/* Mobile Sidebar Backdrop */
+.layout-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-sidebar-mobile) - 1);
+  background: hsl(var(--background) / 0.8);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease-out;
+}
+
+.layout-mobile-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Responsive Breakpoint System */
+:root {
+  --breakpoint-xs: 320px;   /* Small mobile */
+  --breakpoint-sm: 480px;   /* Large mobile */
+  --breakpoint-md: 768px;   /* Tablet */
+  --breakpoint-lg: 1024px;  /* Desktop */
+  --breakpoint-xl: 1280px;  /* Large desktop */
+  --breakpoint-2xl: 1440px; /* Extra large */
+}
+
+/* Large desktop optimization */
+@media (min-width: 1024px) {
+  :root {
+    --content-padding: var(--content-padding-desktop);
+  }
+}
+
+/* Extra large spacing */
+@media (min-width: 1280px) {
+  :root {
+    --content-padding: 32px;
+  }
+}
