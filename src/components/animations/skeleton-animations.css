@@ -1,0 +1,187 @@
+/* Skeleton Animation Styles */
+
+/* GPU Acceleration for all skeleton elements */
+.skeleton-overview-card,
+.skeleton-chart-container,
+.skeleton-activity-item,
+.skeleton-bar,
+.skeleton-table-row,
+.skeleton-donut-outer,
+.skeleton-area {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translateZ(0);
+}
+
+/* Card pulse animation */
+.skeleton-overview-card {
+  animation: skeleton-card-pulse 2s ease-in-out infinite;
+}
+
+.skeleton-chart-container {
+  animation: skeleton-card-pulse 2s ease-in-out infinite;
+}
+
+.skeleton-bar {
+  animation: skeleton-bar-grow 2s ease-in-out infinite;
+}
+
+.skeleton-activity-item {
+  animation: skeleton-fade-pulse 2s ease-in-out infinite;
+}
+
+/* Table row slide-in animation */
+.skeleton-table-row {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: skeleton-row-slide-in 0.3s ease-out forwards;
+}
+
+/* Chart-specific animations */
+.skeleton-donut-outer {
+  animation: skeleton-donut-spin 3s linear infinite;
+}
+
+.skeleton-area {
+  animation: skeleton-area-wave 2.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-card-pulse {
+  0%, 100% { 
+    transform: scale(1) translateZ(0);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.005) translateZ(0);
+    opacity: 0.8;
+  }
+}
+
+@keyframes skeleton-bar-grow {
+  0%, 100% { 
+    transform: scaleY(0.8) translateZ(0);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: scaleY(1.1) translateZ(0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes skeleton-fade-pulse {
+  0%, 100% { 
+    opacity: 1;
+    transform: translateZ(0);
+  }
+  50% { 
+    opacity: 0.6;
+    transform: translateZ(0);
+  }
+}
+
+@keyframes skeleton-row-slide-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes skeleton-donut-spin {
+  0% { 
+    transform: rotate(0deg) translateZ(0);
+  }
+  100% { 
+    transform: rotate(360deg) translateZ(0);
+  }
+}
+
+@keyframes skeleton-area-wave {
+  0%, 100% { 
+    transform: scaleY(1) translateZ(0);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: scaleY(1.1) translateZ(0);
+    opacity: 0.8;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .skeleton-overview-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+  
+  .skeleton-chart-container {
+    padding: 1rem !important;
+    height: 250px !important;
+  }
+  
+  .skeleton-chart-area {
+    height: 200px !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .skeleton-overview-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .skeleton-chart-container {
+    height: 280px !important;
+  }
+}
+
+/* Table responsive styles */
+@media (max-width: 768px) {
+  .skeleton-table-header,
+  .skeleton-table-row {
+    grid-template-columns: 2fr 1fr !important;
+    gap: 0.5rem !important;
+  }
+  
+  .skeleton-table-row > div:nth-child(n+3) {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .skeleton-table-header,
+  .skeleton-table-row {
+    grid-template-columns: 2fr 1fr 1fr 80px !important;
+  }
+  
+  .skeleton-table-row > div:nth-child(5) {
+    display: none;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-overview-card,
+  .skeleton-chart-container,
+  .skeleton-bar,
+  .skeleton-activity-item,
+  .skeleton-table-row,
+  .skeleton-donut-outer,
+  .skeleton-area {
+    animation: none !important;
+  }
+  
+  /* Maintain static skeleton appearance */
+  .skeleton-overview-card,
+  .skeleton-chart-container {
+    opacity: 0.8;
+  }
+  
+  .skeleton-table-row {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .skeleton-donut-outer {
+    transform: rotate(0deg);
+  }
+}

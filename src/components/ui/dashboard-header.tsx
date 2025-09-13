@@ -66,14 +66,14 @@ export const DashboardHeader = memo(
     const currentProvider = selectedProvider || cloudProviders[0];
 
     return (
-      <header className="bg-background/95 sticky top-0 z-50 flex h-16 w-full shrink-0 items-center gap-2 border-b backdrop-blur transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
+      <header className="dashboard-header bg-background/95 sticky top-0 z-50 flex h-16 w-full shrink-0 items-center gap-2 border-b backdrop-blur transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
         <div className="flex items-center gap-2 px-4">
-          <SidebarTrigger className="-ml-1" />
+          <SidebarTrigger className="sidebar-trigger -ml-1" />
           <Separator orientation="vertical" className="mr-2 h-4" />
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">Home</BreadcrumbLink>
+                <BreadcrumbLink href="#" className="breadcrumb-link">Home</BreadcrumbLink>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
@@ -90,19 +90,19 @@ export const DashboardHeader = memo(
               <span className="text-sm text-muted-foreground">Provider:</span>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" className="gap-2">
+                  <Button variant="outline" size="sm" className="provider-dropdown-trigger gap-2">
                     <span>{currentProvider.icon}</span>
                     <span className="max-w-[120px] truncate">{currentProvider.name}</span>
                     <span className="text-muted-foreground">({currentProvider.resourceCount})</span>
                     <ChevronDown className="h-3 w-3" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuContent align="end" className="dropdown-content w-48">
                   {cloudProviders.map((provider) => (
                     <DropdownMenuItem
                       key={provider.id}
                       onClick={() => onProviderChange?.(provider)}
-                      className="flex items-center gap-2"
+                      className="dropdown-menu-item flex items-center gap-2"
                     >
                       <span>{provider.icon}</span>
                       <span className="flex-1">{provider.name}</span>
@@ -122,18 +122,18 @@ export const DashboardHeader = memo(
                 placeholder="Search resources..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="w-64 pl-10"
+                className="header-search-input w-64 pl-10"
               />
             </div>
 
             {/* Desktop Actions */}
             <div className="hidden items-center gap-2 md:flex">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" className="header-action-button">
                 <Filter className="mr-2 h-4 w-4" />
                 Filter
               </Button>
 
-              <Button variant="outline" size="sm" onClick={onExport}>
+              <Button variant="outline" size="sm" onClick={onExport} className="header-action-button">
                 <Download className="mr-2 h-4 w-4" />
                 Export
               </Button>
@@ -143,6 +143,7 @@ export const DashboardHeader = memo(
                 size="sm"
                 onClick={onRefresh}
                 disabled={isRefreshing}
+                className="header-action-button"
               >
                 <RefreshCw
                   className={`mr-2 h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -154,35 +155,35 @@ export const DashboardHeader = memo(
             {/* Mobile Menu */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild className="md:hidden">
-                <Button variant="outline" size="icon">
+                <Button variant="outline" size="icon" className="header-action-button">
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem onClick={() => onSearchChange('')}>
+              <DropdownMenuContent align="end" className="dropdown-content w-48">
+                <DropdownMenuItem onClick={() => onSearchChange('')} className="dropdown-menu-item">
                   <Search className="mr-2 h-4 w-4" />
                   Search
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem className="dropdown-menu-item">
                   <Cloud className="mr-2 h-4 w-4" />
                   Provider: {currentProvider.name}
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem className="dropdown-menu-item">
                   <Filter className="mr-2 h-4 w-4" />
                   Filter
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={onExport}>
+                <DropdownMenuItem onClick={onExport} className="dropdown-menu-item">
                   <Download className="mr-2 h-4 w-4" />
                   Export
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={onRefresh}>
+                <DropdownMenuItem onClick={onRefresh} className="dropdown-menu-item">
                   <RefreshCw className="mr-2 h-4 w-4" />
                   Refresh
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="notification-bell">
               <Bell className="h-4 w-4" />
             </Button>
           </motion.div>

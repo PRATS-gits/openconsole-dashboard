@@ -55,7 +55,7 @@ export const AdminSidebar = memo(() => {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
+            <SidebarMenuButton size="lg" asChild className="sidebar-brand">
               <Link to="/dashboard">
                 <div className="bg-primary text-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
                   <LayoutDashboard className="h-5 w-5" />
@@ -79,9 +79,9 @@ export const AdminSidebar = memo(() => {
                 const Icon = item.icon;
                 return (
                   <SidebarMenuItem key={item.href}>
-                    <SidebarMenuButton asChild>
+                    <SidebarMenuButton asChild className="sidebar-menu-item">
                       <Link to={item.href}>
-                        <Icon />
+                        <Icon className="sidebar-menu-icon" />
                         <span>{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
@@ -98,6 +98,8 @@ export const AdminSidebar = memo(() => {
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={toggleTheme}
+              className="theme-toggle-button"
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             >
               {theme === 'dark' ? <Sun /> : <Moon />}
               <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
