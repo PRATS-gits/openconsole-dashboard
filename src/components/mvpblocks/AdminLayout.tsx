@@ -7,22 +7,9 @@ import { AdminSidebar } from '@/components/ui/admin-sidebar';
 import { DashboardHeader } from '@/components/ui/dashboard-header';
 import { RouteTransitionProvider } from '@/components/animations/PageTransitions';
 
-interface CloudProvider {
-  id: string;
-  name: string;
-  icon: string;
-  resourceCount: number;
-}
-
 export default function AdminLayout() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [selectedProvider, setSelectedProvider] = useState<CloudProvider>({
-    id: 'aws',
-    name: 'AWS',
-    icon: '🟠',
-    resourceCount: 23,
-  });
 
   const handleRefresh = () => {
     setIsRefreshing(true);
@@ -33,11 +20,6 @@ export default function AdminLayout() {
   const handleExport = () => {
     // Handle export functionality
     console.log('Export triggered');
-  };
-
-  const handleProviderChange = (provider: CloudProvider) => {
-    setSelectedProvider(provider);
-    console.log('Provider changed to:', provider.name);
   };
 
   return (
@@ -51,8 +33,6 @@ export default function AdminLayout() {
           onRefresh={handleRefresh}
           onExport={handleExport}
           isRefreshing={isRefreshing}
-          selectedProvider={selectedProvider}
-          onProviderChange={handleProviderChange}
         />
         
         {/* Main Content */}

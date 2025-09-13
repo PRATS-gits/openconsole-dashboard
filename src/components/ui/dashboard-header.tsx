@@ -28,13 +28,9 @@ import {
   Cloud,
   ChevronDown,
 } from 'lucide-react';
-
-interface CloudProvider {
-  id: string;
-  name: string;
-  icon: string;
-  resourceCount: number;
-}
+import { useCloudProviderReadonly, useCloudProviderActions } from '@/hooks/useCloudProvider';
+import { useProviderResourceCounts } from '@/hooks/useResourceCounts';
+import type { CloudProvider } from '@/types/cloudProvider';
 
 interface DashboardHeaderProps {
   searchQuery: string;
@@ -42,11 +38,9 @@ interface DashboardHeaderProps {
   onRefresh: () => void;
   onExport: () => void;
   isRefreshing: boolean;
-  selectedProvider?: CloudProvider;
-  onProviderChange?: (provider: CloudProvider) => void;
-  cloudProviders?: CloudProvider[];
 }
 
+// Phase 6b: Enhanced dynamic resource counting system
 export const DashboardHeader = memo(
   ({
     searchQuery,
@@ -54,16 +48,31 @@ export const DashboardHeader = memo(
     onRefresh,
     onExport,
     isRefreshing,
-    selectedProvider,
-    onProviderChange,
-    cloudProviders = [
-      { id: 'aws', name: 'AWS', icon: '🟠', resourceCount: 23 },
-      { id: 'gcp', name: 'Google Cloud', icon: '🔵', resourceCount: 15 },
-      { id: 'azure', name: 'Azure', icon: '🔷', resourceCount: 9 },
-      { id: 'all', name: 'All Providers', icon: '☁️', resourceCount: 47 },
-    ],
   }: DashboardHeaderProps) => {
-    const currentProvider = selectedProvider || cloudProviders[0];
+    // Phase 6a: Direct Zustand store consumption
+    const { provider, config, displayName } = useCloudProviderReadonly();
+    const { setProvider } = useCloudProviderActions();
+    const { counts, isLoading } = useProviderResourceCounts();
+
+    // Phase 6b: Define available providers with real-time resource counts
+    const cloudProviders = [
+      { id: 'aws', name: 'AWS', icon: '🟠', resourceCount: counts.aws },
+      { id: 'gcp', name: 'Google Cloud', icon: '🔵', resourceCount: counts.gcp },
+      { id: 'azure', name: 'Azure', icon: '🔷', resourceCount: counts.azure },
+      { id: 'all', name: 'All Providers', icon: '☁️', resourceCount: counts.all },
+    ];
+
+    // Phase 6b: Dynamic provider configuration with loading state
+    const currentProvider = {
+      id: provider,
+      name: displayName,
+      icon: config.icon,
+      resourceCount: isLoading ? '...' : counts[provider] || 0
+    };
+
+    const handleProviderChange = (selectedProvider: { id: string }) => {
+      setProvider(selectedProvider.id as CloudProvider);
+    };
 
     return (
       <header className="dashboard-header bg-background/95 sticky top-0 z-50 flex h-16 w-full shrink-0 items-center gap-2 border-b backdrop-blur transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
@@ -101,7 +110,7 @@ export const DashboardHeader = memo(
                   {cloudProviders.map((provider) => (
                     <DropdownMenuItem
                       key={provider.id}
-                      onClick={() => onProviderChange?.(provider)}
+                      onClick={() => handleProviderChange(provider)}
                       className="dropdown-menu-item flex items-center gap-2"
                     >
                       <span>{provider.icon}</span>
