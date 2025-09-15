@@ -1,11 +1,16 @@
 'use client';
 
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,6 +45,23 @@ interface DashboardHeaderProps {
   isRefreshing: boolean;
 }
 
+// Recent service type definition
+interface RecentService {
+  id: string;
+  name: string;
+  provider: string;
+  icon: any; // Replace with proper icon type
+}
+
+// Sample recent services data
+const defaultRecentServices: RecentService[] = [
+  { id: '1', name: 'EC2 Instances', provider: 'AWS', icon: Search },
+  { id: '2', name: 'S3 Buckets', provider: 'AWS', icon: Search },
+  { id: '3', name: 'Cloud Functions', provider: 'GCP', icon: Search },
+  { id: '4', name: 'Azure VMs', provider: 'Azure', icon: Search },
+  { id: '5', name: 'Lambda Functions', provider: 'AWS', icon: Search },
+];
+
 // Phase 6b: Enhanced dynamic resource counting system
 export const DashboardHeader = memo(
   ({
@@ -53,6 +75,9 @@ export const DashboardHeader = memo(
     const { provider, config, displayName } = useCloudProviderReadonly();
     const { setProvider } = useCloudProviderActions();
     const { counts, isLoading } = useProviderResourceCounts();
+    
+    // Recent services state
+    const [recentServices, setRecentServices] = useState<RecentService[]>(defaultRecentServices);
 
     // Phase 6b: Define available providers with real-time resource counts
     const cloudProviders = [
@@ -124,15 +149,44 @@ export const DashboardHeader = memo(
               </DropdownMenu>
             </div>
 
-            {/* Search Input - Hide on Mobile */}
+            {/* Search Input with Recent Services - Hide on Mobile */}
             <div className="relative hidden md:block">
               <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 transform" />
-              <Input
-                placeholder="Search resources..."
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                className="header-search-input w-64 pl-10"
-              />
+              <Popover>
+                <PopoverTrigger asChild>
+                  <div>
+                    <Input
+                      placeholder="Search resources..."
+                      value={searchQuery}
+                      onChange={(e) => onSearchChange(e.target.value)}
+                      className="header-search-input w-64 pl-10"
+                    />
+                  </div>
+                </PopoverTrigger>
+                <PopoverContent className="w-64 p-0" align="start">
+                  <div className="p-2">
+                    <p className="text-sm font-medium text-muted-foreground px-2 py-1">Recently used Services</p>
+                    <div className="mt-2 space-y-1">
+                      {recentServices.map((service) => (
+                        <button
+                          key={service.id}
+                          onClick={() => {
+                            onSearchChange(service.name);
+                            setRecentServices(prev => 
+                              [service, ...prev.filter(s => s.id !== service.id)].slice(0, 5)
+                            );
+                          }}
+                          className="w-full flex items-center gap-2 px-2 py-1.5 text-sm hover:bg-accent rounded-sm"
+                        >
+                          <service.icon className="h-4 w-4 text-muted-foreground" />
+                          <span className="flex-1 truncate text-left">{service.name}</span>
+                          <span className="text-xs text-muted-foreground">{service.provider}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </PopoverContent>
+              </Popover>
             </div>
 
             {/* Desktop Actions */}

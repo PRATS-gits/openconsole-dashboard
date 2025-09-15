@@ -129,7 +129,7 @@ export function OverviewCards({ resources, activeProvider }: OverviewCardsProps)
                 
                 {/* Icon container with colored background */}
                 <div className={`p-3 rounded-xl ${color} bg-opacity-10 flex-shrink-0`}>
-                  <Icon className={`w-6 h-6 ${color.replace('bg-', 'text-')}`} />
+                  <Icon className={`w-6 h-6 !text-[var(--background)] ${color.replace('bg-', 'text-')}`} />
                 </div>
               </div>
               

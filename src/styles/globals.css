@@ -110,6 +110,7 @@ body {
   --card-foreground: var(--neutral-900);                /* Sharp contrast */
   --popover: var(--neutral-100);                        /* Clean popover */
   --popover-foreground: var(--neutral-900);             /* Clear text */
+  --cost-card-aws:var()
   
   /* Interactive Elements */
   --primary: var(--vercel-bright-blue);                 /* Vercel primary accent */

@@ -23,7 +23,7 @@ const quickActions = [
     title: 'Deploy Resource',
     description: 'Launch new instances or services',
     icon: Rocket,
-    color: 'bg-blue-500',
+    border: 'bg-blue-500',
     bgColor: 'bg-blue-50',
     textColor: 'text-blue-600'
   },
@@ -32,7 +32,7 @@ const quickActions = [
     title: 'Create Backup',
     description: 'Backup critical resources',
     icon: Download,
-    color: 'bg-green-500',
+    border: 'bg-green-500',
     bgColor: 'bg-green-50',
     textColor: 'text-green-600'
   },
@@ -41,7 +41,7 @@ const quickActions = [
     title: 'View Costs',
     description: 'Analyze spending patterns',
     icon: DollarSign,
-    color: 'bg-purple-500',
+    border: 'bg-purple-500',
     bgColor: 'bg-purple-50',
     textColor: 'text-purple-600'
   },
@@ -50,7 +50,7 @@ const quickActions = [
     title: 'Security Scan',
     description: 'Run compliance checks',
     icon: Scan,
-    color: 'bg-red-500',
+    border: 'bg-red-500',
     bgColor: 'bg-red-50',
     textColor: 'text-red-600'
   }
@@ -106,12 +106,12 @@ export function QuickActions({ activeProvider, onActionClick }: QuickActionsProp
           {quickActions.map((action) => (
             <div
               key={action.id}
-              className={`p-4 rounded-lg ${action.bgColor} border border-opacity-20 hover:shadow-md transition-all duration-200 cursor-pointer group`}
+              className={`p-4 rounded-lg ${action.bgColor} border border-opacity-20 hover:shadow-md transition-all duration-200 cursor-pointer group !bg-[var(--background)] !text-[var(--card-foreground)]`}
               onClick={() => handleAction(action.id)}
             >
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3 ">
                 {/* Action icon */}
-                <div className={`p-2 rounded-lg ${action.color} bg-opacity-10 group-hover:bg-opacity-20 transition-all`}>
+                <div className={`p-2 rounded-lg border-2 border-[${action.border}] bg-opacity-10 group-hover:bg-opacity-20 transition-all`}>
                   <action.icon className={`w-5 h-5 ${action.textColor}`} />
                 </div>
                 

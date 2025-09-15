@@ -48,10 +48,10 @@ export function CostOverview({
   // Get provider-specific colors
   const getProviderColor = (): string => {
     switch (activeProvider) {
-      case 'aws': return 'border-orange-200 bg-orange-50';
-      case 'gcp': return 'border-blue-200 bg-blue-50';
-      case 'azure': return 'border-cyan-200 bg-cyan-50';
-      default: return 'border-border bg-muted/30';
+      case 'aws': return ' border-orange-200 text-orange-500';
+      case 'gcp': return ' border-blue-200 text-blue-600';
+      case 'azure': return ' border-cyan-200 text-cyan-500';
+      default: return ' border-border  text-foreground';
     }
   };
 
@@ -64,9 +64,9 @@ export function CostOverview({
   };
 
   return (
-    <Card className={`border-2 ${getProviderColor()}`}>
+    <Card className={`${getProviderColor()} !border-2 !bg-[var(--card)] shadow-[0px_0px_2px_0px_var(--card-foreground)]`}>
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between ">
           <CardTitle className="text-lg font-semibold flex items-center gap-2">
             <DollarSign className="w-5 h-5" />
             Cost Overview
