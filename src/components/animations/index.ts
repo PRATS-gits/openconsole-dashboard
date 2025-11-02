@@ -1,13 +1,8 @@
 /**
- * Animation Components Export Hub - Phase 5 Animation System
+ * Animation Components Export Hub - Phase 5 Animation System (OPTIMIZED)
  * Centralized exports for all animation-related components and utilities
  * 
- * Architecture:
- * - Skeleton loading system for comprehensive loading states
- * - MVPBlocks component enhancements with subtle CSS transitions
- * - Framer Motion integration for micro-interactions
- * - Enhanced Shadcn components with motion variants
- * - CSS-based animations for performance optimization
+ * Tree-shakeable exports for optimal bundle size
  */
 
 // Skeleton Loading Components
@@ -17,14 +12,18 @@ export { ChartSkeleton } from './ChartSkeleton';
 
 // Motion-Enhanced Shadcn Components
 export { MotionButton } from './MotionButton';
-export { 
+export type { MotionButtonProps } from './MotionButton';
+
+export {
   MotionCard,
   MotionCardHeader,
   MotionCardTitle,
   MotionCardDescription,
   MotionCardContent,
-  MotionCardFooter 
+  MotionCardFooter,
 } from './MotionCard';
+export type { MotionCardProps } from './MotionCard';
+
 export {
   MotionDropdownMenu,
   MotionDropdownMenuTrigger,
@@ -38,41 +37,43 @@ export {
   MotionDropdownMenuGroup,
   MotionDropdownMenuPortal,
   MotionDropdownMenuSub,
+  MotionDropdownMenuSubContent,
+  MotionDropdownMenuSubTrigger,
   MotionDropdownMenuRadioGroup,
 } from './MotionDropdown';
 
-// Page Transition System
+// Page Transitions
 export {
   PageTransition,
+  SlidePageTransition,
+  FadePageTransition,
+  ScalePageTransition,
   RouteTransitionProvider,
-  StaggeredPageContent,
-  AnimatedLayout,
   usePageTransition,
-  slideTransitionVariants,
-  fadeTransitionVariants,
-  scaleTransitionVariants,
+} from './PageTransitions';
+export type { 
+  PageTransitionProps, 
+  TransitionType,
+  RouteTransitionProviderProps 
 } from './PageTransitions';
 
 // Motion Variants and Utilities
 export {
-  buttonVariants as motionButtonVariants,
-  inputVariants,
+  buttonVariants,
   cardVariants,
-  modalVariants,
   dropdownVariants,
   listContainerVariants,
   listItemVariants,
-  alertVariants,
+  modalVariants,
+  backdropVariants,
+  fadeVariants,
+  slideVariants,
   springTransitions,
   easingTransitions,
-  createStaggeredAnimation,
-  createFadeAnimation,
-  createScaleAnimation,
+  DURATION,
+  EASING,
+  prefersReducedMotion,
   getReducedMotionVariants,
   getMotionTransition,
+  createStaggerConfig,
 } from './motion-variants';
-
-// CSS animations are imported globally in main.tsx or App.tsx
-// Import patterns:
-// import '@/components/animations/skeleton-animations.css'
-// import '@/components/animations/mvpblocks-enhancements.css'

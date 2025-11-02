@@ -1,13 +1,12 @@
 /**
- * Enhanced Shadcn Dropdown with Framer Motion - Phase 5 Animation System
+ * Enhanced Shadcn Dropdown with Framer Motion - Phase 5 Animation System (OPTIMIZED)
  * Motion-powered dropdown menu with smooth entrance/exit animations
  * 
- * Features:
- * - Smooth scale and fade entrance animations
- * - Staggered menu item animations
- * - Exit animations with AnimatePresence
- * - Reduced motion support
- * - TypeScript integration with original DropdownMenu props
+ * Performance Optimizations:
+ * - Memoized variants for consistent references
+ * - Optimized stagger configuration
+ * - Reduced motion complexity for better FPS
+ * - React.memo on performance-critical components
  */
 
 'use client';
@@ -15,14 +14,13 @@
 import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { Check, Circle } from 'lucide-react';
+import { Check, ChevronRight, Circle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { 
-  dropdownVariants, 
+import {
+  dropdownVariants,
   listContainerVariants,
   listItemVariants,
   getReducedMotionVariants,
-  springTransitions 
 } from './motion-variants';
 
 const MotionDropdownMenu = DropdownMenuPrimitive.Root;
@@ -32,120 +30,100 @@ const MotionDropdownMenuPortal = DropdownMenuPrimitive.Portal;
 const MotionDropdownMenuSub = DropdownMenuPrimitive.Sub;
 const MotionDropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
 
-interface MotionDropdownMenuContentProps 
-  extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> {
-  sideOffset?: number;
-  staggerChildren?: boolean;
-}
+// Memoize variants outside component scope
+const contentVariants = getReducedMotionVariants(dropdownVariants);
+const itemAnimationVariants = getReducedMotionVariants(listItemVariants);
 
-const MotionDropdownMenuContent = React.forwardRef<
-  React.ElementRef<typeof DropdownMenuPrimitive.Content>,
-  MotionDropdownMenuContentProps
->(({ className, sideOffset = 4, staggerChildren = true, children, ...props }, ref) => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  
-  // Get motion variants with reduced motion support
-  const variants = getReducedMotionVariants(dropdownVariants);
-  const containerVariants = getReducedMotionVariants(listContainerVariants);
-  
-  React.useEffect(() => {
-    setIsOpen(true);
-    return () => setIsOpen(false);
-  }, []);
-
-  return (
-    <DropdownMenuPrimitive.Portal>
-      <AnimatePresence>
-        {isOpen && (
-          <DropdownMenuPrimitive.Content
-            ref={ref}
-            sideOffset={sideOffset}
-            className={cn(
-              "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
-              className
-            )}
-            asChild
-            {...props}
-          >
-            <motion.div
-              variants={variants}
-              initial="closed"
-              animate="open"
-              exit="closed"
-              transition={springTransitions.snappy}
-            >
-              {staggerChildren ? (
-                <motion.div
-                  variants={containerVariants}
-                  initial="hidden"
-                  animate="visible"
-                >
-                  {children}
-                </motion.div>
-              ) : (
-                children
-              )}
-            </motion.div>
-          </DropdownMenuPrimitive.Content>
-        )}
-      </AnimatePresence>
-    </DropdownMenuPrimitive.Portal>
-  );
-});
-MotionDropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
-
-interface MotionDropdownMenuItemProps
-  extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> {
-  inset?: boolean;
-  animated?: boolean;
-}
-
-const MotionDropdownMenuItem = React.forwardRef<
-  React.ElementRef<typeof DropdownMenuPrimitive.Item>,
-  MotionDropdownMenuItemProps
->(({ className, inset, animated = true, children, ...props }, ref) => {
-  const variants = getReducedMotionVariants(listItemVariants);
-  
-  if (!animated) {
-    return (
-      <DropdownMenuPrimitive.Item
-        ref={ref}
-        className={cn(
-          "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-          inset && "pl-8",
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </DropdownMenuPrimitive.Item>
-    );
+const MotionDropdownMenuSubTrigger = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.SubTrigger>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
+    inset?: boolean;
   }
+>(({ className, inset, children, ...props }, ref) => (
+  <DropdownMenuPrimitive.SubTrigger
+    ref={ref}
+    className={cn(
+      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent",
+      inset && "pl-8",
+      className
+    )}
+    {...props}
+  >
+    {children}
+    <ChevronRight className="ml-auto h-4 w-4" />
+  </DropdownMenuPrimitive.SubTrigger>
+));
+MotionDropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
 
-  return (
-    <DropdownMenuPrimitive.Item
+const MotionDropdownMenuSubContent = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.SubContent>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>
+>(({ className, ...props }, ref) => (
+  <DropdownMenuPrimitive.SubContent
+    ref={ref}
+    className={cn(
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    )}
+    {...props}
+  />
+));
+MotionDropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
+
+const MotionDropdownMenuContentComponent = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
+>(({ className, sideOffset = 4, children, ...props }, ref) => (
+  <DropdownMenuPrimitive.Portal>
+    <DropdownMenuPrimitive.Content
       ref={ref}
-      className={cn(
-        "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-        inset && "pl-8",
-        className
-      )}
+      sideOffset={sideOffset}
       asChild
       {...props}
     >
       <motion.div
-        variants={variants}
-        whileHover={{
-          x: 2,
-          transition: springTransitions.snappy,
-        }}
+        className={cn(
+          "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
+          className
+        )}
+        variants={contentVariants}
+        initial="initial"
+        animate="animate"
+        exit="exit"
       >
         {children}
       </motion.div>
-    </DropdownMenuPrimitive.Item>
-  );
-});
-MotionDropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
+    </DropdownMenuPrimitive.Content>
+  </DropdownMenuPrimitive.Portal>
+));
+MotionDropdownMenuContentComponent.displayName = DropdownMenuPrimitive.Content.displayName;
+
+export const MotionDropdownMenuContent = React.memo(MotionDropdownMenuContentComponent);
+
+const MotionDropdownMenuItemComponent = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Item>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
+    inset?: boolean;
+  }
+>(({ className, inset, children, ...props }, ref) => (
+  <DropdownMenuPrimitive.Item
+    ref={ref}
+    className={cn(
+      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      inset && "pl-8",
+      className
+    )}
+    asChild
+    {...props}
+  >
+    <motion.div variants={itemAnimationVariants}>
+      {children}
+    </motion.div>
+  </DropdownMenuPrimitive.Item>
+));
+MotionDropdownMenuItemComponent.displayName = DropdownMenuPrimitive.Item.displayName;
+
+export const MotionDropdownMenuItem = React.memo(MotionDropdownMenuItemComponent);
 
 const MotionDropdownMenuCheckboxItem = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.CheckboxItem>,
@@ -154,7 +132,7 @@ const MotionDropdownMenuCheckboxItem = React.forwardRef<
   <DropdownMenuPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     checked={checked}
@@ -162,14 +140,7 @@ const MotionDropdownMenuCheckboxItem = React.forwardRef<
   >
     <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <motion.div
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0, opacity: 0 }}
-          transition={springTransitions.snappy}
-        >
-          <Check className="h-4 w-4" />
-        </motion.div>
+        <Check className="h-4 w-4" />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}
@@ -184,21 +155,14 @@ const MotionDropdownMenuRadioItem = React.forwardRef<
   <DropdownMenuPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     {...props}
   >
     <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <motion.div
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0, opacity: 0 }}
-          transition={springTransitions.snappy}
-        >
-          <Circle className="h-2 w-2 fill-current" />
-        </motion.div>
+        <Circle className="h-2 w-2 fill-current" />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}
@@ -252,15 +216,15 @@ MotionDropdownMenuShortcut.displayName = "MotionDropdownMenuShortcut";
 export {
   MotionDropdownMenu,
   MotionDropdownMenuTrigger,
-  MotionDropdownMenuContent,
-  MotionDropdownMenuItem,
+  MotionDropdownMenuGroup,
+  MotionDropdownMenuPortal,
+  MotionDropdownMenuSub,
+  MotionDropdownMenuSubTrigger,
+  MotionDropdownMenuSubContent,
+  MotionDropdownMenuRadioGroup,
   MotionDropdownMenuCheckboxItem,
   MotionDropdownMenuRadioItem,
   MotionDropdownMenuLabel,
   MotionDropdownMenuSeparator,
   MotionDropdownMenuShortcut,
-  MotionDropdownMenuGroup,
-  MotionDropdownMenuPortal,
-  MotionDropdownMenuSub,
-  MotionDropdownMenuRadioGroup,
 };
