@@ -1,6 +1,14 @@
-/* Skeleton Animation Styles */
+/**
+ * Skeleton Animation Styles (OPTIMIZED)
+ * 
+ * Performance Optimizations:
+ * - Using CSS contain for better layer management
+ * - Transform3d for GPU acceleration
+ * - Optimized keyframe animations
+ * - Reduced animation complexity
+ */
 
-/* GPU Acceleration for all skeleton elements */
+/* Base skeleton optimization */
 .skeleton-overview-card,
 .skeleton-chart-container,
 .skeleton-activity-item,
@@ -8,19 +16,17 @@
 .skeleton-table-row,
 .skeleton-donut-outer,
 .skeleton-area {
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  perspective: 1000px;
-  transform: translateZ(0);
+  contain: layout style paint;
+  transform: translate3d(0, 0, 0);
 }
 
-/* Card pulse animation */
+/* Optimized card pulse animation */
 .skeleton-overview-card {
-  animation: skeleton-card-pulse 2s ease-in-out infinite;
+  animation: skeleton-card-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .skeleton-chart-container {
-  animation: skeleton-card-pulse 2s ease-in-out infinite;
+  animation: skeleton-card-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .skeleton-bar {
@@ -31,11 +37,11 @@
   animation: skeleton-fade-pulse 2s ease-in-out infinite;
 }
 
-/* Table row slide-in animation */
+/* Optimized table row slide-in */
 .skeleton-table-row {
   opacity: 0;
-  transform: translateY(10px);
-  animation: skeleton-row-slide-in 0.3s ease-out forwards;
+  transform: translate3d(0, 10px, 0);
+  animation: skeleton-row-slide-in 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 /* Chart-specific animations */
@@ -44,117 +50,76 @@
 }
 
 .skeleton-area {
-  animation: skeleton-area-wave 2.5s ease-in-out infinite;
+  animation: skeleton-area-wave 2s ease-in-out infinite;
 }
 
+/* Staggered delays for table rows */
+.skeleton-table-row:nth-child(1) { animation-delay: 0s; }
+.skeleton-table-row:nth-child(2) { animation-delay: 0.05s; }
+.skeleton-table-row:nth-child(3) { animation-delay: 0.1s; }
+.skeleton-table-row:nth-child(4) { animation-delay: 0.15s; }
+.skeleton-table-row:nth-child(5) { animation-delay: 0.2s; }
+.skeleton-table-row:nth-child(6) { animation-delay: 0.25s; }
+.skeleton-table-row:nth-child(7) { animation-delay: 0.3s; }
+.skeleton-table-row:nth-child(8) { animation-delay: 0.35s; }
+
+/* Staggered delays for activity items */
+.skeleton-activity-item:nth-child(1) { animation-delay: 0s; }
+.skeleton-activity-item:nth-child(2) { animation-delay: 0.2s; }
+.skeleton-activity-item:nth-child(3) { animation-delay: 0.4s; }
+.skeleton-activity-item:nth-child(4) { animation-delay: 0.6s; }
+.skeleton-activity-item:nth-child(5) { animation-delay: 0.8s; }
+
+/* Optimized keyframe animations */
 @keyframes skeleton-card-pulse {
-  0%, 100% { 
-    transform: scale(1) translateZ(0);
+  0%, 100% {
     opacity: 1;
   }
-  50% { 
-    transform: scale(1.005) translateZ(0);
-    opacity: 0.8;
+  50% {
+    opacity: 0.7;
   }
 }
 
 @keyframes skeleton-bar-grow {
-  0%, 100% { 
-    transform: scaleY(0.8) translateZ(0);
-    opacity: 0.6;
+  0%, 100% {
+    transform: scaleY(0.6);
   }
-  50% { 
-    transform: scaleY(1.1) translateZ(0);
-    opacity: 0.9;
+  50% {
+    transform: scaleY(1);
   }
 }
 
 @keyframes skeleton-fade-pulse {
-  0%, 100% { 
-    opacity: 1;
-    transform: translateZ(0);
+  0%, 100% {
+    opacity: 0.8;
   }
-  50% { 
-    opacity: 0.6;
-    transform: translateZ(0);
+  50% {
+    opacity: 0.4;
   }
 }
 
 @keyframes skeleton-row-slide-in {
   to {
     opacity: 1;
-    transform: translateY(0) translateZ(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes skeleton-donut-spin {
-  0% { 
-    transform: rotate(0deg) translateZ(0);
+  from {
+    transform: rotate(0deg);
   }
-  100% { 
-    transform: rotate(360deg) translateZ(0);
+  to {
+    transform: rotate(360deg);
   }
 }
 
 @keyframes skeleton-area-wave {
-  0%, 100% { 
-    transform: scaleY(1) translateZ(0);
-    opacity: 0.6;
+  0%, 100% {
+    transform: translateY(0);
   }
-  50% { 
-    transform: scaleY(1.1) translateZ(0);
-    opacity: 0.8;
-  }
-}
-
-/* Responsive adjustments */
-@media (max-width: 640px) {
-  .skeleton-overview-grid {
-    grid-template-columns: 1fr !important;
-    gap: 0.75rem !important;
-  }
-  
-  .skeleton-chart-container {
-    padding: 1rem !important;
-    height: 250px !important;
-  }
-  
-  .skeleton-chart-area {
-    height: 200px !important;
-  }
-}
-
-@media (min-width: 641px) and (max-width: 1024px) {
-  .skeleton-overview-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-  
-  .skeleton-chart-container {
-    height: 280px !important;
-  }
-}
-
-/* Table responsive styles */
-@media (max-width: 768px) {
-  .skeleton-table-header,
-  .skeleton-table-row {
-    grid-template-columns: 2fr 1fr !important;
-    gap: 0.5rem !important;
-  }
-  
-  .skeleton-table-row > div:nth-child(n+3) {
-    display: none;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-  .skeleton-table-header,
-  .skeleton-table-row {
-    grid-template-columns: 2fr 1fr 1fr 80px !important;
-  }
-  
-  .skeleton-table-row > div:nth-child(5) {
-    display: none;
+  50% {
+    transform: translateY(-5px);
   }
 }
 
@@ -162,26 +127,17 @@
 @media (prefers-reduced-motion: reduce) {
   .skeleton-overview-card,
   .skeleton-chart-container,
-  .skeleton-bar,
   .skeleton-activity-item,
+  .skeleton-bar,
   .skeleton-table-row,
   .skeleton-donut-outer,
   .skeleton-area {
-    animation: none !important;
-  }
-  
-  /* Maintain static skeleton appearance */
-  .skeleton-overview-card,
-  .skeleton-chart-container {
+    animation: none;
     opacity: 0.8;
   }
   
   .skeleton-table-row {
     opacity: 1;
-    transform: translateY(0);
-  }
-  
-  .skeleton-donut-outer {
-    transform: rotate(0deg);
+    transform: none;
   }
 }
