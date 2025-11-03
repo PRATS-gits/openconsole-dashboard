@@ -8,7 +8,7 @@ interface ResourceTableSkeletonProps {
 }
 
 // Memoized table row component
-const TableRow = React.memo(({ index }: { index: number }) => (
+const TableRow = React.memo(() => (
   <div className="skeleton-table-row grid grid-cols-5 gap-4 py-4 px-4 border-b">
     <div className="flex items-center gap-3">
       <Skeleton className="h-4 w-4 rounded" />
@@ -44,7 +44,7 @@ export const ResourceTableSkeleton: React.FC<ResourceTableSkeletonProps> = React
 
         {/* Table Rows */}
         {Array.from({ length: rowCount }).map((_, i) => (
-          <TableRow key={i} index={i} />
+          <TableRow key={i} />
         ))}
 
         {/* Pagination Skeleton */}
