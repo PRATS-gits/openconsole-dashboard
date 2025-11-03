@@ -41,11 +41,12 @@ export default function AdminLayout() {
             <div className="mx-auto max-w-6xl space-y-4 sm:space-y-6">
               {/* Page content with smooth transitions */}
               <RouteTransitionProvider 
-                variant="slide" 
-                enableTransitions={true}
-                className="space-y-4 sm:space-y-6"
+                type="slide" 
+                enabled={true}
               >
-                <Outlet />
+                <div className="space-y-4 sm:space-y-6">
+                  <Outlet />
+                </div>
               </RouteTransitionProvider>
             </div>
           </div>

@@ -16,7 +16,6 @@ import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import {
   getReducedMotionVariants,
-  easingTransitions,
   DURATION,
   EASING,
 } from './motion-variants';

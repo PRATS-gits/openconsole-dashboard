@@ -125,7 +125,7 @@ function ActionSearchBar({
     const [query, setQuery] = useState("");
     const [result, setResult] = useState<SearchResult | null>(null);
     const [isFocused, setIsFocused] = useState(defaultOpen);
-    const [isTyping, setIsTyping] = useState(false);
+    // const [isTyping, setIsTyping] = useState(false); // Not used in component
     const [selectedAction, setSelectedAction] = useState<Action | null>(null);
     const [activeIndex, setActiveIndex] = useState(-1);
     const debouncedQuery = useDebounce(query, 200);
@@ -155,7 +155,7 @@ function ActionSearchBar({
     const handleInputChange = useCallback(
         (e: React.ChangeEvent<HTMLInputElement>) => {
             setQuery(e.target.value);
-            setIsTyping(true);
+            // setIsTyping(true); // Not used, commented out
             setActiveIndex(-1);
         },
         []

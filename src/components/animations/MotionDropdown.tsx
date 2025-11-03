@@ -12,13 +12,12 @@
 'use client';
 
 import * as React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { Check, ChevronRight, Circle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   dropdownVariants,
-  listContainerVariants,
   listItemVariants,
   getReducedMotionVariants,
 } from './motion-variants';

@@ -38,7 +38,7 @@ const ChartCard = React.memo(() => (
 ));
 ChartCard.displayName = 'ChartCard';
 
-const ActivityItem = React.memo(({ index }: { index: number }) => (
+const ActivityItem = React.memo(() => (
   <div className="skeleton-activity-item flex items-center gap-3 py-3">
     <Skeleton className="h-10 w-10 rounded-full shrink-0" />
     <div className="flex-1 space-y-2">
@@ -73,7 +73,7 @@ export const DashboardSkeleton: React.FC<DashboardSkeletonProps> = React.memo(({
         <Skeleton className="h-5 w-32 mb-4" />
         <div className="divide-y">
           {Array.from({ length: 5 }).map((_, i) => (
-            <ActivityItem key={i} index={i} />
+            <ActivityItem key={i} />
           ))}
         </div>
       </div>
