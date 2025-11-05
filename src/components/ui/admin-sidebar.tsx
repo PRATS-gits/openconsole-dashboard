@@ -1,7 +1,7 @@
 'use client';
 
 import { memo } from 'react';
-import { SignedIn, SignedOut, UserButton, useClerk } from '@clerk/clerk-react';
+import { SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
 import { useTheme } from '@/components/ui/theme-provider';
 import { Link } from 'react-router-dom';
 import {
@@ -27,7 +27,6 @@ import {
   Settings,
   Moon,
   Sun,
-  User,
   GitBranch,
   Palette,
 } from 'lucide-react';
