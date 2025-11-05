@@ -5,10 +5,14 @@ import './index.css'
 import '@/components/animations/skeleton-animations.css'
 import '@/components/animations/mvpblocks-enhancements.css'
 
-import { ClerkProvider } from '@clerk/clerk-react';
 import App from './App.tsx';
 
+// Phase : Auth
+import { ClerkProvider } from '@clerk/clerk-react';
+// import getBaseUrl from './lib/config.ts'
+
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+// const BASE_URL = getBaseUrl(); //not essential, but good practice
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -30,6 +30,7 @@ import {
   GitBranch,
   Palette,
 } from 'lucide-react';
+import getBaseUrl from '@/lib/config';
 
 const menuItems = [
   { title: 'Dashboard', icon: LayoutDashboard, href: '/' },
@@ -45,6 +46,7 @@ const menuItems = [
 
 export const AdminSidebar = memo(() => {
   const { theme, setTheme } = useTheme();
+  const BASE = getBaseUrl
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
@@ -111,7 +113,7 @@ export const AdminSidebar = memo(() => {
           <SidebarMenu className="mt-2">
             <SidebarMenuItem>
               <SidebarMenuButton
-                onClick={() => window.location.href = '/sign-in'}
+                onClick={() => window.location.href = `${BASE}/sign-in`}
                 className="sidebar-menu-item suffering-effect"
               >
                 <img src="/github-mark.svg" alt="GitHub" className="h-5 w-5 mr-2" />
@@ -120,7 +122,7 @@ export const AdminSidebar = memo(() => {
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
-                onClick={() => window.location.href = '/sign-in'}
+                onClick={() => window.location.href = `${BASE}/sign-in`}
                 className="sidebar-menu-item suffering-effect"
               >
                 <img src="/google-icon.svg" alt="Google" className="h-5 w-5 mr-2" />
@@ -129,7 +131,7 @@ export const AdminSidebar = memo(() => {
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
-                onClick={() => window.location.href = '/sign-in'}
+                onClick={() => window.location.href = `${BASE}/sign-in`}
                 className="sidebar-menu-item suffering-effect"
               >
                 <img src="/microsoft-icon.svg" alt="Microsoft" className="h-5 w-5 mr-2" />
