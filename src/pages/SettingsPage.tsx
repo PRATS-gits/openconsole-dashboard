@@ -11,7 +11,8 @@
  * - API keys and integration management
  */
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useUser, useClerk } from '@clerk/clerk-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -225,6 +226,8 @@ const mockAppPreferences: AppPreferences = {
 };
 
 export default function SettingsPage() {
+  const { user } = useUser();
+  const clerk = useClerk();
   const [userProfile, setUserProfile] = useState<UserProfile>(mockUserProfile);
   const [cloudProviders] = useState<CloudProvider[]>(mockCloudProviders);
   const [apiKeys] = useState<ApiKey[]>(mockApiKeys);
@@ -262,11 +265,48 @@ export default function SettingsPage() {
     }
   };
 
+  // Sync Clerk user data into profile on mount or Clerk user change
+  useEffect(() => {
+    if (user) {
+      setUserProfile(prev => ({
+        ...prev,
+        fullName: user.fullName || prev.fullName,
+        email: user.primaryEmailAddress?.emailAddress || prev.email,
+        avatar: user.imageUrl || prev.avatar,
+        // Optionally sync other fields if you store them in Clerk metadata
+      }));
+    }
+  }, [user]);
+
   const handleSave = async () => {
     setSaving(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setSaving(false);
+    try {
+      // Update Clerk user profile
+      if (user) {
+        await user.update({
+          firstName: userProfile.fullName.split(' ')[0],
+          lastName: userProfile.fullName.split(' ').slice(1).join(' '),
+          imageUrl: userProfile.avatar,
+        });
+        if (userProfile.email !== user.primaryEmailAddress?.emailAddress) {
+          await user.updateEmailAddress({ emailAddress: userProfile.email });
+        }
+        // Optionally update metadata for department, role, etc.
+        await user.update({
+          unsafeMetadata: {
+            department: userProfile.department,
+            role: userProfile.role,
+            timezone: userProfile.timezone,
+            language: userProfile.language,
+            dateFormat: userProfile.dateFormat,
+          }
+        });
+      }
+      // Simulate API call for local state
+      await new Promise(resolve => setTimeout(resolve, 500));
+    } finally {
+      setSaving(false);
+    }
   };
 
   const toggleApiKeyVisibility = (keyId: string) => {
@@ -321,14 +361,38 @@ export default function SettingsPage() {
                   </AvatarFallback>
                 </Avatar>
                 <div className="space-y-2">
-                  <Button size="sm">
-                    <Upload className="w-4 h-4 mr-2" />
-                    Upload Photo
+                  <Button size="sm" asChild>
+                    <label htmlFor="avatar-upload">
+                      <Upload className="w-4 h-4 mr-2" />
+                      Upload Photo
+                      <input
+                        id="avatar-upload"
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            // Optionally upload to Clerk or your backend
+                            const reader = new FileReader();
+                            reader.onload = (ev) => {
+                              setUserProfile(prev => ({ ...prev, avatar: ev.target?.result as string }));
+                            };
+                            reader.readAsDataURL(file);
+                          }
+                        }}
+                      />
+                    </label>
                   </Button>
                   <p className="text-sm text-muted-foreground">
                     JPG, GIF or PNG. 1MB max.
                   </p>
                 </div>
+              </div>
+              <div className="flex justify-end">
+                <Button variant="destructive" onClick={() => clerk.signOut()}>
+                  Sign Out
+                </Button>
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">

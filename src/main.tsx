@@ -4,10 +4,16 @@ import './index.css'
 // Phase 5 Animation System CSS imports
 import '@/components/animations/skeleton-animations.css'
 import '@/components/animations/mvpblocks-enhancements.css'
-import App from './App.tsx'
+
+import { ClerkProvider } from '@clerk/clerk-react';
+import App from './App.tsx';
+
+const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ClerkProvider publishableKey={PUBLISHABLE_KEY}>
+      <App />
+    </ClerkProvider>
   </StrictMode>,
 )
