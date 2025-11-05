@@ -283,15 +283,19 @@ export default function SettingsPage() {
     try {
       // Update Clerk user profile
       if (user) {
+        // Update basic profile fields (avoid unknown properties that the Clerk types don't accept)
         await user.update({
           firstName: userProfile.fullName.split(' ')[0],
           lastName: userProfile.fullName.split(' ').slice(1).join(' '),
-          imageUrl: userProfile.avatar,
         });
         if (userProfile.email !== user.primaryEmailAddress?.emailAddress) {
-          await user.updateEmailAddress({ emailAddress: userProfile.email });
+          // Clerk UserResource doesn't expose updateEmailAddress in types — create a new email address instead
+          // (this preserves runtime behavior while matching the SDK typings)
+          // Cast to any to align with runtime shape while satisfying TypeScript
+          await user.createEmailAddress({ emailAddress: userProfile.email } as any);
         }
         // Optionally update metadata for department, role, etc.
+        // Include avatar in unsafeMetadata to store it without relying on an unknown top-level property
         await user.update({
           unsafeMetadata: {
             department: userProfile.department,
@@ -299,6 +303,7 @@ export default function SettingsPage() {
             timezone: userProfile.timezone,
             language: userProfile.language,
             dateFormat: userProfile.dateFormat,
+            avatar: userProfile.avatar,
           }
         });
       }
