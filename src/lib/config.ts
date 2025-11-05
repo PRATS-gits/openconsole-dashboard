@@ -6,12 +6,12 @@ const getBaseUrl = (): string => {
   if (buildBase && typeof buildBase === "string" && buildBase.length > 0) {
     return buildBase.replace(/\/+$/, ""); // Remove trailing slashes
   }
-  
+
   if (typeof window !== "undefined" && window.location?.origin) {
     return window.location.origin;
   }
 
-  return `${buildBase} || http://localhost:3000`;
+  return buildBase || "http://localhost:3000" || "http://localhost:4173";
 };
 
 export default getBaseUrl;
