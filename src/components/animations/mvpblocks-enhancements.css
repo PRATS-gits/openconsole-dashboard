@@ -1,28 +1,30 @@
 /**
- * MVPBlocks Component Enhancements - Phase 5 Animation System
- * Subtle CSS-based enhancements for admin-sidebar and dashboard-header components
+ * MVPBlocks Component Enhancements - Phase 5 Animation System (OPTIMIZED)
  * 
- * Features:
- * - Smooth hover transitions for interactive elements
- * - Enhanced focus states for accessibility
- * - Professional micro-interactions without structural changes
- * - GPU-accelerated animations for 60fps performance
- * 
- * Architecture: Complementary to MVPBlocks without modifying base components
+ * Performance Optimizations:
+ * - CSS contain for better rendering
+ * - Transform3d for GPU acceleration
+ * - Optimized transitions
+ * - Reduced shadow calculations
  */
 
 /* ===== ADMIN SIDEBAR ENHANCEMENTS ===== */
 
 /* Sidebar navigation menu item hover effects */
 .sidebar-menu-item {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0); /* Force GPU acceleration */
+  contain: layout style;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
 }
 
 .sidebar-menu-item:hover {
   background-color: hsl(var(--accent));
-  transform: translateX(2px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translate3d(2px, 0, 0);
+}
+
+.sidebar-menu-item:active {
+  transform: translate3d(1px, 0, 0);
 }
 
 .sidebar-menu-item:focus-visible {
@@ -33,223 +35,168 @@
 /* Menu item icon animations */
 .sidebar-menu-icon {
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .sidebar-menu-item:hover .sidebar-menu-icon {
-  transform: scale(1.1) translateZ(0);
+  transform: translate3d(0, -1px, 0);
 }
 
-/* Active state enhancements */
-.sidebar-menu-item[data-active="true"] {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  transform: translateX(4px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+/* Sidebar collapse/expand animation */
+.sidebar-toggle-button {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
 }
 
-.sidebar-menu-item[data-active="true"] .sidebar-menu-icon {
-  transform: scale(1.05) translateZ(0);
-}
-
-/* Theme toggle button enhancement */
-.theme-toggle-button {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
-}
-
-.theme-toggle-button:hover {
+.sidebar-toggle-button:hover {
   background-color: hsl(var(--accent));
-  transform: scale(1.05) translateZ(0);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transform: scale(1.05);
 }
 
-/* Sidebar brand/logo hover effect */
-.sidebar-brand {
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
-}
-
-.sidebar-brand:hover {
-  transform: scale(1.02) translateZ(0);
+.sidebar-toggle-button:active {
+  transform: scale(0.95);
 }
 
 /* ===== DASHBOARD HEADER ENHANCEMENTS ===== */
 
-/* Header container subtle background transition */
-.dashboard-header {
-  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-/* Search input focus enhancements */
-.header-search-input {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
-}
-
-.header-search-input:focus {
-  transform: scale(1.02) translateZ(0);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-/* Provider dropdown button enhancements */
-.provider-dropdown-trigger {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
-}
-
-.provider-dropdown-trigger:hover {
-  background-color: hsl(var(--accent));
-  transform: translateY(-1px) translateZ(0);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Action buttons (refresh, export, etc.) hover effects */
+/* Header action buttons */
 .header-action-button {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
+  contain: layout style;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
 }
 
 .header-action-button:hover {
   background-color: hsl(var(--accent));
-  transform: translateY(-1px) scale(1.05) translateZ(0);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transform: translate3d(0, -2px, 0);
 }
 
 .header-action-button:active {
-  transform: translateY(0) scale(0.98) translateZ(0);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Notification bell subtle animation */
-.notification-bell {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
+/* Notification badge pulse */
+.notification-badge {
+  animation: badge-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  transform: translate3d(0, 0, 0);
 }
 
-.notification-bell:hover {
-  transform: rotate(15deg) scale(1.1) translateZ(0);
-}
-
-/* Sidebar trigger button enhancement */
-.sidebar-trigger {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
-}
-
-.sidebar-trigger:hover {
-  background-color: hsl(var(--accent));
-  transform: rotate(90deg) scale(1.1) translateZ(0);
-}
-
-/* Breadcrumb link hover effects */
-.breadcrumb-link {
-  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.breadcrumb-link:hover {
-  color: hsl(var(--primary));
-}
-
-/* ===== DROPDOWN MENU ENHANCEMENTS ===== */
-
-/* Dropdown content entrance animation */
-.dropdown-content {
-  animation: slideDown 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: top;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.95);
-  }
-  to {
+@keyframes badge-pulse {
+  0%, 100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
   }
 }
 
-/* Dropdown menu item hover effects */
-.dropdown-menu-item {
-  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0);
+/* User avatar hover effect */
+.user-avatar {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
 }
 
-.dropdown-menu-item:hover {
-  background-color: hsl(var(--accent));
-  transform: translateX(2px) translateZ(0);
+.user-avatar:hover {
+  transform: scale(1.05);
 }
 
-/* ===== RESPONSIVE BEHAVIORS ===== */
+/* ===== CARD ENHANCEMENTS ===== */
 
-/* Reduce motion for users who prefer it */
+/* Card hover lift effect */
+.mvp-card {
+  contain: layout style;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
+}
+
+.mvp-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+              0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Card interactive elements */
+.card-action-button {
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
+}
+
+.mvp-card:hover .card-action-button {
+  opacity: 1;
+}
+
+.card-action-button:hover {
+  transform: scale(1.1);
+}
+
+/* ===== TABLE ENHANCEMENTS ===== */
+
+/* Table row hover effect */
+.table-row {
+  contain: layout style;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.table-row:hover {
+  background-color: hsl(var(--accent) / 0.5);
+}
+
+/* Table cell transitions */
+.table-cell-action {
+  opacity: 0;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(-5px, 0, 0);
+}
+
+.table-row:hover .table-cell-action {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ===== FORM ENHANCEMENTS ===== */
+
+/* Input focus effects */
+.form-input {
+  transition: border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-input:focus {
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+}
+
+/* ===== BADGE & TAG ENHANCEMENTS ===== */
+
+.badge {
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translate3d(0, 0, 0);
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* ===== REDUCED MOTION ===== */
+
 @media (prefers-reduced-motion: reduce) {
-  .sidebar-menu-item,
-  .sidebar-menu-icon,
-  .theme-toggle-button,
-  .sidebar-brand,
-  .dashboard-header,
-  .header-search-input,
-  .provider-dropdown-trigger,
-  .header-action-button,
-  .notification-bell,
-  .sidebar-trigger,
-  .breadcrumb-link,
-  .dropdown-menu-item {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .notification-badge {
     animation: none;
-    transform: none;
-  }
-  
-  .dropdown-content {
-    animation: none;
-  }
-}
-
-/* Mobile-specific enhancements */
-@media (max-width: 768px) {
-  .sidebar-menu-item:hover {
-    transform: none; /* Disable x-translation on mobile */
-  }
-  
-  .header-action-button:hover {
-    transform: scale(1.02) translateZ(0); /* Reduce hover effect on mobile */
-  }
-}
-
-/* Touch device optimizations */
-@media (hover: none) and (pointer: coarse) {
-  .sidebar-menu-item:hover,
-  .header-action-button:hover,
-  .provider-dropdown-trigger:hover,
-  .notification-bell:hover {
-    transform: none;
-    box-shadow: none;
-  }
-}
-
-/* High contrast mode support */
-@media (prefers-contrast: high) {
-  .sidebar-menu-item:hover,
-  .header-action-button:hover,
-  .provider-dropdown-trigger:hover {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-}
-
-/* Dark mode enhancements */
-@media (prefers-color-scheme: dark) {
-  .sidebar-menu-item:hover,
-  .header-action-button:hover,
-  .provider-dropdown-trigger:hover {
-    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
-  }
-  
-  .dashboard-header {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
 }

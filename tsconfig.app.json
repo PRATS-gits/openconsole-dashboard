@@ -5,6 +5,7 @@
     "target": "ES2020",
     "useDefineForClassFields": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "types": ["d3-scale", "d3-selection", "d3-time", "d3-transition", "estree", "json-schema", "node"],
     "module": "ESNext",
     "skipLibCheck": true,
     
