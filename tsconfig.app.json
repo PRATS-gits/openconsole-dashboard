@@ -24,8 +24,11 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     
-    /* Path mapping */
-    "baseUrl": ".",
+    /* Path mapping : soon goin to be removed */
+    // "baseUrl": ".",
+
+    /* === Optional Output Dir (for builds) === */
+    "outDir": "./dist",
     "paths": {
       "@/*": ["./src/*"]
     }

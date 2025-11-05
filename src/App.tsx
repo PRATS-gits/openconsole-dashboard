@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { SignIn, SignUp, SignedIn, SignedOut, RedirectToSignIn, UserButton } from '@clerk/clerk-react';
 import { VercelThemeProvider } from "./components/ui/theme-provider"
 import AdminLayout from "./components/mvpblocks/AdminLayout"
 import { HomePage } from "./pages/HomePage"
@@ -20,7 +21,15 @@ function App() {
     >
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<AdminLayout />}>
+          {/* Clerk Auth Routes */}
+          <Route path="/sign-in" element={<SignIn routing="path" path="/sign-in" />} />
+          <Route path="/sign-up" element={<SignUp routing="path" path="/sign-up" />} />
+          {/* Protected App Routes */}
+          <Route path="/" element={
+            <SignedIn>
+              <AdminLayout />
+            </SignedIn>
+          }>
             <Route index element={<HomePage />} />
             <Route path="resources" element={<ResourcesPage />} />
             <Route path="monitoring" element={<MonitoringPage />} />
@@ -31,6 +40,8 @@ function App() {
             <Route path="settings" element={<SettingsPage />} />
             <Route path="theme-demo" element={<VercelThemeShowcase />} />
           </Route>
+          {/* Redirect all other routes to sign-in if not authenticated */}
+          <Route path="*" element={<SignedOut><RedirectToSignIn /></SignedOut>} />
         </Routes>
       </BrowserRouter>
     </VercelThemeProvider>
