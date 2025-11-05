@@ -1,6 +1,7 @@
 'use client';
 
 import { memo } from 'react';
+import { SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
 import { useTheme } from '@/components/ui/theme-provider';
 import { Link } from 'react-router-dom';
 import {
@@ -26,10 +27,10 @@ import {
   Settings,
   Moon,
   Sun,
-  User,
   GitBranch,
   Palette,
 } from 'lucide-react';
+import getBaseUrl from '@/lib/config';
 
 const menuItems = [
   { title: 'Dashboard', icon: LayoutDashboard, href: '/' },
@@ -45,6 +46,7 @@ const menuItems = [
 
 export const AdminSidebar = memo(() => {
   const { theme, setTheme } = useTheme();
+  const BASE = getBaseUrl
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
@@ -105,15 +107,49 @@ export const AdminSidebar = memo(() => {
               <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <Link to="/settings">
-                <User />
-                <span>Admin Profile</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
         </SidebarMenu>
+        {/* Auth Section */}
+        <SignedOut>
+          <SidebarMenu className="mt-2">
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => window.location.href = `${BASE}/sign-in`}
+                className="sidebar-menu-item suffering-effect"
+              >
+                <img src="/github-mark.svg" alt="GitHub" className="h-5 w-5 mr-2" />
+                <span>Sign in with GitHub</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => window.location.href = `${BASE}/sign-in`}
+                className="sidebar-menu-item suffering-effect"
+              >
+                <img src="/google-icon.svg" alt="Google" className="h-5 w-5 mr-2" />
+                <span>Sign in with Google</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => window.location.href = `${BASE}/sign-in`}
+                className="sidebar-menu-item suffering-effect"
+              >
+                <img src="/microsoft-icon.svg" alt="Microsoft" className="h-5 w-5 mr-2" />
+                <span>Sign in with Microsoft</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SignedOut>
+        <SignedIn>
+          <div className="flex flex-col items-center mt-2 gap-2">
+            <UserButton afterSignOutUrl="/sign-in" appearance={{
+              elements: {
+                userButtonBox: 'hover:opacity-80 suffering-effect',
+                userButtonTrigger: 'rounded-full shadow-md',
+              }
+            }} />
+          </div>
+        </SignedIn>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
